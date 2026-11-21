@@ -1,5 +1,12 @@
 # Technical changelog
 
+## 2026-11-21 - LdnNodeMapper tests, node id bounds check
+
+- `tests/stubs/stratosphere.hpp`: libnx scalar aliases (`u8`..`s64`), `os::SdkMutex`, `sf::LargeData`, `sf::PrefersPointerTransferMode`.
+- `tests/ldn_node_mapper_tests.cpp` (new), `tests/Makefile` target `test-ldn-node-mapper`.
+- `ldn_node_mapper.cpp`: `UpdateFromNetworkInfo` skips entries whose `nodeId` is not in `[0, MaxNodes)`; before, a negative or `>= 8` id wrote outside `m_nodes`. Not validated on a console.
+- Removed `PROMPT.md`; `AGENTS.md` suite list extended.
+
 ## 2026-11-21 - BMAD scaffolding removed
 
 - Deleted `_bmad/` (manifests, customize files) and `.github/agents/bmd-custom-core-bmad-master.agent.md`; `git grep _bmad` found no other reference.

@@ -26,3 +26,5 @@
 > **Correction on coverage scope**: 100 % applies to the 24 files the host tests measure. 48 files (23 418 lines, 20 `.cpp`) are not compiled by the host tests and are outside the gate; bringing them under measurement needs host stubs for libnx/Stratosphere and is the next coverage ticket. Doc reference generator: a maintained standard exists (`moxygen` 2.2.x, Doxygen XML to Markdown, per-class pages); `doxybook2` is archived. Switching would change the page layout from per-source-file to per-class, so it awaits the owner's decision.
 >
 > **Coverage ticket in progress**: `bsd/ephemeral_port_pool.cpp` is measured and at 100 % (67/67 lines) via the host Stratosphere stand-in `tests/stubs/stratosphere.hpp`. 47 files remain unmeasured; the standalone copy-tests (shared_state, ldn_state_machine, config_ipc_service, upnp, p2p_*) exercise no production code and are to be replaced.
+>
+> **Coverage ticket**: `ldn/ldn_node_mapper.cpp` also at 100 % (69/69). 46 files remain unmeasured. A latent out-of-bounds write on a server-supplied node id was fixed there (see Technique-Changelog).
