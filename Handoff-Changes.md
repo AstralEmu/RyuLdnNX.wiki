@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-21 - BMAD scaffolding removed
+
+`_bmad/` and `.github/agents/` (a leftover agent definition, referenced by nothing else in the repository) are removed.
+
 ## 2026-11-21 - first unmeasured file brought under host coverage
 
 `bsd/ephemeral_port_pool.cpp` is now compiled and tested on the host through a minimal Stratosphere stand-in (`tests/stubs/stratosphere.hpp`, on the include path of `tests/Makefile` only). 10 tests of the real class, 67/67 lines (gcov). Next: the other unmeasured files, smallest first, and replacing the standalone copy-tests by tests that link the real sources. No production code changed.

@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-21 - BMAD scaffolding removed
+
+- Deleted `_bmad/` (manifests, customize files) and `.github/agents/bmd-custom-core-bmad-master.agent.md`; `git grep _bmad` found no other reference.
+
 ## 2026-11-21 - host Stratosphere stand-in and EphemeralPortPool tests
 
 - `tests/stubs/stratosphere.hpp` (new): host `ams::os::Mutex` (Lockable, recursive flag), grown only with what tested code uses; never on the sysmodule build path.
