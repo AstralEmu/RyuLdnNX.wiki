@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-21 - robustness fix
+
+A malformed network description received from the server can no longer corrupt the sysmodule's node table: node ids outside 0-7 are ignored. Normal sessions are unaffected.
+
 ## 2026-11-21 - internal test coverage
 
 No change to the software: more of the sysmodule's source is now covered by automated tests.
