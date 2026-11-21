@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-21 - internal test coverage
+
+No change to the software: the LDN state machine, shared state, game list loader and configuration service are now covered by automated tests.
+
 ## 2026-11-21 - robustness fix
 
 Under sustained traffic, the buffer holding incoming game packets could overwrite a packet the game had not read yet. It now drops the new packet instead.

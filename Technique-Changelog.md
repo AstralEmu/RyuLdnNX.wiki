@@ -1,5 +1,14 @@
 # Technical changelog
 
+## 2026-11-21 - State machine, shared state, process monitor, whitelist, config service under test
+
+- `tests/stubs/stratosphere.hpp`: `sf::LargeData`, `sf::ClientProcessId`, `sf::Out<T>`, `os::SystemEvent` (stable distinct handle, signal count), `ams::fs` (one in-memory file with open/size/read failure injection), `R_FAILED`, `R_SUCCEED`, and `AMS_SF_*` macros that check method existence. Host build is `-std=c++20`.
+- `tests/test_harness.hpp`: shared `TEST`/`ASSERT_*`/`test_report`; the earlier four host suites now use it.
+- New suites: `test-ldn-state-machine-real`, `test-ldn-shared-state-real`, `test-ldn-client-process-monitor`, `test-game-whitelist` (one process per scenario because the whitelist is a load-once latch, `WHITELIST_SCENARIO`), `test-ldn-config-service`.
+- Production: `LdnStateMachine::TransitionTo`/`IsValidTransition` removed (dead); `ParseHexId` guard removed (dead); `LdnConfigService::ToIpcResult` factors the two result switches (public static, declared in the header which now includes `config/config.hpp`).
+- Known quirks left unchanged to protect the console build: double state-callback notification at handshake completion, tick-0 handshake-timeout sentinel, `min(m_pending_ping_count, 0)` always 0, `Socket::send` zero-length behaviour.
+- Finding: the standalone copy-tests (`shared_state_tests`, `ldn_state_machine_tests`, `config_ipc_service_tests`, `upnp_tests`, `p2p_*`) compile private copies of the logic and exercise no production code; they are being replaced by tests of the real sources.
+
 ## 2026-11-21 - LdnProxyBuffer tests and ring-buffer overwrite fix
 
 - `ldn_proxy_buffer.cpp`: `Write` computes the start of unread data (`head`, the oldest queued packet's offset) and refuses a packet that would reach it, including after the write position wrapped. The old wrap test compared against the end of the last *read* packet, which is not where the unread data starts.

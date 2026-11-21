@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-21 - Five more files under host coverage, config result mapping shared
+
+`ldn/ldn_state_machine.cpp` (189 lines), `ldn/ldn_shared_state.cpp` (125), `ldn/ldn_client_process_monitor.cpp` (9), `config/game_whitelist.cpp` (81) and `ldn/ldn_config_service.cpp` (138) are measured at 100 % by tests of the real sources (`tests/*_real_tests.cpp`, `ldn_client_process_monitor_tests.cpp`, `game_whitelist_tests.cpp`, `ldn_config_service_tests.cpp`). Host standard raised to C++20 (the stand-in uses concepts). `tests/test_harness.hpp` gives every suite the same macros and report. Production edits, all behaviour-preserving: dead private `TransitionTo`/`IsValidTransition` removed from `LdnStateMachine` (never called, proven by grep); unreachable null/empty guard removed from `ParseHexId` (only called with a non-empty line buffer); `SaveConfig`/`ReloadConfig` now share `LdnConfigService::ToIpcResult` instead of two identical switches. Generated `.gdb` files refreshed by `gdb_codegen.py generate`. Not validated on a console.
+
 ## 2026-11-21 - LdnProxyBuffer under host coverage, overwrite fix
 
 `ldn/ldn_proxy_buffer.cpp` is measured at 100 % (83/83 lines, 12 tests of the real class). A reproduced defect is fixed: once the write position had wrapped, `Write` kept accepting packets without checking the oldest unread one, so unread proxy data could be overwritten (observed by test on the previous code: payload of packet 3 read back as packet 5's). A write that would reach unread data is now refused (dropped, as for a full queue). Unchanged for every case that did not corrupt data. Not validated on a console.

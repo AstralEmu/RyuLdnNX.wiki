@@ -26,3 +26,13 @@ Actions pinned by commit SHA; least-privilege `permissions` per job; untrusted e
 
 ## Wire compatibility is proven by bytes, not by reading (2026-11-21)
 The protocol and the Ryujinx server are upstream-owned. Any change on the send path must keep a test that compares real bytes on the wire with `protocol::encode()`; refactors must pass it before and after.
+
+## Host tests build as C++20 (2026-11-21)
+The Stratosphere stand-in models `sf` interface concepts and the sources use `unordered_set::contains`; the host tests therefore build with `-std=c++20`. The console build is unaffected (it has its own flags).
+
+## Dead code is removed, not hooked (2026-11-21)
+Where coverage exposed code that no caller can reach (`LdnStateMachine::TransitionTo`/`IsValidTransition`, the null/empty guard of `ParseHexId`), it was removed after a grep proof rather than kept alive by a test-only access hook. Behaviour is identical.
+
+## Standalone copy-tests do not count as coverage (2026-11-21)
+Tests that compile a private copy of the logic prove nothing about the shipped source. They are replaced by tests that link the real source through the host stand-in; the old files stay until their real counterpart exists.
+
