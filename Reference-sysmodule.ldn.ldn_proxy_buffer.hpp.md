@@ -66,7 +66,7 @@ Adds a proxy data packet to the queue. If the buffer is full, the oldest packet 
 
 Copies the header and data into the ring buffer.
 
-Algorithm1. Check if packet queue is full 2. Check if data buffer has enough space 3. Copy data to ring buffer (handle wrap-around) 4. Store packet metadata 5. Update write indices
+Algorithm1. Check if packet queue is full 2. Check if data buffer has enough free space (never overwriting unread packets, also after the write position wrapped) 3. Copy data to ring buffer (handle wrap-around) 4. Store packet metadata 5. Update write indices
 
 **Parameters**
 
