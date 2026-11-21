@@ -479,3 +479,21 @@ Reduces latency for small packets at the cost of slightly higher network overhea
 - `enable` — true to disable Nagle, false to enable
 
 **Returns:** ClientResult::Success on success
+
+### `socket_to_client_result`
+
+```cpp
+ClientResult socket_to_client_result(SocketResult socket_result)
+```
+
+Convert SocketResult to ClientResult.
+
+Maps low-level socket errors to higher-level client results. Pure function, public so the whole mapping table can be verified directly.
+
+Maps low-level socket errors to appropriate client-level results. WouldBlock is mapped to Success because in non-blocking mode a recv/send returning EAGAIN/EWOULDBLOCK means "no data yet, try later" — the caller's polling loop treats this the same as a successful zero-byte read and retries on the next iteration.
+
+**Parameters**
+
+- `socket_result` — Socket operation result
+
+**Returns:** Corresponding ClientResult
