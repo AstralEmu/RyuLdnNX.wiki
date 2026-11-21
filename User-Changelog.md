@@ -9,3 +9,7 @@ Release publishing is also fixed behind the scenes: merging a release-labelled p
 ## 2026-11-21 - internal test coverage
 
 The automated test suite now covers every line of the sysmodule's testable code. One internal fix: the reconnect delay calculation no longer overflows for extremely large configured maximum delays. No change in normal behaviour.
+
+## 2026-11-21 - compatibility check
+
+An automated test now confirms that the messages the sysmodule sends to the Ryujinx LDN server are byte-for-byte what the protocol requires. No behaviour change.

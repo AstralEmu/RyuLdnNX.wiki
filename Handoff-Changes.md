@@ -17,3 +17,7 @@ Agent layer: `.claude/settings.json` (deny rules for hook skipping and force pus
 ## 2026-11-21 - per-file unit coverage raised to 100 %
 
 Twelve test suites extended (list in Technique-Changelog), mock helper extended, four sysmodule sources simplified without behaviour change and one latent overflow fixed in `reconnect.cpp`. Impact map: `tests/`, `sysmodule/source/{protocol/packet_buffer.hpp,config/config.cpp,network/reconnect.cpp,network/tcp_client.cpp,network/tcp_client.hpp}`. No gate edited.
+
+## 2026-11-21 - wire proof and coverage scope
+
+Byte-level test of every fixed-size outgoing message against the reference encoder (passes before and after the `tcp_client.cpp` refactor). Coverage scope corrected: 48 source files (23 418 lines) are not built by the host tests and are unmeasured.

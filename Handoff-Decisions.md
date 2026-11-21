@@ -23,3 +23,6 @@ The owner sets the per-file threshold; the agent writes real tests until every i
 
 ## GitHub Actions hardening policy (2026-11-21)
 Actions pinned by commit SHA; least-privilege `permissions` per job; untrusted event data reaches scripts only through `env:`, never `${{ }}` inside `run:` or `github-script` bodies; downloaded binaries are checksum-verified; no `|| true` on a gate. `make workflow-lint` (actionlint + shellcheck, containerised) is the proof.
+
+## Wire compatibility is proven by bytes, not by reading (2026-11-21)
+The protocol and the Ryujinx server are upstream-owned. Any change on the send path must keep a test that compares real bytes on the wire with `protocol::encode()`; refactors must pass it before and after.
