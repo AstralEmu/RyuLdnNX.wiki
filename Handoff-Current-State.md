@@ -30,3 +30,5 @@
 > **Coverage ticket**: `ldn/ldn_node_mapper.cpp` also at 100 % (69/69). 46 files remain unmeasured. A latent out-of-bounds write on a server-supplied node id was fixed there (see Technique-Changelog).
 >
 > **Coverage ticket**: `ldn/ldn_network_timeout.cpp` at 100 % (40/40). 45 files remain unmeasured.
+>
+> **Coverage ticket**: `ldn/ldn_proxy_buffer.cpp` at 100 % (83/83); a real overwrite defect in its ring buffer was fixed (see Technique-Changelog). Unmeasured files: 44.

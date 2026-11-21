@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-21 - LdnProxyBuffer tests and ring-buffer overwrite fix
+
+- `ldn_proxy_buffer.cpp`: `Write` computes the start of unread data (`head`, the oldest queued packet's offset) and refuses a packet that would reach it, including after the write position wrapped. The old wrap test compared against the end of the last *read* packet, which is not where the unread data starts.
+- `tests/ldn_proxy_buffer_tests.cpp` (new), `tests/Makefile` target `test-ldn-proxy-buffer`; includes the regression test `unread_packets_are_never_overwritten_after_the_writer_wraps` (fails on the previous code).
+
 ## 2026-11-21 - NetworkTimeout tests
 
 - `tests/stubs/stratosphere.hpp`: `os::Tick`, `os::TimeSpan`, `os::GetSystemTick`, `os::ConvertToTimeSpan` driven by `os::g_host_tick_ms`.

@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-21 - LdnProxyBuffer under host coverage, overwrite fix
+
+`ldn/ldn_proxy_buffer.cpp` is measured at 100 % (83/83 lines, 12 tests of the real class). A reproduced defect is fixed: once the write position had wrapped, `Write` kept accepting packets without checking the oldest unread one, so unread proxy data could be overwritten (observed by test on the previous code: payload of packet 3 read back as packet 5's). A write that would reach unread data is now refused (dropped, as for a full queue). Unchanged for every case that did not corrupt data. Not validated on a console.
+
 ## 2026-11-21 - NetworkTimeout under host coverage
 
 `ldn/ldn_network_timeout.cpp` is measured at 100 % (40/40 lines, 8 tests of the real class, with a controllable host clock). No production code changed.
