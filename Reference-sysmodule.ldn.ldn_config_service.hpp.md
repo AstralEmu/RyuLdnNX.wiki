@@ -384,6 +384,16 @@ Reload config from file (65030).
 
 - `out` — Result of reload operation @gdb{tag="LDN:CONFIG", msg="ReloadConfig"}
 
+### `ToIpcResult`
+
+```cpp
+ConfigResult ToIpcResult(ryu_ldn::config::ConfigResult result)
+```
+
+Map a config-file result to the IPC ConfigResult.
+
+Shared by SaveConfig and ReloadConfig. Any value that has no IPC counterpart is reported as IoError.
+
 ## struct `ams::mitm::ldn::NetworkSettings`
 
 Network settings structure for batch retrieval.
