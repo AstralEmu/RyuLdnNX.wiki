@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-21 - internal test coverage
+
+No change to the software: more of the sysmodule's source is now covered by automated tests.
+
 ## 2026-11-21 - documentation now lives in the wiki
 
 The project documentation moved from the old documentation website to this wiki: installation, configuration, overlay guide and troubleshooting are under the **User** section of the sidebar. The software itself is unchanged by this move; see the repository's `CHANGELOG.md` for releases.

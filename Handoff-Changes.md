@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-21 - first unmeasured file brought under host coverage
+
+`bsd/ephemeral_port_pool.cpp` is now compiled and tested on the host through a minimal Stratosphere stand-in (`tests/stubs/stratosphere.hpp`, on the include path of `tests/Makefile` only). 10 tests of the real class, 67/67 lines (gcov). Next: the other unmeasured files, smallest first, and replacing the standalone copy-tests by tests that link the real sources. No production code changed.
+
 ## 2026-11-21 - docs move to the GitHub wiki, hooks and Makefile aligned on agentic-backend
 
 The Astro GitHub Pages site (`docs/` in the code repo, `docs.yml`, `Doxyfile`) is replaced by the GitHub wiki, linked through the untracked `docs` symlink. The wiki now carries the full Handoff set (Current-State, Project-Overview, Architecture, Features, File-Map, Configuration, Development, Decisions, Known-Issues, Integrations, Changes, Dev-Flow, Delegation, Research-Progress), the Technique and User families with their changelogs, the Design and Roadmap pages, and the generated Reference (one page per C++ source file, rendered from Doxygen XML by `scripts/gen_docs.py`), `Design.md`, `_Sidebar`, `_Footer` and the Home table of contents.

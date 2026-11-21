@@ -1,5 +1,11 @@
 # Technical changelog
 
+## 2026-11-21 - host Stratosphere stand-in and EphemeralPortPool tests
+
+- `tests/stubs/stratosphere.hpp` (new): host `ams::os::Mutex` (Lockable, recursive flag), grown only with what tested code uses; never on the sysmodule build path.
+- `tests/Makefile`: `-Istubs`, target `test-ephemeral-port-pool`, included in `all`, `test` and `clean`.
+- `tests/ephemeral_port_pool_tests.cpp` (new): links the real `ephemeral_port_pool.cpp`; covers round-robin, per-protocol bitsets, specific ports, out-of-range ports, exhaustion, release, `ReleaseAll`.
+
 ## 2026-11-21 - docs to the GitHub wiki, tracked hooks, Makefile and compose additions
 
 - `scripts/gen_docs.py` (new): renders the C++ reference from Doxygen XML, one flat `Reference-<root>.<path>.md` page per source file, plus `Reference.md`, `Design.md`, `_Sidebar.md`, `_Footer.md` and the `gen:toc` region of `Home.md`. Doxygen runs on the host when installed, otherwise in the `docs` compose service (`--xml-only`, runs as `DOCS_UID:DOCS_GID`, writes `.cache/doxygen-xml`). The tracked `Doxyfile` is removed; its configuration is generated in `WikiDocs._config()`.
