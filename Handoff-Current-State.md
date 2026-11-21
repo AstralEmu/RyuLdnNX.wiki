@@ -20,3 +20,5 @@
 > `.github/agents/bmd-custom-core-bmad-master.agent.md`. Not yet proven: the
 > hooks on a real commit, the compose `docs` service, the `.gdbinit` claims in
 > Technique-Debugging.
+>
+> **Coverage**: every instrumented file under `sysmodule/source/` is at 100 % line coverage in the host unit tests (last full run, 0 files below 100). The pre-commit gate (`scripts/check-coverage.py`) was not run by the agent (guard blocks it); the real pre-commit run is the proof. Production edits made for testability are listed in Handoff-Decisions; none validated on a console. Open findings: double state callback on handshake completion, tick-0 handshake timeout sentinel.
