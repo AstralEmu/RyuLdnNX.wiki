@@ -1,0 +1,6 @@
+# Shared pages every branch prepends to: keep both sides on a merge instead of a
+# conflict. Review the doubled lines in the PR.
+Handoff-Changes.md merge=union
+Technique-Changelog.md merge=union
+User-Changelog.md merge=union
+Handoff-Current-State.md merge=union

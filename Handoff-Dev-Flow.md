@@ -1,0 +1,60 @@
+# Handoff — Dev flow
+
+Authoritative description of how a change travels from a branch to `develop`. It moves with the files it describes (`Makefile`, `hooks/`, `.github/workflows/`, `scripts/`, `docker-compose*.yml`, `.claude/hooks/`); the `dev-flow` skill is only a map to this page.
+
+## Branches
+
+- `main` (releases) and `develop` (integration) are never committed on directly.
+- Work branches are `feature/*`, `bugfix/*`, `hotfix/*`, `chore/*`, `docs/*`. The pre-push hook refuses any other name.
+- Commits are DCO-signed (`git commit -s`); CI re-checks every commit of a PR.
+- No history rewrite on a published branch, no force push.
+
+## Git hooks (`hooks/`, wired by `make hooks`)
+
+`make hooks` sets `core.hooksPath` to the tracked `hooks/` directory and installs `hooks/docs-pre-commit` in the wiki clone. `make hooks-check` (run by `make lint` and `make test`) fails when the effective hooks path is not this repo's `hooks/`, because git silently runs nothing otherwise.
+
+| Hook | What it judges |
+|------|----------------|
+| `pre-commit` | Doc-sync policy (below), test-deletion guard, then host unit tests + per-file coverage of the staged sources in the build container |
+| `pre-push` | Branch name, branch not behind its remote, wiki not behind its remote, then publishes the wiki |
+| wiki `pre-commit` | Refuses a commit in the wiki off its default branch (detached HEAD included) |
+
+There is no skip switch: `--no-verify`, `-n`, `HUSKY=0`, `SKIP_DOCS_GATE` and a `core.hooksPath` override are refused by `.claude/hooks/block-hook-skip.sh` for the agent and are not honoured by the hooks.
+
+### Doc-sync policy
+
+The wiki is the project memory and is a separate git repository, reached through the `docs` symlink at the repo root (local, untracked). A commit touching `sysmodule/source/`, `overlay/source/` or `scripts/` is refused unless, in the wiki, a commit made after the previous parent commit touched both `Handoff-Changes.md` and `Handoff-Current-State.md`, and the wiki working tree is clean. A genuine no-op is written as such in the changelog; there is no bypass.
+
+A commit touching the flow files (`Makefile`, `hooks/`, `.github/workflows/`, `scripts/ci/`, `docker-compose*.yml`, `.claude/hooks/`) must also move `Handoff-Dev-Flow.md` or `.claude/skills/dev-flow/SKILL.md` (agent guard `guard-flow-docs.py`).
+
+## CI (`.github/workflows/`)
+
+| Workflow | Trigger | Purpose |
+|----------|---------|---------|
+| `build.yml` | PR, push to `develop` | DCO check, clang-tidy, tests + coverage, build, `dev` pre-release |
+| `_build-base.yml` | reusable | tests (host + integration against LdnServer), per-file coverage >= 80 %, build |
+| `release.yml` | tag `v*` / dispatch | build and publish a release; the tag must be on `main` |
+| `tag-release.yml` | merged PR to `main` | creates the tag from the `release:vX.Y.Z` label and dispatches `release.yml` |
+| `codeql.yml` | PR, push, weekly | CodeQL on the cross-compiled sysmodule |
+| `build-container.yml` | monthly, Dockerfile change | publishes the dev container to GHCR |
+| `submodule-updater.yml` | daily | opens one PR bumping outdated submodules |
+| `issue-automation.yml`, `game-hub-manager.yml` | issues, pushes | deterministic scripted triage (no AI) |
+| `workflow-lint.yml` | PR touching workflows | `actionlint` |
+
+All third-party actions are pinned by commit SHA (Dependabot keeps them current). Workflow tokens default to read-only; each job elevates only what it needs. Untrusted values (labels, issue text, inputs) reach shell steps through `env:` only, never through `${{ }}` interpolation inside `run:`.
+
+## Agent guards (`.claude/`)
+
+`.claude/settings.json` denies hook skipping and force push and wires three PreToolUse guards: `block-hook-skip.sh` (no `--no-verify`, `HUSKY=0`, `SKIP_DOCS_GATE`, hooksPath override), `guard-no-test-deletion.py` (a test file under `tests/` cannot be removed, truncated, or edited so that its test or assertion count drops) and `guard-flow-docs.py` (a commit staging flow files must also move this page or the `dev-flow` skill; it refuses when the staged-file read fails). `settings.local.json` is per developer and git-ignored.
+
+## Releases
+
+Merging a PR into `main` with a `release:vX.Y.Z` label makes `tag-release.yml` tag the merge commit and dispatch `release.yml` (a tag pushed with `GITHUB_TOKEN` cannot start another workflow, only `workflow_dispatch` can). A tag pushed by a person still triggers `release.yml` directly; it verifies the commit is on `main`.
+
+## Make targets
+
+`make build | test | lint | clean | dist | shell | debug IP=...` wrap the Docker Compose services; `make hooks`, `make hooks-check`, `make workflow-lint` are host-side.
+
+## Not adopted from the reference project
+
+No AI-driven issue/ticket handling is used on this public repository: issues are triaged by people and by the deterministic workflows above only.

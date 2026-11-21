@@ -1,0 +1,15 @@
+# Changes log
+
+## 2026-11-21 - docs move to the GitHub wiki, hooks and Makefile aligned on agentic-backend
+
+The Astro GitHub Pages site (`docs/` in the code repo, `docs.yml`, `Doxyfile`) is replaced by the GitHub wiki, linked through the untracked `docs` symlink. The wiki now carries the full Handoff set (Current-State, Project-Overview, Architecture, Features, File-Map, Configuration, Development, Decisions, Known-Issues, Integrations, Changes, Dev-Flow, Delegation, Research-Progress), the Technique and User families with their changelogs, the Design and Roadmap pages, and the generated Reference (one page per C++ source file, rendered from Doxygen XML by `scripts/gen_docs.py`), `Design.md`, `_Sidebar`, `_Footer` and the Home table of contents.
+
+Tooling: `hooks/` (tracked pre-commit, pre-push, wiki pre-commit, `lib.sh`) replaces `scripts/hooks/`; the Makefile gains `hooks`, `hooks-check`, `workflow-lint` and `docs`; compose gains a `docs` service and the `COVERAGE` passthrough on `test`. Impact map: `Makefile`, `docker-compose.yml`, `hooks/`, `scripts/gen_docs.py`, `scripts/hooks_path.py`, the wiki; no sysmodule or overlay code touched.
+
+AI issue handling was deliberately left out (see Handoff-Decisions).
+
+## 2026-11-21 - GitHub Actions hardening, release dispatch, agent guards
+
+Every workflow was audited and fixed: actions pinned by SHA, read-only default `permissions` with per-job elevation, untrusted event data moved to `env:`, `yq` verified by sha256 and `gcovr` pinned in `_build-base.yml`, `|| true` removed from gates, issue-number and title-id inputs validated in `game-hub-manager.yml`, `issue-automation.yml` fixed (unescaped backticks inside double-quoted bash were command substitution, including on user-controlled text; `${{ }}` in `github-script`). `docs.yml` is deleted. `tag-release.yml` now dispatches `release.yml` because a tag pushed with `GITHUB_TOKEN` triggers nothing; `release.yml` accepts that dispatch (`tag_name`, semver check) and its changelog heredoc now expands the version. New `workflow-lint.yml` runs actionlint on workflow changes.
+
+Agent layer: `.claude/settings.json` (deny rules for hook skipping and force push), `.claude/hooks/` (`block-hook-skip.sh`, `guard-no-test-deletion.py`, `guard-flow-docs.py`), `.claude/skills/` (`dev-flow`, `doc-sync`, `doctrinal-integrity`, `sourced-and-verified`, `container-dev`). References to the removed site were fixed in `CLAUDE.md`, `AGENTS.md`, `README.md`, the PR template, CODEOWNERS, `codeql-config.yml` and the P2P comment in `p2p_proxy_server.cpp` (comment only, no code change).
