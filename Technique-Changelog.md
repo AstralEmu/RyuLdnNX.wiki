@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-21 - NetworkTimeout tests
+
+- `tests/stubs/stratosphere.hpp`: `os::Tick`, `os::TimeSpan`, `os::GetSystemTick`, `os::ConvertToTimeSpan` driven by `os::g_host_tick_ms`.
+- `tests/ldn_network_timeout_tests.cpp` (new), `tests/Makefile` target `test-ldn-network-timeout`.
+
 ## 2026-11-21 - LdnNodeMapper tests, node id bounds check
 
 - `tests/stubs/stratosphere.hpp`: libnx scalar aliases (`u8`..`s64`), `os::SdkMutex`, `sf::LargeData`, `sf::PrefersPointerTransferMode`.

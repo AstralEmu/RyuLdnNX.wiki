@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-21 - NetworkTimeout under host coverage
+
+`ldn/ldn_network_timeout.cpp` is measured at 100 % (40/40 lines, 8 tests of the real class, with a controllable host clock). No production code changed.
+
 ## 2026-11-21 - LdnNodeMapper under host coverage, bounds fix, PROMPT.md removed
 
 `ldn/ldn_node_mapper.cpp` is measured at 100 % (69/69 lines, 14 tests of the real class). Writing the test exposed an out-of-bounds write: `UpdateFromNetworkInfo` indexed the node table with the server-supplied signed `nodeId` unchecked; ids outside 0-7 are now ignored (identical for valid data). `PROMPT.md` (the original porting prompt, referenced by nothing) is removed. No wire or protocol change.

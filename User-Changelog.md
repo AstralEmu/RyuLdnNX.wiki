@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-21 - internal test coverage
+
+No change to the software: the idle-disconnect timer is now covered by automated tests.
+
 ## 2026-11-21 - robustness fix
 
 A malformed network description received from the server can no longer corrupt the sysmodule's node table: node ids outside 0-7 are ignored. Normal sessions are unaffected.
