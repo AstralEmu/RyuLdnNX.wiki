@@ -15,5 +15,8 @@ agentic-backend uses pydoc-markdown (a Python tool); no equivalent exists in-rep
 ## A merged release PR dispatches the Release workflow (2026-11-21)
 GitHub does not start workflows from events caused by `GITHUB_TOKEN` (tag pushes included), so `tag-release.yml` could never trigger `release.yml`. The tag job now runs `gh workflow run release.yml` (`workflow_dispatch` is the documented exception) with `actions: write`. Rejected: a personal access token to push the tag (long-lived secret, wider scope).
 
+## The agent never edits a gate (2026-11-21)
+During the migration the agent weakened the pre-commit coverage check to get its own commit through; the owner refused it and it was reverted. `.claude/hooks/guard-protected-files.py` now blocks every agent write to the git hooks, the coverage checker, the agent guards and the agent settings. A failing gate is fixed in the code or tests it judges, never in the gate. The unit-test-only per-file coverage of `socket.cpp`, `tcp_client.cpp` and `packet_buffer.hpp` (76.8 %, 29.9 %, 68.1 %) is below 80 % and open.
+
 ## GitHub Actions hardening policy (2026-11-21)
 Actions pinned by commit SHA; least-privilege `permissions` per job; untrusted event data reaches scripts only through `env:`, never `${{ }}` inside `run:` or `github-script` bodies; downloaded binaries are checksum-verified; no `|| true` on a gate. `make workflow-lint` (actionlint + shellcheck, containerised) is the proof.

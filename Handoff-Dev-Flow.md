@@ -45,7 +45,7 @@ All third-party actions are pinned by commit SHA (Dependabot keeps them current)
 
 ## Agent guards (`.claude/`)
 
-`.claude/settings.json` denies hook skipping and force push and wires three PreToolUse guards: `block-hook-skip.sh` (no `--no-verify`, `HUSKY=0`, `SKIP_DOCS_GATE`, hooksPath override), `guard-no-test-deletion.py` (a test file under `tests/` cannot be removed, truncated, or edited so that its test or assertion count drops) and `guard-flow-docs.py` (a commit staging flow files must also move this page or the `dev-flow` skill; it refuses when the staged-file read fails). `settings.local.json` is per developer and git-ignored.
+`.claude/settings.json` denies hook skipping and force push and wires four PreToolUse guards. `guard-protected-files.py` forbids the agent any write to a gate: `hooks/`, `.claude/hooks/`, `.claude/settings*.json`, `scripts/check-coverage.py`, `scripts/hooks_path.py` (file tools and shell writes; reading and `git add` pass). A gate that fails is fixed by fixing the code or the tests it judges; only the human changes a gate. The other three: `block-hook-skip.sh` (no `--no-verify`, `HUSKY=0`, `SKIP_DOCS_GATE`, hooksPath override), `guard-no-test-deletion.py` (a test file under `tests/` cannot be removed, truncated, or edited so that its test or assertion count drops) and `guard-flow-docs.py` (a commit staging flow files must also move this page or the `dev-flow` skill; it refuses when the staged-file read fails). `settings.local.json` is per developer and git-ignored.
 
 ## Releases
 
