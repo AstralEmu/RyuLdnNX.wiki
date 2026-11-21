@@ -15,7 +15,7 @@ Authoritative description of how a change travels from a branch to `develop`. It
 
 | Hook | What it judges |
 |------|----------------|
-| `pre-commit` | Doc-sync policy (below), test-deletion guard, then host unit tests + per-file coverage of the staged sources in the build container |
+| `pre-commit` | Doc-sync policy (below), test-deletion guard, then host unit tests in the build container, with the >= 80 % per-file coverage judged on the staged sources only (`check-coverage.py --only`); the full per-file gate needs the integration suite and is enforced by CI |
 | `pre-push` | Branch name, branch not behind its remote, wiki not behind its remote, then publishes the wiki |
 | wiki `pre-commit` | Refuses a commit in the wiki off its default branch (detached HEAD included) |
 
