@@ -1,5 +1,12 @@
 # Technical changelog
 
+## 2026-11-22 - LDN MITM service under host tests, test-build ODR defect fixed
+
+- New suite `test-ldn-mitm-service`: the real `ldn/ldn_mitm_service.cpp` linked with the real communication service, shared state, whitelist and network stack on the host stand-ins; 9 tests, 34/34 lines by gcov.
+- Host stand-in extended (`tests/stubs/stratosphere.hpp`) with the MITM process info, `ProgramId`/`ProcessId`, `::Service` and the `sf` shared-pointer/out types.
+- Defect fixed in `network/tcp_client.hpp`: a `#ifdef TEST_BUILD` shim redefined `Mutex` with a different size than the stand-in used by other translation units (ODR violation); `TcpClient`'s constructor overflowed the heap (AddressSanitizer: heap-buffer-overflow). The shim is removed, the header always includes `<stratosphere.hpp>`. The Switch build never compiled the shim, so its behaviour is unchanged.
+- `bsd/bsd_mitm_service.cpp` is not hostable yet: the suite defines the one function of it that the communication service calls (`CleanupAbandonedServices`), to be dropped once that file has its own suite.
+
 ## 2026-11-21 - P2P, proxy sockets, UPnP and DNS under test; four defects fixed
 
 - New host stand-ins: `tests/stubs/miniupnpc/miniupnpc.h` (scripted answers, recorded calls, same ownership contract as the real control URL) and `tests/stubs/netdb.h` (positive `EAI_*` values; not checked against the devkitPro headers). `tests/stubs/stratosphere.hpp` gains `os::Event` (generation based), `TimeSpan` incl. `GetNanoSeconds`, `ConditionVariable`, `ThreadType` and the thread functions, `Mutex::Lock/Unlock`, `LowestThreadPriority`, `SetThreadNamePointer`, `svc::SleepThread`, `armGetSystemTick`, `AMS_UNUSED`, `R_ABORT_UNLESS`.
