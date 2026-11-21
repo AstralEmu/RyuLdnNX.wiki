@@ -16,7 +16,7 @@
 > `PAT_PKG` secret; `_build-base.yml` is called without `secrets:` so the
 > coverage-badge secret is probably unavailable; `codeql.yml` runs in the
 > unpinned `:latest` dev container image; tracked leftovers
-> `sysmodule/source/ldn/ldn_icommunication.cpp.bak` and
+> (correction: `sysmodule/source/ldn/ldn_icommunication.cpp.bak` is untracked and git-ignored by `*.bak`, so not a repo leftover) and
 > `.github/agents/bmd-custom-core-bmad-master.agent.md`. Not yet proven: the
 > hooks on a real commit, the compose `docs` service, the `.gdbinit` claims in
 > Technique-Debugging.
