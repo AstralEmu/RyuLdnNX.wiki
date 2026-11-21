@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-21 - overlay input checks
+
+The overlay service now rejects a passphrase or server host that fills its whole transfer field without an end marker, instead of reading past it. Valid values behave as before.
+
 ## 2026-11-21 - internal test coverage
 
 No change to the software: the LDN state machine, shared state, game list loader and configuration service are now covered by automated tests.

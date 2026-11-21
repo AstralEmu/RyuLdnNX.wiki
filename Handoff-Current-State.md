@@ -33,4 +33,4 @@
 >
 > **Coverage ticket**: `ldn/ldn_proxy_buffer.cpp` at 100 % (83/83); a real overwrite defect in its ring buffer was fixed (see Technique-Changelog). Unmeasured files: 44.
 >
-> **Coverage ticket**: `ldn/ldn_state_machine.cpp`, `ldn/ldn_shared_state.cpp`, `ldn/ldn_client_process_monitor.cpp`, `config/game_whitelist.cpp` and `ldn/ldn_config_service.cpp` at 100 % (see Technique-Changelog). Unmeasured files: 39. Next: `ldn_packet_dispatcher`, `ldn_proxy_handler`, `ldn_session_handler`, `config_ipc_service`, `dns_wrap`, `upnp_port_mapper`, then `bsd/`, `p2p/`, `ldn_icommunication`, the MITM services and `main.cpp`.
+> **Coverage ticket**: `ldn/ldn_state_machine.cpp`, `ldn/ldn_shared_state.cpp`, `ldn/ldn_client_process_monitor.cpp`, `config/game_whitelist.cpp`, `ldn/ldn_config_service.cpp` and `config/config_ipc_service.cpp` at 100 % (see Technique-Changelog). Unmeasured `.cpp` files: 10 (`p2p/upnp_port_mapper`, `network/dns_wrap`, `bsd/proxy_socket`, `bsd/proxy_socket_manager`, `p2p/p2p_proxy_client`, `p2p/p2p_proxy_server`, `ldn/ldn_mitm_service`, `ldn/ldn_icommunication`, `bsd/bsd_mitm_service`, `main`); the earlier counts above were wrong.

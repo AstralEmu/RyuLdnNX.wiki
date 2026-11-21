@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-21 - ryu:cfg service under host coverage, two input-bound fixes
+
+`config/config_ipc_service.cpp` (197 lines) is measured at 100 % by `tests/config_ipc_service_real_tests.cpp` (13 tests of the real service, on the real `SharedState` and config file functions; save/reload/initialize work on `CONFIG_PATH`, which the tests create and remove, so they need a root container). Two reproduced input-bound defects fixed: `SetPassphrase` scanned up to 64 characters in a 64-byte IPC buffer (a full buffer was read one byte past its end), and `SetServerAddress` scanned up to 128 characters in a 64-byte field (an unterminated field ran on into the port bytes). Both now stop at the IPC buffer size; valid inputs behave as before. Dead null guards of the two validators removed (callers pass arrays). Not validated on a console.
+
 ## 2026-11-21 - Five more files under host coverage, config result mapping shared
 
 `ldn/ldn_state_machine.cpp` (189 lines), `ldn/ldn_shared_state.cpp` (125), `ldn/ldn_client_process_monitor.cpp` (9), `config/game_whitelist.cpp` (81) and `ldn/ldn_config_service.cpp` (138) are measured at 100 % by tests of the real sources (`tests/*_real_tests.cpp`, `ldn_client_process_monitor_tests.cpp`, `game_whitelist_tests.cpp`, `ldn_config_service_tests.cpp`). Host standard raised to C++20 (the stand-in uses concepts). `tests/test_harness.hpp` gives every suite the same macros and report. Production edits, all behaviour-preserving: dead private `TransitionTo`/`IsValidTransition` removed from `LdnStateMachine` (never called, proven by grep); unreachable null/empty guard removed from `ParseHexId` (only called with a non-empty line buffer); `SaveConfig`/`ReloadConfig` now share `LdnConfigService::ToIpcResult` instead of two identical switches. Generated `.gdb` files refreshed by `gdb_codegen.py generate`. Not validated on a console.

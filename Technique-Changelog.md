@@ -1,5 +1,11 @@
 # Technical changelog
 
+## 2026-11-21 - ryu:cfg ConfigService under test
+
+- `tests/stubs/stratosphere.hpp`: `sf::Out::operator->`, `R_THROW`, `R_DEFINE_NAMESPACE_RESULT_MODULE`, `R_DEFINE_ERROR_RESULT` (same bit packing as the real Result), `AMS_SF_METHOD_INFO` accepts the version-range arguments.
+- New suite `test-config-ipc-service-real` (`config_ipc_service_real_tests.cpp`): version/status, flag round trips, validation rejects (control and non-ASCII characters, `; | & \``, level above 4), runtime state getters, save/reload/initialize against `CONFIG_PATH` (absent file, written file, directory in place of the file).
+- Production: `SetPassphrase` validates against `buf.size() - 1` (was `MAX_PASSPHRASE_LENGTH`, one past the IPC buffer); `SetServerAddress` validates against `sizeof(host) - 1` (was `MAX_HOST_LENGTH`, larger than the 64-byte IPC field); null guards of `ValidatePassphrase`/`ValidateHost` removed (unreachable).
+
 ## 2026-11-21 - State machine, shared state, process monitor, whitelist, config service under test
 
 - `tests/stubs/stratosphere.hpp`: `sf::LargeData`, `sf::ClientProcessId`, `sf::Out<T>`, `os::SystemEvent` (stable distinct handle, signal count), `ams::fs` (one in-memory file with open/size/read failure injection), `R_FAILED`, `R_SUCCEED`, and `AMS_SF_*` macros that check method existence. Host build is `-std=c++20`.
