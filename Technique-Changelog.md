@@ -1,5 +1,18 @@
 # Technical changelog
 
+## 2026-11-21 - P2P, proxy sockets, UPnP and DNS under test; four defects fixed
+
+- New host stand-ins: `tests/stubs/miniupnpc/miniupnpc.h` (scripted answers, recorded calls, same ownership contract as the real control URL) and `tests/stubs/netdb.h` (positive `EAI_*` values; not checked against the devkitPro headers). `tests/stubs/stratosphere.hpp` gains `os::Event` (generation based), `TimeSpan` incl. `GetNanoSeconds`, `ConditionVariable`, `ThreadType` and the thread functions, `Mutex::Lock/Unlock`, `LowestThreadPriority`, `SetThreadNamePointer`, `svc::SleepThread`, `armGetSystemTick`, `AMS_UNUSED`, `R_ABORT_UNLESS`.
+- New suites: `test-upnp-port-mapper`, `test-dns-wrap`, `test-proxy-socket`, `test-p2p-client-real`, `test-p2p-server-real`. The two P2P suites link the real sources with `-Wl,--wrap` fault injection on the socket calls (and `--wrap=malloc` for the client). The Makefile has no header dependencies: delete the `.o` files after editing a header.
+- `P2pProxyServer`, three reproduced defects (ASAN/gdb, see `.claude/debug/reap-zombie-use-after-free.md` in the code repo): zombie sessions were freed while their thread ran and then deleted a second time; `OnSessionDisconnected` deleted the session from its own thread and kept using it; `Stop()` deadlocked against a receive thread waiting for the same mutex. `Stop()` now hands sessions to the zombie queue and waits (bounded by `STOP_SESSION_WAIT_MS`) before reaping.
+- `P2pProxyServer`, leak: with the 8-slot stack pool exhausted the accepted session (64 KB) and its fd were never released; `AcceptLoop` now frees it.
+- `P2pProxyServer`, use after free: a peer that never authenticated had a receive thread owned by nobody, so `Stop()` could not end it and it later called into the freed server (crash seen in gdb). Every started session is now tracked in `m_live_sessions[]`; `AcceptLoop` registers and starts under the lock, `Stop()` disconnects and waits for all of them.
+- `P2pProxyServer`, security: a ProxyData whose source IP was forged was dropped for the other joiners but still delivered to the host callback. `RouteMessage` now returns false on a rejected spoof and `HandleProxyData` stops. The legacy-broadcast branch of `HostShouldReceive` was reachable only through that bug and is removed.
+- `new (std::nothrow)` in `UpnpPortMapper` and `P2pProxyServer::AcceptLoop`: the sysmodule heap returns nullptr under pressure and the build has no `-fcheck-new`.
+- `RouteConnectRequest` deadlock in the proxy socket manager fixed with a recursive mutex; proven-dead code removed from `proxy_socket*`, and the dead guards of `dns_wrap` replaced by a `static_assert`.
+- Measured by gcov in this change: `p2p/p2p_proxy_server.cpp` 662/662 lines (instantiations of `RouteMessage` merged). Not validated on a console or against a live server.
+- Observed, left unchanged: `HandleConnectResponse` never changes the socket state; `P2pProxyClient::Disconnect` after a host-initiated close does not join the thread; address comparisons in `RouteConnect*` are inconsistent.
+
 ## 2026-11-21 - ryu:cfg ConfigService under test
 
 - `tests/stubs/stratosphere.hpp`: `sf::Out::operator->`, `R_THROW`, `R_DEFINE_NAMESPACE_RESULT_MODULE`, `R_DEFINE_ERROR_RESULT` (same bit packing as the real Result), `AMS_SF_METHOD_INFO` accepts the version-range arguments.

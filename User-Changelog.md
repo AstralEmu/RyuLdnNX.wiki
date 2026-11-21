@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-21 - hosting fixes
+
+When hosting, a player could send game packets with another player's address as their source and have them delivered to the host; they are now dropped. Stopping or leaving a hosted network no longer risks a crash from a player who had connected without finishing authentication, and a rejected extra player no longer leaks memory.
+
 ## 2026-11-21 - overlay input checks
 
 The overlay service now rejects a passphrase or server host that fills its whole transfer field without an end marker, instead of reading past it. Valid values behave as before.

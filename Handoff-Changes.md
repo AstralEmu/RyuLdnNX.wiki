@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-21 - P2P server, P2P client, proxy sockets, UPnP, DNS under host tests
+
+Tests of the real sources for `p2p/p2p_proxy_server.cpp` (54 tests, 662/662 lines by gcov, 15 consecutive runs without failure, clean under AddressSanitizer), `p2p/p2p_proxy_client.cpp`, `bsd/proxy_socket*.cpp`, `p2p/upnp_port_mapper.cpp` and `network/dns_wrap.cpp`. Defects found by reproduction and fixed in `p2p_proxy_server.cpp`: double free / use after free in zombie reaping, session deleted from its own thread, `Stop()` deadlock, leak when the stack pool is exhausted, receive threads of unauthenticated peers outliving the server, forged-source ProxyData delivered to the host. A recursive mutex fixes a deadlock in `RouteConnectRequest`. Wire format untouched; only forged packets are now dropped. Not validated on a console.
+
 ## 2026-11-21 - ryu:cfg service under host coverage, two input-bound fixes
 
 `config/config_ipc_service.cpp` (197 lines) is measured at 100 % by `tests/config_ipc_service_real_tests.cpp` (13 tests of the real service, on the real `SharedState` and config file functions; save/reload/initialize work on `CONFIG_PATH`, which the tests create and remove, so they need a root container). Two reproduced input-bound defects fixed: `SetPassphrase` scanned up to 64 characters in a 64-byte IPC buffer (a full buffer was read one byte past its end), and `SetServerAddress` scanned up to 128 characters in a 64-byte field (an unterminated field ran on into the port bytes). Both now stop at the IPC buffer size; valid inputs behave as before. Dead null guards of the two validators removed (callers pass arrays). Not validated on a console.
