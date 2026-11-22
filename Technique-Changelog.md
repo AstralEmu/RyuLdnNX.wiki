@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-22 - Template instantiation coverage
+
+- `RouteMessage` is instantiated per message type; each control handler now runs the zero-source, spoof-drop and `0xc0a800ff` broadcast translation paths in the P2P server suite.
+- `encode<T>` instantiations are exercised for success and `BufferTooSmall` in the protocol suite. No source change.
+
 ## 2026-11-22 - BSD MITM service under host tests
 
 - New suite `test-bsd-mitm-service`: the real `bsd/bsd_mitm_service.cpp` (unity include) with the real proxy socket manager; bsd:u is `host_mitm::g_dispatch_hook`, which records command id, input, buffers and flags of every forwarded call. 95 tests, 968/968 lines by gcov.

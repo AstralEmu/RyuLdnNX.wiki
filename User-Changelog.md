@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-22 - test coverage
+
+No change to the software: more automated tests of the packet encoding and the peer-to-peer relay.
+
 ## 2026-11-22 - socket service tests
 
 No change to the software: the socket (bsd) interception code is now covered by automated tests.

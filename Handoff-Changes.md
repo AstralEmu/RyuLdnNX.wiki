@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-22 - Per-instantiation coverage closed
+
+The gate counts each template instantiation separately. New tests: `encode<T>` success and too-small-buffer paths for ConnectPrivateRequest, ExternalProxyConfig, ProxyConfig and ExternalProxyConnectionState (`tests/protocol_tests.cpp`); the P2P server control messages (ProxyConnect, ProxyConnectReply, ProxyDisconnect) under zero source, spoofed source and legacy broadcast rules (`tests/p2p_proxy_server_real_tests.cpp`). All 53 linked files have no zero-count line, including per instantiation (gcovr, merge-use-line-max).
+
 ## 2026-11-22 - BSD MITM service host suite
 
 `bsd/bsd_mitm_service.cpp` is measured at 100 % of its lines (968/968 by gcov) by `tests/bsd_mitm_service_tests.cpp` (95 tests). The test includes the service source to reach its file-local tables; the real bsd:u is a recording fake behind the host dispatch stand-in, the proxy sockets are the real ones. The unreachable null guard of `EraseSocketInfoEntry` is removed (both callers pass a live slot).
