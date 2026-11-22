@@ -203,6 +203,8 @@ uint16_t GetPrivatePort() const
 
 Get the private (local) port.
 
+**Returns:** Local TCP port the server listens on
+
 ### `GetPublicPort`
 
 ```cpp
@@ -210,6 +212,8 @@ uint16_t GetPublicPort() const
 ```
 
 Get the public (UPnP) port.
+
+**Returns:** Externally mapped port advertised to peers
 
 ### `NatPunch`
 
@@ -366,7 +370,14 @@ Packets whose dest matches this value or the configured broadcast address are di
 void SetHostDataCallback(HostProxyDataCallback callback, void *user_data)
 ```
 
-Register the in-process inbound sink. Pass nullptr to detach.
+Register the in-process inbound sink.
+
+Pass nullptr as callback to detach.
+
+**Parameters**
+
+- `callback` — Function invoked for host-bound proxy packets
+- `user_data` — Opaque pointer handed back to the callback
 
 ### `BroadcastFromHost`
 
@@ -570,6 +581,8 @@ uint32_t GetVirtualIpAddress() const
 
 Get assigned virtual IP.
 
+**Returns:** Virtual IP assigned to this session (0 before auth)
+
 ### `SetVirtualIp`
 
 ```cpp
@@ -577,6 +590,10 @@ void SetVirtualIp(uint32_t ip)
 ```
 
 Set virtual IP (called after auth).
+
+**Parameters**
+
+- `ip` — Virtual IP to assign to this session
 
 ### `GetRemoteIp`
 
@@ -586,6 +603,8 @@ uint32_t GetRemoteIp() const
 
 Get remote (physical) IP.
 
+**Returns:** Physical IP of the connected peer
+
 ### `IsAuthenticated`
 
 ```cpp
@@ -594,6 +613,8 @@ bool IsAuthenticated() const
 
 Check if session is authenticated.
 
+**Returns:** true once the peer has been authenticated
+
 ### `SetAuthenticated`
 
 ```cpp
@@ -601,6 +622,10 @@ void SetAuthenticated(bool auth)
 ```
 
 Mark as authenticated.
+
+**Parameters**
+
+- `auth` — New authentication state
 
 ### `Start`
 
@@ -656,3 +681,5 @@ bool IsConnected() const
 ```
 
 Check if session is connected.
+
+**Returns:** true while the peer connection is alive

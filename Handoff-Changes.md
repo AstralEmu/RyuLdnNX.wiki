@@ -1,5 +1,12 @@
 # Changes log
 
+## 2026-11-22 - Style gate: bypass markers are errors, full Doxygen context
+
+- `scripts/style.py` now fails on any marker whose only purpose is to hide a violation: Doxygen `cond`/`endcond`/`private`/`internal`/`hideinitializer`/`nosubgrouping` commands, placeholder tags (`@return n/a`, `@param x none`), "Doxygen artifact/workaround" notes and `clang-format off|on`. Reproduced on a sample: the old gate accepted `} __attribute__((packed));  ///< Packed. @return n/a`, the new one rejects it. The tree has zero hits.
+- Doxygen is always fed every tracked file and only the warnings about the requested files are kept. Before, `check <subset>` (the pre-commit use) could not see a declaration living in another file and reported a false "documented symbol was not declared" (seen on a stand-in definition of `BsdMitmService::CleanupAbandonedServices`).
+- Doxygen predefines `__attribute__(x)` and `AMS_SF_DEFINE_INTERFACE(a,b,c,d)` away: the trailing `__attribute__((packed))` was parsed as a function, and the Atmosphere interface macro (used without a final `;`) swallowed the next declaration, which made 25 definitions of `config_ipc_service.cpp` unmatched.
+- Existing `NOLINT` comments (13, each with a justification) are not covered by the bypass check; removing them means changing production code and is an open decision.
+
 ## 2026-11-22 - Workflow secrets and style-gate fixes
 
 - `scripts/style.py check [files...]` limits the gate to the given files; the pre-commit hook feeds it the staged C/C++ files.

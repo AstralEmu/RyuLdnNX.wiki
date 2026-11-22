@@ -232,6 +232,8 @@ Maximum number of A records returned by a single getaddrinfo call.
 void __wrap_freeaddrinfo(struct addrinfo *res)
 ```
 
+Forward declaration for EAI_MEMORY cleanup in __wrap_getaddrinfo.
+
 Frees a list built by __wrap_getaddrinfo.
 
 Each node is one malloc block (addrinfo + sockaddr_in), so a single std::free per node releases ai_addr too.
@@ -289,8 +291,10 @@ const char * __wrap_gai_strerror(int)
 
 gai_strerror replacement returning one fixed message.
 
+The EAI_* code argument is ignored.
+
 **Parameters**
 
-- `ecode` — EAI_* code (unused).
+- `ecode` — EAI_* code (unnamed in the definition, ignored).
 
 **Returns:** Static string "dns error"; never null, must not be freed.

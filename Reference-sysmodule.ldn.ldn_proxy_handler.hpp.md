@@ -363,6 +363,16 @@ bool matches(uint32_t src_ip, uint16_t src_port, uint32_t dst_ip, uint16_t dst_p
 
 Check if this connection matches the given parameters.
 
+**Parameters**
+
+- `src_ip` — Source IPv4 address
+- `src_port` — Source port
+- `dst_ip` — Destination IPv4 address
+- `dst_port` — Destination port
+- `proto` — Transport protocol (TCP or UDP)
+
+**Returns:** true if every field equals the stored connection
+
 ### `matches`
 
 ```cpp
@@ -370,3 +380,9 @@ bool matches(const protocol::ProxyInfo &info) const
 ```
 
 Check if this connection matches a ProxyInfo.
+
+**Parameters**
+
+- `info` — Proxy info carrying the endpoints and protocol
+
+**Returns:** true if every field equals the stored connection

@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-22 (style gate at zero)** - `scripts/style.py check` on the whole tree prints nothing (rc=0), including the new bypass check; 49 host test suites pass with coverage (rc=0) and `docker compose run build` (sysmodule + overlay) succeeds (rc=0). The documentation sweep of the sources is not committed yet. Open: whole-tree style in CI, a wider clang-tidy scope, the extra Python-side checks (types, inspections, security, memory, sanitizers) and the rule "anything not unit-testable must be covered by integration tests, else a coverage error". Nothing run on a console.
+
 > **2026-11-22 (commit gate)** - the pre-commit hook runs the style gate on the staged C/C++ files (`style.py check <files>`); whole-tree CI enforcement waits for the Doxygen backlog (about 4400 lines) to reach zero, and the doc agents are paused by the API quota (resume after 15:30). Not yet done: a wider clang-tidy scope (overlay, tests, headers).
 >
 > **2026-11-22 (workflow security)** - GHCR login uses `GITHUB_TOKEN`, the badge secret is forwarded to the reusable workflow (actionlint clean). Unverified until the next CI run: package write access of `GITHUB_TOKEN`. `codeql.yml` still on `:latest`. The style gate no longer reports false parameter/return warnings (Doxygen HTML backend on); about 4400 real lines remain, and the root-owned files came from compose services running as root; they now run as the caller (verified: test and build leave 0 root files).

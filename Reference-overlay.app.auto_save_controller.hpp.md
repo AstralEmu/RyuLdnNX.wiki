@@ -20,6 +20,12 @@ void Update(bool isDirty)
 
 Call once per frame. Marks OverlayState as saved if auto-save fires.
 
+While dirty and no LDN session is active, counts frames and saves after AutoSaveDelayFrames. An active LDN session or a clean state resets the counter. Also counts the "Saved!" indicator down.
+
+**Parameters**
+
+- `isDirty` — true when the overlay has unsaved config changes.
+
 ### `ForceSave`
 
 ```cpp
@@ -44,6 +50,8 @@ bool IsConfirmVisible() const
 
 Whether the "Saved!" flash indicator should be visible.
 
+**Returns:** true while the confirm counter has frames left.
+
 ### `GetIndicatorText`
 
 ```cpp
@@ -51,6 +59,8 @@ std::string GetIndicatorText() const
 ```
 
 Get the text for the config dirty indicator.
+
+**Returns:** "Saved!" during the confirm flash, else "Saved" or an "Unsaved changes" warning from the overlay dirty flag.
 
 ## Functions and declarations
 
@@ -60,7 +70,11 @@ Get the text for the config dirty indicator.
 bool DoSaveConfig()
 ```
 
-Persist config via IPC. Returns true on success.
+Persist the sysmodule config to the SD card through IPC.
+
+Does nothing unless the overlay state is Loaded. On success the overlay dirty flag is cleared with OverlayState::MarkSaved().
+
+**Returns:** true if the sysmodule reported ConfigResult Success.
 
 ### `DoReloadConfig`
 
@@ -68,4 +82,8 @@ Persist config via IPC. Returns true on success.
 bool DoReloadConfig()
 ```
 
-Reload config from disk via IPC. Returns true on success.
+Reload the sysmodule config from the SD card through IPC.
+
+Does nothing unless the overlay state is Loaded. In-memory sysmodule changes are discarded; the overlay dirty flag is not touched here.
+
+**Returns:** true if the sysmodule reported ConfigResult Success.

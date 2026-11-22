@@ -14,7 +14,11 @@ Extracted from auto_save_controller.hpp to avoid dependency on the AutoSaveContr
 bool DoSaveConfig()
 ```
 
-Save config via IPC. Returns true on success.
+Persist the sysmodule config to the SD card through IPC.
+
+Does nothing unless the overlay state is Loaded. On success the overlay dirty flag is cleared with OverlayState::MarkSaved().
+
+**Returns:** true if the sysmodule reported ConfigResult Success.
 
 ### `DoReloadConfig`
 
@@ -22,4 +26,8 @@ Save config via IPC. Returns true on success.
 bool DoReloadConfig()
 ```
 
-Reload config from disk via IPC. Returns true on success.
+Reload the sysmodule config from the SD card through IPC.
+
+Does nothing unless the overlay state is Loaded. In-memory sysmodule changes are discarded; the overlay dirty flag is not touched here.
+
+**Returns:** true if the sysmodule reported ConfigResult Success.

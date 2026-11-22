@@ -1,5 +1,11 @@
 # Technical changelog
 
+## 2026-11-22 - style.py: bypass check, doc context
+
+- New `Style.bypass_violations` and the `_BYPASS` regex; run by `run_check` between the width and the Doxygen checks.
+- `Style.doc_violations(files, context=None)`: Doxygen `INPUT` is `context` (all tracked files by default) plus `files`; lines naming another tracked file are dropped, path-less `<name>:1:` lines are kept.
+- `_doxyfile`: `ENABLE_PREPROCESSING`, `MACRO_EXPANSION`, `EXPAND_ONLY_PREDEF` and `PREDEFINED = __attribute__(x)= AMS_SF_DEFINE_INTERFACE(a,b,c,d)=`.
+
 ## 2026-11-22 - Workflow secrets, style service user
 
 - `style.py check` accepts file paths (`run_check(only)`), used by the pre-commit hook on staged files.

@@ -2,6 +2,10 @@
 
 ## 2026-11-22 - commit checks
 
+No change to the software: the commit checks now also reject comments or markers that only hide a documentation or formatting problem.
+
+## 2026-11-22 - commit checks
+
 No change to the software: commits are now checked for formatting and documentation of the files they touch.
 
 ## 2026-11-22 - build pipeline

@@ -50,6 +50,8 @@ bool IsInitialized() const
 
 Check if initialized.
 
+**Returns:** true once Initialize() has been called.
+
 ### `GetConfig`
 
 ```cpp
@@ -57,6 +59,8 @@ const Config & GetConfig() const
 ```
 
 Get current configuration (read-only).
+
+**Returns:** Reference to the in-memory config, valid for the singleton's lifetime.
 
 ### `Save`
 
@@ -88,6 +92,8 @@ const char * GetServerHost() const
 
 Get server host.
 
+**Returns:** NUL-terminated host name, owned by the manager.
+
 ### `SetServerHost`
 
 ```cpp
@@ -107,6 +113,8 @@ uint16_t GetServerPort() const
 ```
 
 Get server port.
+
+**Returns:** TCP port of the Ryujinx LDN server.
 
 ### `SetServerPort`
 
@@ -128,6 +136,8 @@ bool GetLdnEnabled() const
 
 Get LDN enabled state.
 
+**Returns:** true when LDN interception is enabled.
+
 ### `SetLdnEnabled`
 
 ```cpp
@@ -147,6 +157,8 @@ const char * GetPassphrase() const
 ```
 
 Get passphrase.
+
+**Returns:** NUL-terminated passphrase, empty when none is set; owned by the manager.
 
 ### `SetPassphrase`
 
@@ -172,6 +184,8 @@ bool GetUsePassphrase() const
 
 Get use_passphrase state.
 
+**Returns:** true when rooms are filtered by passphrase.
+
 ### `SetUsePassphrase`
 
 ```cpp
@@ -194,6 +208,8 @@ bool GetDebugEnabled() const
 
 Get debug enabled state.
 
+**Returns:** true when debug logging is enabled.
+
 ### `SetDebugEnabled`
 
 ```cpp
@@ -213,6 +229,8 @@ uint32_t GetDebugLevel() const
 ```
 
 Get debug log level.
+
+**Returns:** Log level, 0 to 3.
 
 ### `SetDebugLevel`
 
@@ -245,3 +263,5 @@ bool HasUnsavedChanges() const
 ```
 
 Check if config has unsaved changes.
+
+**Returns:** true when a setter ran since the last Save() or Reload().

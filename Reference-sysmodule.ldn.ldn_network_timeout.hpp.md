@@ -104,3 +104,5 @@ bool IsActive() const
 ```
 
 Check if timeout is currently active.
+
+**Returns:** true while a timeout is armed

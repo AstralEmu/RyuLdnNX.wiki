@@ -81,6 +81,8 @@ size_t count() const
 
 Get number of messages in buffer.
 
+**Returns:** Count of messages currently stored
+
 ### `clear`
 
 ```cpp
@@ -142,6 +144,8 @@ bool is_enabled() const
 
 Check if logging is enabled.
 
+**Returns:** true when logging is enabled
+
 ### `get_level`
 
 ```cpp
@@ -149,6 +153,8 @@ LogLevel get_level() const
 ```
 
 Get current log level.
+
+**Returns:** Active log level
 
 ### `SetEnabled`
 
