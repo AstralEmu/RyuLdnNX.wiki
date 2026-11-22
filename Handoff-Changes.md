@@ -1,5 +1,13 @@
 # Changes log
 
+## 2026-11-22 - clang-tidy at zero without NOLINT
+
+- The 12 baseline clang-tidy warnings are fixed in the code (ownership), and the 13 NOLINT markers of the sysmodule are gone: MITM constructors `std::move`, `getaddrinfo` nodes in a `unique_ptr` with `std::free` deleter, miniupnpc structs as `unique_ptr` members, sessions moved into the zombie queue, P2P client/server/sessions in `unique_ptr`. `config_ipc_service.hpp` lost its macro-usage NOLINT.
+- `scripts/style.py` `_BYPASS` now also rejects `NOLINT`, `cppcheck-suppress`, `NOSONAR`, `lgtm`, `#pragma GCC/clang diagnostic` and `no_sanitize`/thread-safety opt-outs anywhere in the tree. `tests/client_tests.cpp` no longer needs a diagnostic pragma for the self-move test.
+- New test `a_registered_session_ending_with_a_full_pool_is_left_alive`.
+- Proof: `docker compose run lint` rc=0 with no warning, `style check` rc=0, 49 suites with coverage rc=0, surface gate 31 of 31 at 100 %, `docker compose run build` rc=0.
+- Open: `// codeql[...]` suppression comments (8 sites) are not yet rejected by `_BYPASS` nor fixed.
+
 ## 2026-11-22 - Coverage surface gate
 
 - New `scripts/check-coverage-surface.py`: every tracked `.c`/`.cpp` under `sysmodule/source/` must be measured by some test binary and have no line executed by neither the unit nor the integration run (gcovr merges every `.gcda`). Currently 31 of 31 files at 100 %.

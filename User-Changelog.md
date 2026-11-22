@@ -1,5 +1,10 @@
 # User changelog
 
+## 2026-11-22 - internal code quality
+
+No visible change: memory ownership in the network and P2P code is now explicit and checked by the static analysis.
+
+
 ## 2026-11-22 - test coverage
 
 No change to the software: the tests now have to execute every line of the sysmodule.

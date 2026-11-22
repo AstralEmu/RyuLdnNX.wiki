@@ -20,6 +20,9 @@ Inventory of what the reference project's gate runs (`make check-back`, `lint-st
 | dependencies, secrets | Dependabot, secret scanning; local `gitleaks`, `osv-scanner` | Heavy | todo |
 | pre-push: branch name, not behind remote | `hooks/pre-push` | Push | done |
 
+## clang-tidy findings are fixed by ownership, never by NOLINT (2026-11-22)
+Baseline of the CI `lint` gate: 12 warnings. Each got a real fix with the same behaviour: `std::move` instead of `std::forward` on the MITM constructors; `unique_ptr` with a `free` deleter for the `getaddrinfo` nodes; `unique_ptr` members for the miniupnpc structs (constructor `noexcept`, the sysmodule builds without exceptions); sessions moved into the zombie queue instead of `release()` plus `reset()`; `unique_ptr` for the P2P client, server and accepted sessions. Two `const_cast` NOLINTs were unnecessary (`SfBuffer::ptr` is `const void*` in libnx). Where a session must be left alive on purpose (full zombie pool), the `release()` result is kept in a named variable and a test covers the branch. Rejected: new NOLINT, disabling checks.
+
 ## Whatever unit tests cannot reach must be covered by integration tests, else an error (2026-11-22)
 Same rule as the Python side of the owner's projects: no coverage exemption, no `NOLINT`/exclusion list. `check-coverage-surface.py` enforces 100 % of lines over the union of unit and integration runs, and fails on a source no test binary measures. Dead code is removed rather than excluded; a duplicated guard moves to the callee. Rejected: per-file thresholds below 100 %, `|| true` on the integration run.
 

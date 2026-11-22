@@ -1,5 +1,12 @@
 # Technical changelog
 
+## 2026-11-22 - Ownership instead of NOLINT
+
+- `dns_wrap.cpp`: `StoragePtr = unique_ptr<AddrinfoStorage, void (*)(void*)>` with `&std::free`; `__wrap_freeaddrinfo` re-wraps the list node. The C ABI still receives one malloc'd block per node, freed by a single `free`.
+- `upnp_port_mapper`: `unique_ptr` members, constructor `noexcept` (no exceptions on the console build). `p2p_proxy_server`: zombie queue holds `unique_ptr`; when the pool is full the session is deliberately kept alive through a named `release()`. `bsd_mitm_service`: `RegisterClient` takes ownership of the transfer-memory handle then `Detach()`es it.
+- `style.py` `_BYPASS` extended (NOLINT family, cppcheck-suppress, NOSONAR, lgtm, diagnostic pragmas, sanitizer/thread-safety opt-outs). No behaviour change intended on a Switch; nothing run on a console.
+
+
 ## 2026-11-22 - Coverage surface gate
 
 - `scripts/check-coverage-surface.py` lists tracked sources with `git ls-files` and compares them with the gcovr JSON of everything instrumented: an unmeasured file or a zero-count line is an error, there is no exemption list.

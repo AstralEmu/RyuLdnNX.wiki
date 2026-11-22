@@ -34,6 +34,14 @@ IPv4 socket address referenced by ai.ai_addr.
 
 ## Functions and declarations
 
+### `StoragePtr`
+
+```cpp
+using StoragePtr = std::unique_ptr<AddrinfoStorage, void (*)(void*)>
+```
+
+Owner of one malloc'd AddrinfoStorage node.
+
 ### `FALLBACK_DNS_IP`
 
 ```cpp
@@ -241,6 +249,18 @@ Each node is one malloc block (addrinfo + sockaddr_in), so a single std::free pe
 **Parameters**
 
 - `res` — Head of the list; null is accepted (no-op).
+
+### `AllocStorage`
+
+```cpp
+StoragePtr AllocStorage()
+```
+
+Allocates one addrinfo node, owned until handed to the caller.
+
+The block is malloc'd (not new'd) because the list is released by __wrap_freeaddrinfo with a single std::free per node, as the C getaddrinfo contract requires.
+
+**Returns:** Owning pointer; null when the heap is exhausted.
 
 ### `__wrap_getaddrinfo`
 
