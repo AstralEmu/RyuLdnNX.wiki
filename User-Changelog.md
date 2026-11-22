@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-22 - commit checks
+
+No change to the software: commits are now checked for formatting and documentation of the files they touch.
+
 ## 2026-11-22 - build pipeline
 
 No change to the software: the container publishing step no longer needs a personal access token, and the coverage badge secret now reaches the build workflow.
