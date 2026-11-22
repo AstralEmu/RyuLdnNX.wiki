@@ -10,11 +10,15 @@ Service name: ryu:cfg
 
 ## struct `RyuCfgPassphraseString`
 
+Fixed 64-byte buffer carrying the passphrase over IPC.
+
 ### `buf`
 
 ```cpp
 std::array< char, 64 > buf
 ```
+
+Null-terminated string storage.
 
 ### `size`
 
@@ -22,7 +26,11 @@ std::array< char, 64 > buf
 size_t size()
 ```
 
+**Returns:** Buffer capacity in bytes (64)
+
 ## struct `RyuCfgVersionString`
+
+Fixed 32-byte buffer carrying the version string over IPC.
 
 ### `buf`
 
@@ -30,11 +38,15 @@ size_t size()
 std::array< char, 32 > buf
 ```
 
+Null-terminated string storage.
+
 ### `size`
 
 ```cpp
 size_t size()
 ```
+
+**Returns:** Buffer capacity in bytes (32)
 
 ## struct `ryu_ldn::ipc::ServerAddressIpc`
 
@@ -46,17 +58,23 @@ Server address structure for IPC.
 char host[64]
 ```
 
+Null-terminated server host name.
+
 ### `port`
 
 ```cpp
 u16 port
 ```
 
+Server TCP port.
+
 ### `padding`
 
 ```cpp
 u16 padding
 ```
+
+Explicit padding so the struct is 68 bytes.
 
 ## struct `ryu_ldn::ipc::SessionInfoIpc`
 
@@ -170,11 +188,15 @@ Configuration result enum.
 using RyuCfgOutVersionString = ams::sf::Out<RyuCfgVersionString>
 ```
 
+Output parameter alias for the version string (see SF macro note above).
+
 ### `RyuCfgOutPassphraseString`
 
 ```cpp
 using RyuCfgOutPassphraseString = ams::sf::Out<RyuCfgPassphraseString>
 ```
+
+Output parameter alias for the passphrase (see SF macro note above).
 
 ### `RyuCfgOutSessionInfo`
 
@@ -182,11 +204,15 @@ using RyuCfgOutPassphraseString = ams::sf::Out<RyuCfgPassphraseString>
 using RyuCfgOutSessionInfo = ams::sf::Out<ryu_ldn::ipc::SessionInfoIpc>
 ```
 
+Output parameter alias for SessionInfoIpc.
+
 ### `RyuCfgOutConfigResult`
 
 ```cpp
 using RyuCfgOutConfigResult = ams::sf::Out<ConfigResult>
 ```
+
+Output parameter alias for ConfigResult.
 
 ### `RyuCfgOutServerAddress`
 
@@ -194,11 +220,15 @@ using RyuCfgOutConfigResult = ams::sf::Out<ConfigResult>
 using RyuCfgOutServerAddress = ams::sf::Out<ryu_ldn::ipc::ServerAddressIpc>
 ```
 
+Output parameter alias for ServerAddressIpc.
+
 ### `RyuCfgInServerAddress`
 
 ```cpp
 using RyuCfgInServerAddress = const ryu_ldn::ipc::ServerAddressIpc&
 ```
+
+Input parameter alias for ServerAddressIpc.
 
 ### `R_DEFINE_NAMESPACE_RESULT_MODULE`
 
