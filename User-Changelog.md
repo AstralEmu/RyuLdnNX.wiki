@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-22 - socket service tests
+
+No change to the software: the socket (bsd) interception code is now covered by automated tests.
+
 ## 2026-11-22 - internal test coverage
 
 Fixed: if a game sat idle on the LDN service until its inactivity timeout, the sysmodule could lock up instead of disconnecting from the server. Found by the new automated tests of the communication service; not yet confirmed on a console.

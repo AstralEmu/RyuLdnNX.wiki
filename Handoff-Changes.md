@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-22 - BSD MITM service host suite
+
+`bsd/bsd_mitm_service.cpp` is measured at 100 % of its lines (968/968 by gcov) by `tests/bsd_mitm_service_tests.cpp` (95 tests). The test includes the service source to reach its file-local tables; the real bsd:u is a recording fake behind the host dispatch stand-in, the proxy sockets are the real ones. The unreachable null guard of `EraseSocketInfoEntry` is removed (both callers pass a live slot).
+
 ## 2026-11-22 - LDN MITM service host suite, test-build ODR fix
 
 `ldn/ldn_icommunication.cpp` is measured at 100 % of its lines (1184/1184 by gcov) by `tests/ldn_icommunication_real_tests.cpp` (124 tests, loopback fake server and fake P2P host; 8 consecutive runs and 3 AddressSanitizer runs green). Second real defect fixed and reproduced: `WaitForResponse` accepted the `Connected` of an earlier join as the answer to a later `Connect` (stale last-response shortcut, removed). The P2P connect worker no longer races the disconnect paths on `m_p2p_client` (mutex, single owner), and an overlapping `strncpy` in `RyuLdnClient::connect` is gone. Real defect fixed and reproduced: the inactivity-timeout path relocked the non-recursive `g_active_service_mutex` (hang on the host, abort on Atmosphere), now recursive. Not run on a console.

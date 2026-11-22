@@ -1,5 +1,12 @@
 # Technical changelog
 
+## 2026-11-22 - BSD MITM service under host tests
+
+- New suite `test-bsd-mitm-service`: the real `bsd/bsd_mitm_service.cpp` (unity include) with the real proxy socket manager; bsd:u is `host_mitm::g_dispatch_hook`, which records command id, input, buffers and flags of every forwarded call. 95 tests, 968/968 lines by gcov.
+- Race-only branches (Connect/SendTo auto-bind refused, abandoned table refilled, proxy appearing during the real select/poll wait) are staged with the stand-in lock hooks `g_host_before_recursive_lock` and the new `g_host_before_plain_lock`.
+- Removed as provably dead: the `nullptr` guard of `EraseSocketInfoEntry` (callers: destructor loop over a table slot, `Close` after a null check).
+- Observed, not changed: `Bind` does not release the allocated ephemeral or reserved port when `ProxySocket::Bind` fails (`Connect` does); proxy-bind and socket-option failures put a `Result` value in the errno output; specific ports below 49152 are never tracked as in use.
+
 ## 2026-11-22 - LDN MITM service under host tests, test-build ODR defect fixed
 
 - New suite `test-ldn-icommunication-real`: the real `ldn/ldn_icommunication.cpp` with its real client, receive thread and a loopback fake of the Ryujinx LDN server plus a hand-driven P2P host; 124 tests, 100 % of the file's lines by gcov (1184/1184); 8 consecutive runs and 3 AddressSanitizer runs without failure.
