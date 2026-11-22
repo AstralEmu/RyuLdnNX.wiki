@@ -24,7 +24,7 @@ ConfigManager & Instance()
 
 Get the singleton instance.
 
-@gdb{tag="CONFIG:MGR", msg="Getting manager instance"}
+**Returns:** The process-wide manager (function-local static). @gdb{tag="CONFIG:MGR", msg="Getting manager instance"}
 
 ### `Initialize`
 
@@ -116,7 +116,9 @@ void SetServerPort(uint16_t port)
 
 Set server port.
 
-@gdb{tag="CONFIG:MGR", msg="Setting server port"}
+**Parameters**
+
+- `port` — TCP port; stored as is, marks config dirty. @gdb{tag="CONFIG:MGR", msg="Setting server port"}
 
 ### `GetLdnEnabled`
 
@@ -134,7 +136,9 @@ void SetLdnEnabled(bool enabled)
 
 Set LDN enabled state.
 
-@gdb{tag="CONFIG:MGR", msg="Setting LDN enabled"}
+**Parameters**
+
+- `enabled` — New value; marks config dirty and notifies "ldn". @gdb{tag="CONFIG:MGR", msg="Setting LDN enabled"}
 
 ### `GetPassphrase`
 
@@ -198,7 +202,9 @@ void SetDebugEnabled(bool enabled)
 
 Set debug enabled state.
 
-@gdb{tag="CONFIG:MGR", msg="Setting debug enabled"}
+**Parameters**
+
+- `enabled` — New value; marks config dirty and notifies "debug". @gdb{tag="CONFIG:MGR", msg="Setting debug enabled"}
 
 ### `GetDebugLevel`
 
@@ -216,7 +222,9 @@ void SetDebugLevel(uint32_t level)
 
 Set debug log level (0-3).
 
-@gdb{tag="CONFIG:MGR", msg="Setting debug level"}
+**Parameters**
+
+- `level` — Requested level; values above 3 are clamped to 3. @gdb{tag="CONFIG:MGR", msg="Setting debug level"}
 
 ### `SetChangeCallback`
 

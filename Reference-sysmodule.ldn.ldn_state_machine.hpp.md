@@ -23,6 +23,14 @@ using ams::mitm::ldn::LdnStateMachine::StateCallback =
 void (*)(CommState old_state, CommState new_state, void* user_data)
 ```
 
+State change callback.
+
+**Parameters**
+
+- `old_state` — State being left.
+- `new_state` — State being entered.
+- `user_data` — Opaque pointer given at registration.
+
 ### `LdnStateMachine`
 
 ```cpp

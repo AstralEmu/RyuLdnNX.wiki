@@ -359,6 +359,3 @@ Supported Packet TypesPacketId Handler Type Payload Type Initialize PacketHandle
 - `header` — The packet header (already parsed)
 - `data` — Pointer to payload data (after header)
 - `data_size` — Size of payload data in bytes
-- `header` — The packet header (already parsed from wire format)
-- `data` — Pointer to payload data following header
-- `data_size` — Size of payload data in bytes

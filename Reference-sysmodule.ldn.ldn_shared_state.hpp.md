@@ -12,6 +12,14 @@ The configuration service reads the state to: - Report game active status to the
 
 ## class `ams::mitm::ldn::SharedState`
 
+Shared runtime state singleton.
+
+This class provides a thread-safe singleton for sharing runtime LDN state between the MITM service (which updates the state) and the ryu:cfg service (which exposes it to the overlay).
+
+All methods are thread-safe and use a mutex for synchronization.
+
+Example: // In MITM service (ICommunicationService) auto& state = SharedState::GetInstance(); state.SetGameActive(true, client_process_id); state.SetLdnState(CommState::Initialized); // In config service (ryu:cfg) auto& state = SharedState::GetInstance(); if (state.IsGameActive()) { CommState ldn_state = state.GetLdnState(); // Return to overlay }
+
 ### `GetInstance`
 
 ```cpp
@@ -275,7 +283,9 @@ u32 DecrementSessionCount()
 
 Decrement the active IPC session count.
 
-Called in the destructor of each MITM session. Returns the new count after decrement. When it reaches 0, no more sessions exist — the game has exited. @gdb{tag="LDN:STATE", msg="DecrementSessionCount"}
+Called in the destructor of each MITM session. When it reaches 0, no more sessions exist — the game has exited.
+
+**Returns:** The new count after the decrement @gdb{tag="LDN:STATE", msg="DecrementSessionCount"}
 
 ### `GetActiveSessionCount`
 

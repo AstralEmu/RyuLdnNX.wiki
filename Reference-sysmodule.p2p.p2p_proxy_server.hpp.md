@@ -44,11 +44,15 @@ Callback invoked when an inbound proxy packet is destined to the host (its virtu
 uint16_t PRIVATE_PORT_BASE
 ```
 
+First local port tried when listening.
+
 ### `PRIVATE_PORT_RANGE`
 
 ```cpp
 int PRIVATE_PORT_RANGE
 ```
+
+Number of consecutive local ports tried from PRIVATE_PORT_BASE.
 
 ### `PUBLIC_PORT_BASE`
 
@@ -56,11 +60,15 @@ int PRIVATE_PORT_RANGE
 uint16_t PUBLIC_PORT_BASE
 ```
 
+First external port tried for the UPnP mapping.
+
 ### `PUBLIC_PORT_RANGE`
 
 ```cpp
 int PUBLIC_PORT_RANGE
 ```
+
+Number of consecutive external ports tried from PUBLIC_PORT_BASE.
 
 ### `PORT_LEASE_LENGTH`
 
@@ -68,11 +76,15 @@ int PUBLIC_PORT_RANGE
 int PORT_LEASE_LENGTH
 ```
 
+UPnP port mapping lease duration in seconds.
+
 ### `PORT_LEASE_RENEW`
 
 ```cpp
 int PORT_LEASE_RENEW
 ```
+
+Interval in seconds between lease renewals (before it expires).
 
 ### `AUTH_WAIT_SECONDS`
 
@@ -80,11 +92,15 @@ int PORT_LEASE_RENEW
 int AUTH_WAIT_SECONDS
 ```
 
+Seconds a new connection may wait for its token to be registered.
+
 ### `MAX_PLAYERS`
 
 ```cpp
 int MAX_PLAYERS
 ```
+
+Maximum number of authenticated sessions (players).
 
 ### `P2pProxyServer`
 
@@ -341,7 +357,13 @@ Example for 10.114.0.1 with /16 mask: - proxy_ip = 0x0A720001 - proxy_subnet_mas
 void SetHostVirtualIp(uint32_t virtual_ip)
 ```
 
-The host's own virtual IP — packets whose dest matches this value or the configured broadcast address are dispatched to m_host_data_callback.
+Set the host's own virtual IP.
+
+Packets whose dest matches this value or the configured broadcast address are dispatched to m_host_data_callback.
+
+**Parameters**
+
+- `virtual_ip` — Host virtual IP (same format as the session IPs)
 
 ### `SetHostDataCallback`
 
@@ -357,7 +379,17 @@ Register the in-process inbound sink. Pass nullptr to detach.
 bool BroadcastFromHost(ryu_ldn::protocol::ProxyDataHeader &header, const uint8_t *data, size_t data_len)
 ```
 
-Broadcast a ProxyData packet from the host's local game out to every authenticated P2P session. The header's source_ipv4 is filled in with the host's virtual IP if the caller left it at 0 (mirrors the "bound on 0.0.0.0" handling in RouteMessage).
+Broadcast a ProxyData packet from the host's local game.
+
+Sent to every authenticated P2P session (or only the one whose virtual IP matches a unicast destination). The header's source_ipv4 is filled in with the host's virtual IP if the caller left it at 0 (mirrors the "bound on 0.0.0.0" handling in RouteMessage); a source that differs from the host's virtual IP is refused.
+
+**Parameters**
+
+- `header` — Proxy header; source and destination may be rewritten
+- `data` — Payload bytes
+- `data_len` — Payload size in bytes
+
+**Returns:** true if at least one session was sent the packet; false if the host IP is unset, the source is spoofed, the encoding failed or no session matched
 
 ### `HandleProxyData`
 
@@ -367,7 +399,14 @@ void HandleProxyData(P2pProxySession *sender, ryu_ldn::protocol::ProxyDataHeader
 
 Handle ProxyData message from a session.
 
-@gdb{tag="P2P:ROUTE", msg="Proxy data handled (server)"}
+Routes it to the matching joiner sessions and, when the packet is also addressed to the host, to the host data callback. A packet with a spoofed source is dropped entirely.
+
+**Parameters**
+
+- `sender` — Session that sent the packet
+- `header` — Proxy header; source and destination may be rewritten
+- `data` — Payload bytes
+- `data_len` — Payload size in bytes @gdb{tag="P2P:ROUTE", msg="Proxy data handled (server)"}
 
 ### `HandleProxyConnect`
 
@@ -413,7 +452,11 @@ void OnSessionDisconnected(P2pProxySession *session)
 
 Called when a session disconnects.
 
-@gdb{tag="P2P:SESSION", msg="Session disconnected event"}
+Removes the session from the live and player tables and queues it for deletion by ReapZombieSessions().
+
+**Parameters**
+
+- `session` — Session that disconnected @gdb{tag="P2P:SESSION", msg="Session disconnected event"}
 
 ### `AcceptThreadEntry`
 

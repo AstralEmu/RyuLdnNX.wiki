@@ -46,6 +46,8 @@ Bool as u32.
 u32 reserved
 ```
 
+Reserved for future use.
+
 ## class `ams::mitm::ldn::LdnConfigService`
 
 Configuration service for Tesla overlay.
@@ -208,7 +210,11 @@ Result GetPassphrase(sf::Out< Passphrase > out)
 
 Get passphrase (65011).
 
-@gdb{tag="LDN:CONFIG", msg="GetPassphrase"}
+**Parameters**
+
+- `out` — Passphrase, truncated to 63 characters
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetPassphrase"}
 
 ### `SetPassphrase`
 
@@ -218,7 +224,11 @@ Result SetPassphrase(Passphrase passphrase)
 
 Set passphrase (65012).
 
-@gdb{tag="LDN:CONFIG", msg="SetPassphrase"}
+**Parameters**
+
+- `passphrase` — New passphrase (null-terminated, 64-byte buffer)
+
+**Returns:** Always succeeds (no validation is done here) @gdb{tag="LDN:CONFIG", msg="SetPassphrase"}
 
 ### `GetLdnEnabled`
 
@@ -228,7 +238,11 @@ Result GetLdnEnabled(sf::Out< u32 > out)
 
 Get LDN enabled state (65013).
 
-@gdb{tag="LDN:CONFIG", msg="GetLdnEnabled"}
+**Parameters**
+
+- `out` — 1 if LDN emulation is enabled, 0 otherwise
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetLdnEnabled"}
 
 ### `SetLdnEnabled`
 
@@ -238,7 +252,11 @@ Result SetLdnEnabled(u32 enabled)
 
 Set LDN enabled state (65014).
 
-@gdb{tag="LDN:CONFIG", msg="SetLdnEnabled"}
+**Parameters**
+
+- `enabled` — Non-zero to enable LDN emulation, 0 to disable
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="SetLdnEnabled"}
 
 ### `GetConnectTimeout`
 
@@ -248,7 +266,11 @@ Result GetConnectTimeout(sf::Out< u32 > out)
 
 Get connect timeout in ms (65017).
 
-@gdb{tag="LDN:CONFIG", msg="GetConnectTimeout"}
+**Parameters**
+
+- `out` — Timeout in ms (fixed value, not configurable)
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetConnectTimeout"}
 
 ### `SetConnectTimeout`
 
@@ -258,7 +280,13 @@ Result SetConnectTimeout(u32 timeout_ms)
 
 Set connect timeout in ms (65018).
 
-@gdb{tag="LDN:CONFIG", msg="SetConnectTimeout"}
+No-op kept for IPC protocol compatibility (the timeout is fixed).
+
+**Parameters**
+
+- `timeout_ms` — Ignored
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="SetConnectTimeout"}
 
 ### `GetPingInterval`
 
@@ -268,7 +296,11 @@ Result GetPingInterval(sf::Out< u32 > out)
 
 Get ping interval in ms (65019).
 
-@gdb{tag="LDN:CONFIG", msg="GetPingInterval"}
+**Parameters**
+
+- `out` — Interval in ms (fixed at 0: the server drives pings)
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetPingInterval"}
 
 ### `SetPingInterval`
 
@@ -278,7 +310,13 @@ Result SetPingInterval(u32 interval_ms)
 
 Set ping interval in ms (65020).
 
-@gdb{tag="LDN:CONFIG", msg="SetPingInterval"}
+No-op kept for IPC protocol compatibility (the interval is fixed).
+
+**Parameters**
+
+- `interval_ms` — Ignored
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="SetPingInterval"}
 
 ### `GetReconnectDelay`
 
@@ -288,7 +326,11 @@ Result GetReconnectDelay(sf::Out< u32 > out)
 
 Get reconnect delay in ms (65021).
 
-@gdb{tag="LDN:CONFIG", msg="GetReconnectDelay"}
+**Parameters**
+
+- `out` — Initial reconnect delay in ms (fixed value)
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetReconnectDelay"}
 
 ### `SetReconnectDelay`
 
@@ -298,7 +340,13 @@ Result SetReconnectDelay(u32 delay_ms)
 
 Set reconnect delay in ms (65022).
 
-@gdb{tag="LDN:CONFIG", msg="SetReconnectDelay"}
+No-op kept for IPC protocol compatibility (the delay is fixed).
+
+**Parameters**
+
+- `delay_ms` — Ignored
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="SetReconnectDelay"}
 
 ### `GetMaxReconnectAttempts`
 
@@ -308,7 +356,11 @@ Result GetMaxReconnectAttempts(sf::Out< u32 > out)
 
 Get max reconnect attempts (65023).
 
-@gdb{tag="LDN:CONFIG", msg="GetMaxReconnectAttempts"}
+**Parameters**
+
+- `out` — Attempts (fixed at 0, meaning auto-reconnect is off)
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetMaxReconnectAttempts"}
 
 ### `SetMaxReconnectAttempts`
 
@@ -318,7 +370,13 @@ Result SetMaxReconnectAttempts(u32 attempts)
 
 Set max reconnect attempts (65024).
 
-@gdb{tag="LDN:CONFIG", msg="SetMaxReconnectAttempts"}
+No-op kept for IPC protocol compatibility (the value is fixed).
+
+**Parameters**
+
+- `attempts` — Ignored
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="SetMaxReconnectAttempts"}
 
 ### `GetDebugLevel`
 
@@ -328,7 +386,11 @@ Result GetDebugLevel(sf::Out< u32 > out)
 
 Get debug level 0-3 (65025).
 
-@gdb{tag="LDN:CONFIG", msg="GetDebugLevel"}
+**Parameters**
+
+- `out` — Current log verbosity
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetDebugLevel"}
 
 ### `SetDebugLevel`
 
@@ -338,7 +400,11 @@ Result SetDebugLevel(u32 level)
 
 Set debug level 0-3 (65026).
 
-@gdb{tag="LDN:CONFIG", msg="SetDebugLevel"}
+**Parameters**
+
+- `level` — New log verbosity, passed to the ConfigManager as is
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="SetDebugLevel"}
 
 ### `GetLogToFile`
 
@@ -348,7 +414,13 @@ Result GetLogToFile(sf::Out< u32 > out)
 
 Get log to file state (65027).
 
-@gdb{tag="LDN:CONFIG", msg="GetLogToFile"}
+Maps to the debug.enabled config key.
+
+**Parameters**
+
+- `out` — 1 if debug logging is enabled, 0 otherwise
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="GetLogToFile"}
 
 ### `SetLogToFile`
 
@@ -358,7 +430,13 @@ Result SetLogToFile(u32 enabled)
 
 Set log to file state (65028).
 
-@gdb{tag="LDN:CONFIG", msg="SetLogToFile"}
+Maps to the debug.enabled config key.
+
+**Parameters**
+
+- `enabled` — Non-zero to enable debug logging, 0 to disable
+
+**Returns:** Always succeeds @gdb{tag="LDN:CONFIG", msg="SetLogToFile"}
 
 ### `SaveConfig`
 
@@ -370,7 +448,9 @@ Save config to file (65029).
 
 **Parameters**
 
-- `out` — Result of save operation @gdb{tag="LDN:CONFIG", msg="SaveConfig"}
+- `out` — Result of save operation
+
+**Returns:** Always succeeds; the operation outcome is in out @gdb{tag="LDN:CONFIG", msg="SaveConfig"}
 
 ### `ReloadConfig`
 
@@ -382,7 +462,9 @@ Reload config from file (65030).
 
 **Parameters**
 
-- `out` — Result of reload operation @gdb{tag="LDN:CONFIG", msg="ReloadConfig"}
+- `out` — Result of reload operation
+
+**Returns:** Always succeeds; the operation outcome is in out @gdb{tag="LDN:CONFIG", msg="ReloadConfig"}
 
 ### `ToIpcResult`
 
@@ -394,6 +476,12 @@ Map a config-file result to the IPC ConfigResult.
 
 Shared by SaveConfig and ReloadConfig. Any value that has no IPC counterpart is reported as IoError.
 
+**Parameters**
+
+- `result` — Result returned by the ConfigManager
+
+**Returns:** The matching IPC ConfigResult
+
 ## struct `ams::mitm::ldn::NetworkSettings`
 
 Network settings structure for batch retrieval.
@@ -404,11 +492,15 @@ Network settings structure for batch retrieval.
 u32 connect_timeout_ms
 ```
 
+Connection timeout in milliseconds.
+
 ### `ping_interval_ms`
 
 ```cpp
 u32 ping_interval_ms
 ```
+
+Ping interval in milliseconds.
 
 ### `reconnect_delay_ms`
 
@@ -416,11 +508,15 @@ u32 ping_interval_ms
 u32 reconnect_delay_ms
 ```
 
+Initial reconnect delay in milliseconds.
+
 ### `max_reconnect_attempts`
 
 ```cpp
 u32 max_reconnect_attempts
 ```
+
+Max reconnect attempts (0 = no retry).
 
 ## struct `ams::mitm::ldn::Passphrase`
 
@@ -432,6 +528,8 @@ Passphrase structure for IPC.
 char passphrase[64]
 ```
 
+Null-terminated passphrase (max 63 characters).
+
 ## struct `ams::mitm::ldn::ServerAddress`
 
 Server address structure.
@@ -442,14 +540,20 @@ Server address structure.
 char host[64]
 ```
 
+Null-terminated server host name.
+
 ### `port`
 
 ```cpp
 u16 port
 ```
 
+Server TCP port.
+
 ### `padding`
 
 ```cpp
 u16 padding
 ```
+
+Explicit padding so the struct is 68 bytes.

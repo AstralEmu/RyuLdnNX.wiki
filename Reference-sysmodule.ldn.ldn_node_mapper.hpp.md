@@ -48,12 +48,12 @@ Add or update a node in the map.
 
 Called when a new player joins the network or when network info is synchronized. If the node already exists, its IP is updated.
 
+A node_id >= MaxNodes is ignored. The IPv4 address is stored verbatim, in the same (Ryujinx) format as NetworkInfo.ldn.nodes[].ipv4Address.
+
 **Parameters**
 
 - `node_id` — Node ID (0-7)
 - `ipv4` — IPv4 address
-- `node_id` — Node ID (0-7), ignored if >= MaxNodes
-- `ipv4` — IPv4 address in network byte order
 
 ### `RemoveNode`
 
@@ -63,12 +63,11 @@ void RemoveNode(u32 node_id)
 
 Remove a node from the map.
 
-Called when a player disconnects from the network. The entry is marked as disconnected but IP is preserved for potential reconnection scenarios.
+Called when a player disconnects from the network. The entry is marked as disconnected but IP is preserved for potential reconnection scenarios. A node_id >= MaxNodes is ignored.
 
 **Parameters**
 
 - `node_id` — Node ID to remove
-- `node_id` — Node ID to remove, ignored if >= MaxNodes
 
 ### `IsNodeConnected`
 
@@ -78,11 +77,10 @@ bool IsNodeConnected(u32 node_id) const
 
 Check if a node is connected.
 
-Used before attempting to route data to a node.
+Used before attempting to route data to a node. Returns false for a node_id >= MaxNodes.
 
 **Parameters**
 
-- `node_id` — Node ID to check
 - `node_id` — Node ID to check
 
 **Returns:** true if connected
@@ -95,11 +93,10 @@ u32 GetNodeIp(u32 node_id) const
 
 Get node's IPv4 address.
 
-Returns the IPv4 address for routing packets to this node.
+Returns the IPv4 address (as stored by AddNode) for routing packets to this node, or 0 if node_id >= MaxNodes.
 
 **Parameters**
 
-- `node_id` — Node ID
 - `node_id` — Node ID
 
 **Returns:** IPv4 address (0 if not found)
@@ -141,7 +138,6 @@ Mapping- NetworkInfo.ldn.nodes[i].nodeId → m_nodes index - NetworkInfo.ldn.nod
 **Parameters**
 
 - `info` — Network info containing node list
-- `info` — Network info containing node list
 
 ### `ShouldRouteToNode`
 
@@ -158,14 +154,13 @@ Broadcast (dest_node_id == BroadcastNodeId)- Route to ALL connected nodes EXCEPT
 
 Unicast (specific dest_node_id)- Route ONLY to the destination node - Destination must be connected
 
+A target_node_id >= MaxNodes is never routed to.
+
 **Parameters**
 
 - `dest_node_id` — Destination node ID from packet (or BroadcastNodeId)
 - `source_node_id` — Source node ID from packet
 - `target_node_id` — Node to check for routing
-- `dest_node_id` — Destination from packet header (or BroadcastNodeId for broadcast)
-- `source_node_id` — Source from packet header (used to avoid echo)
-- `target_node_id` — The node we're considering routing to
 
 **Returns:** true if packet should be sent to target_node_id
 

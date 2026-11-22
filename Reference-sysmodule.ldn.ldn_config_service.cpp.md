@@ -11,3 +11,5 @@ Configuration IPC service implementation.
 ```cpp
 #define RYU_LDN_VERSION "0.1.0-dev"
 ```
+
+Version string reported over IPC; the build system overrides it with -D.

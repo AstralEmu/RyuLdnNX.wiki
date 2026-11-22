@@ -73,9 +73,6 @@ Algorithm1. Check if packet queue is full 2. Check if data buffer has enough fre
 - `header` — Proxy data header (destination/source node IDs)
 - `data` — Packet payload (can be nullptr if size is 0)
 - `size` — Size of payload in bytes
-- `header` — Proxy data header (8 bytes)
-- `data` — Packet payload
-- `size` — Payload size (must be <= MaxPacketDataSize)
 
 **Returns:** true if packet was written, false if buffer overflow
 
@@ -99,10 +96,6 @@ Algorithm1. Check if queue is empty 2. Get packet metadata from read position 3.
 - `data` — Output: packet payload buffer
 - `size` — Output: actual payload size
 - `max_size` — Maximum bytes to write to data buffer
-- `header` — Output: packet header
-- `data` — Output: payload buffer
-- `size` — Output: actual payload size copied
-- `max_size` — Maximum bytes to copy to data buffer
 
 **Returns:** true if packet was read, false if buffer empty
 
@@ -118,8 +111,6 @@ Allows inspection of the next packet's metadata without consuming it from the qu
 
 **Parameters**
 
-- `header` — Output: packet header
-- `size` — Output: payload size
 - `header` — Output: packet header
 - `size` — Output: payload size
 

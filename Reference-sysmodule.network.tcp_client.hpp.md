@@ -288,6 +288,8 @@ Request to create a new network session (host mode).
 **Parameters**
 
 - `request` — Access point configuration
+- `advertise_data` — Advertise data appended to the request (may be nullptr)
+- `advertise_size` — Size of advertise_data in bytes
 
 **Returns:** ClientResult indicating success or error @gdb{tag="NETWORK:TCP", msg="send_create_access_point"}
 
