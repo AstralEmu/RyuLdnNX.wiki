@@ -1,5 +1,13 @@
 # Changes log
 
+## 2026-11-22 - Source documentation sweep
+
+- Every member of `sysmodule/source`, `overlay/source` and `tests` (private, static and anonymous-namespace ones, test cases, mocks, stubs) now has a Doxygen comment with `@param`/`@return`; `style.py check` is at zero on the whole tree. The tree is clang-formatted at 80 columns.
+- Proof that no behaviour changed: a token-level comparison (comments and whitespace stripped) of every modified file against HEAD shows no change in `sysmodule/` except one in `network/dns_wrap.cpp` (the unused `getnameinfo` parameter `int /*flags*/` became `[[maybe_unused]] int flags`, same behaviour) and the `ecode` doc. In tests: shortened `TEST()` identifiers (over 80 columns), named anonymous recorder structs (`CallbackState`) and one-per-line field declarations so each is documented; test and assertion counts per file did not decrease.
+- Comments that were wrong and are corrected: `exhaust_ports` (void, not a count), `connect_pair` (returns bool, not a pointer), a stray line in `proxy_socket_tests.cpp`.
+- 49 host suites pass with coverage; the devkitA64 build of the sysmodule and the overlay succeeds. Nothing run on a console.
+- Open: `DoSaveConfig`/`DoReloadConfig` appear in two overlay headers (`auto_save_controller.hpp`, `config_actions.hpp`); the build is unaffected, to be checked.
+
 ## 2026-11-22 - Style gate: bypass markers are errors, full Doxygen context
 
 - `scripts/style.py` now fails on any marker whose only purpose is to hide a violation: Doxygen `cond`/`endcond`/`private`/`internal`/`hideinitializer`/`nosubgrouping` commands, placeholder tags (`@return n/a`, `@param x none`), "Doxygen artifact/workaround" notes and `clang-format off|on`. Reproduced on a sample: the old gate accepted `} __attribute__((packed));  ///< Packed. @return n/a`, the new one rejects it. The tree has zero hits.

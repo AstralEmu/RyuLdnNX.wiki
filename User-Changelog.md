@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-22 - code documentation
+
+No change to the software: every function, type and test in the source is now documented.
+
 ## 2026-11-22 - commit checks
 
 No change to the software: the commit checks now also reject comments or markers that only hide a documentation or formatting problem.

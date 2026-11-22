@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-22 - Documentation sweep
+
+- Comments, formatting and test renames only, plus the `dns_wrap.cpp` unused-parameter attribute; `.gitignore` ignores `__pycache__/`.
+- `tests/dns_wrap_tests.cpp` redeclares the `__wrap_*` functions with a `@brief` only: Doxygen merges declarations with the definitions in `dns_wrap.cpp`, which hold the `@param`/`@return`.
+
 ## 2026-11-22 - style.py: bypass check, doc context
 
 - New `Style.bypass_violations` and the `_BYPASS` regex; run by `run_check` between the width and the Doxygen checks.

@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-22 (documentation sweep committed)** - the source documentation, formatting and test renames are in the repository; the style gate is at zero, 49 suites pass and the build succeeds. Next: whole-tree style in CI, the coverage rule for code that unit tests cannot reach (integration tests or an error), then the extra static, security and memory checks.
+
 > **2026-11-22 (style gate at zero)** - `scripts/style.py check` on the whole tree prints nothing (rc=0), including the new bypass check; 49 host test suites pass with coverage (rc=0) and `docker compose run build` (sysmodule + overlay) succeeds (rc=0). The documentation sweep of the sources is not committed yet. Open: whole-tree style in CI, a wider clang-tidy scope, the extra Python-side checks (types, inspections, security, memory, sanitizers) and the rule "anything not unit-testable must be covered by integration tests, else a coverage error". Nothing run on a console.
 
 > **2026-11-22 (commit gate)** - the pre-commit hook runs the style gate on the staged C/C++ files (`style.py check <files>`); whole-tree CI enforcement waits for the Doxygen backlog (about 4400 lines) to reach zero, and the doc agents are paused by the API quota (resume after 15:30). Not yet done: a wider clang-tidy scope (overlay, tests, headers).
