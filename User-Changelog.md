@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-22 - test coverage
+
+No change to the software: the tests now have to execute every line of the sysmodule.
+
 ## 2026-11-22 - code documentation
 
 No change to the software: every function, type and test in the source is now documented.

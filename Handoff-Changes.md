@@ -1,5 +1,12 @@
 # Changes log
 
+## 2026-11-22 - Coverage surface gate
+
+- New `scripts/check-coverage-surface.py`: every tracked `.c`/`.cpp` under `sysmodule/source/` must be measured by some test binary and have no line executed by neither the unit nor the integration run (gcovr merges every `.gcda`). Currently 31 of 31 files at 100 %.
+- Seven lines were missed; each was either dead code or an untested path. Removed dead code: the lowercase of the always-lowercase literal in `config.cpp` `parse_bool`, the impossible `msg == nullptr` in `LogBuffer::get_all`. Guards that were duplicated by their only caller moved to the callee so the tests reach them (`Logger::open_file`, `ReleaseSessionStackSlot`). New tests: null host, unusable `get_all` destination, `log`/`log_v` below the level.
+- `tests/Makefile` `coverage-full-enforce`: the integration run no longer ends in `|| true`; its failure fails the target after the server is stopped, and a Phase 5 runs the new gate.
+- Not wired into git hooks: the hooks are the owner's (see Handoff-Dev-Flow).
+
 ## 2026-11-22 - Source documentation sweep
 
 - Every member of `sysmodule/source`, `overlay/source` and `tests` (private, static and anonymous-namespace ones, test cases, mocks, stubs) now has a Doxygen comment with `@param`/`@return`; `style.py check` is at zero on the whole tree. The tree is clang-formatted at 80 columns.

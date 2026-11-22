@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-22 - Coverage surface gate
+
+- `scripts/check-coverage-surface.py` lists tracked sources with `git ls-files` and compares them with the gcovr JSON of everything instrumented: an unmeasured file or a zero-count line is an error, there is no exemption list.
+- `p2p_proxy_server.cpp`: the destructor releases its stack slot unconditionally (release ignores -1). `debug/log.cpp`: `output_message` calls `open_file()` unconditionally (idempotent). `config.cpp`: `parse_bool` lowercases only the input char. `LogBuffer::get_all` no longer tests a pointer that cannot be null. No behaviour change on a Switch.
+
 ## 2026-11-22 - Documentation sweep
 
 - Comments, formatting and test renames only, plus the `dns_wrap.cpp` unused-parameter attribute; `.gitignore` ignores `__pycache__/`.

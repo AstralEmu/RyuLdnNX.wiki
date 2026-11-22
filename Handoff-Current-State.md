@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-22 (coverage surface)** - `scripts/check-coverage-surface.py` passes: 31 of 31 sources measured, 100 % of lines under the unit tests (49 suites, rc=0). `coverage-full-enforce` no longer masks integration failures. The integration run itself (needs Docker-in-Docker for LdnServer) was not executed here. Open: hook line for the owner, whole-tree style in CI, wider clang-tidy, extra type/security/memory checks.
+
 > **2026-11-22 (documentation sweep committed)** - the source documentation, formatting and test renames are in the repository; the style gate is at zero, 49 suites pass and the build succeeds. Next: whole-tree style in CI, the coverage rule for code that unit tests cannot reach (integration tests or an error), then the extra static, security and memory checks.
 
 > **2026-11-22 (style gate at zero)** - `scripts/style.py check` on the whole tree prints nothing (rc=0), including the new bypass check; 49 host test suites pass with coverage (rc=0) and `docker compose run build` (sysmodule + overlay) succeeds (rc=0). The documentation sweep of the sources is not committed yet. Open: whole-tree style in CI, a wider clang-tidy scope, the extra Python-side checks (types, inspections, security, memory, sanitizers) and the rule "anything not unit-testable must be covered by integration tests, else a coverage error". Nothing run on a console.
