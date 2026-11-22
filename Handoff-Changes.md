@@ -2,6 +2,8 @@
 
 ## 2026-11-22 - LDN MITM service host suite, test-build ODR fix
 
+`ldn/ldn_icommunication.cpp` is measured at about 90 % of its lines by `tests/ldn_icommunication_real_tests.cpp` (83 tests, loopback fake server and fake P2P host). Real defect fixed and reproduced: the inactivity-timeout path relocked the non-recursive `g_active_service_mutex` (hang on the host, abort on Atmosphere), now recursive. Not run on a console.
+
 `ldn/ldn_mitm_service.cpp` is measured at 100 % (34/34 lines) by `tests/ldn_mitm_service_tests.cpp`. The test-only `Mutex` shim in `network/tcp_client.hpp` (ODR violation, heap overflow in the host build) is removed. Not run on a console.
 
 ## 2026-11-21 - P2P server, P2P client, proxy sockets, UPnP, DNS under host tests

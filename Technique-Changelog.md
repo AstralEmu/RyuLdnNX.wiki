@@ -2,6 +2,11 @@
 
 ## 2026-11-22 - LDN MITM service under host tests, test-build ODR defect fixed
 
+- New suite `test-ldn-icommunication-real`: the real `ldn/ldn_icommunication.cpp` with its real client, receive thread and a loopback fake of the Ryujinx LDN server plus a hand-driven P2P host; 83 tests, about 90 % of the file's lines by gcov (not yet 100 %).
+- Defect fixed in `ldn/ldn_icommunication.cpp`: `g_active_service_mutex` was non-recursive but `OnInactivityTimeout` holds it while `DisconnectFromServer` takes it again. Reproduced: the receive thread blocks forever in the idle-timeout path (futex wait) and `Finalize()` never returns; with the mutex put back to non-recursive the suite hangs again. It is now `os::Mutex{true}`. On Atmosphere a relocked non-recursive mutex aborts; not validated on a console. Note `.claude/debug/inactivity-timeout-self-deadlock.md`.
+- Test harness note: `TEST()` bodies run from static initializers, so the test object is linked last for this suite and the wait divisor is set from a prioritized constructor.
+- Observed, not changed: `RyuLdnClient` consumes the server `Disconnect` and `Ping` packets itself, so the matching cases of `HandleServerPacket` are not reachable through it.
+
 - New suite `test-ldn-mitm-service`: the real `ldn/ldn_mitm_service.cpp` linked with the real communication service, shared state, whitelist and network stack on the host stand-ins; 9 tests, 34/34 lines by gcov.
 - Host stand-in extended (`tests/stubs/stratosphere.hpp`) with the MITM process info, `ProgramId`/`ProcessId`, `::Service` and the `sf` shared-pointer/out types.
 - Defect fixed in `network/tcp_client.hpp`: a `#ifdef TEST_BUILD` shim redefined `Mutex` with a different size than the stand-in used by other translation units (ODR violation); `TcpClient`'s constructor overflowed the heap (AddressSanitizer: heap-buffer-overflow). The shim is removed, the header always includes `<stratosphere.hpp>`. The Switch build never compiled the shim, so its behaviour is unchanged.
