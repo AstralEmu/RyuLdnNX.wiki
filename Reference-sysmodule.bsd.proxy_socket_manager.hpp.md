@@ -576,11 +576,15 @@ Called after Bind() to deliver any packets that arrived before the socket was bo
 
 ## struct `ams::mitm::bsd::ProxySocketManager::PendingPacket`
 
+A packet received before any socket was bound to its destination.
+
 ### `source_ip`
 
 ```cpp
 uint32_t source_ip
 ```
+
+Source LDN IP.
 
 ### `source_port`
 
@@ -588,11 +592,15 @@ uint32_t source_ip
 uint16_t source_port
 ```
 
+Source port.
+
 ### `dest_ip`
 
 ```cpp
 uint32_t dest_ip
 ```
+
+Destination LDN IP.
 
 ### `dest_port`
 
@@ -600,11 +608,15 @@ uint32_t dest_ip
 uint16_t dest_port
 ```
 
+Destination port.
+
 ### `len`
 
 ```cpp
 uint16_t len
 ```
+
+Valid bytes in data (<= PendingPayloadMax).
 
 ### `protocol`
 
@@ -612,11 +624,15 @@ uint16_t len
 ryu_ldn::bsd::ProtocolType protocol
 ```
 
+Transport protocol (TCP or UDP).
+
 ### `data`
 
 ```cpp
 uint8_t data[PendingPayloadMax]
 ```
+
+Payload bytes.
 
 ## struct `ams::mitm::bsd::ProxySocketManager::ProxySocketEntry`
 
@@ -630,8 +646,12 @@ No heap allocation per socket insert/remove. Linear scan is fine: the cap (MAX_P
 s32 fd
 ```
 
+Virtual file descriptor, INVALID_FD when the slot is free.
+
 ### `socket`
 
 ```cpp
 std::unique_ptr< ProxySocket > socket
 ```
+
+Owned socket for this fd (null when the slot is free).

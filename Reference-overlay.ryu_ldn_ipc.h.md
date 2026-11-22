@@ -26,6 +26,8 @@ Configuration service handle.
 Service s
 ```
 
+libnx service session to the ryu:cfg port
+
 ## struct `RyuLdnSessionInfo`
 
 Session information structure.

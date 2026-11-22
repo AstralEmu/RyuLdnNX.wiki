@@ -8,6 +8,8 @@ Shows settings removed from the main dashboard: - Server address display (config
 
 ## class `AdvancedSettingsGui`
 
+Tesla screen exposing server address, P2P, and debug settings.
+
 ### `AdvancedSettingsGui`
 
 ```cpp
@@ -20,17 +22,35 @@ AdvancedSettingsGui()
 tsl::elm::Element * createUI() override
 ```
 
+Builds the frame; shows a status line if not Loaded.
+
+**Returns:** Root element of the screen (owned by Tesla).
+
 ### `update`
 
 ```cpp
 void update() override
 ```
 
+Per-frame tick; refreshes the server address each second.
+
 ### `handleInput`
 
 ```cpp
 bool handleInput(u64 keysDown, u64 keysHeld, const HidTouchState &touchPos, HidAnalogStickState joyStickPosLeft, HidAnalogStickState joyStickPosRight) override
 ```
+
+Handles input; the R button refreshes the server address at once.
+
+**Parameters**
+
+- `keysDown` — Buttons pressed this frame.
+- `keysHeld` — Buttons held (unused).
+- `touchPos` — Touch state (unused).
+- `joyStickPosLeft` — Left stick (unused).
+- `joyStickPosRight` — Right stick (unused).
+
+**Returns:** true if the input was consumed.
 
 ### `~AdvancedSettingsGui`
 

@@ -8,6 +8,10 @@ Manages two counters: - m_autoSaveCounter: counts frames while dirty, triggers s
 
 ## class `AutoSaveController`
 
+Frame-driven auto-save of the sysmodule configuration.
+
+Driven from the UI thread through Update(); holds only two frame counters and no other state.
+
 ### `Update`
 
 ```cpp
