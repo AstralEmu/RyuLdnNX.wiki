@@ -2,7 +2,11 @@
 
 ## 2026-11-22 - LDN MITM service under host tests, test-build ODR defect fixed
 
-- New suite `test-ldn-icommunication-real`: the real `ldn/ldn_icommunication.cpp` with its real client, receive thread and a loopback fake of the Ryujinx LDN server plus a hand-driven P2P host; 83 tests, about 90 % of the file's lines by gcov (not yet 100 %).
+- New suite `test-ldn-icommunication-real`: the real `ldn/ldn_icommunication.cpp` with its real client, receive thread and a loopback fake of the Ryujinx LDN server plus a hand-driven P2P host; 124 tests, 100 % of the file's lines by gcov (1184/1184); 8 consecutive runs and 3 AddressSanitizer runs without failure.
+- Defect fixed in `ldn/ldn_icommunication.cpp`: the entry shortcut `m_last_response_id == expected_id` of `WaitForResponse` was never reset, so after a join and a `Disconnect` the next `Connect` returned success at once with a silent server. Reproduced by `connecting_again_after_a_disconnect_waits_for_the_new_answer` (failed before, passes after); the `m_network_connected` checks cover the race the shortcut was meant for.
+- Defect fixed: the P2P connect worker and the disconnect paths freed/used `m_p2p_client` concurrently (hang and SIGSEGV on the host, same code on the console). `m_p2p_client_mutex` guards it and only the worker frees the client while it runs. Interleaving not traced; symptoms gone (ASan 14/14).
+- Defect fixed in `network/client.cpp`: `connect()` copied the host onto itself with `strncpy` (undefined behaviour, found by ASan).
+- Removed as provably dead: the `PacketId::Disconnect` case of `HandleServerPacket` (the client layer consumes it) and `SetGameVersion` (no caller).
 - Defect fixed in `ldn/ldn_icommunication.cpp`: `g_active_service_mutex` was non-recursive but `OnInactivityTimeout` holds it while `DisconnectFromServer` takes it again. Reproduced: the receive thread blocks forever in the idle-timeout path (futex wait) and `Finalize()` never returns; with the mutex put back to non-recursive the suite hangs again. It is now `os::Mutex{true}`. On Atmosphere a relocked non-recursive mutex aborts; not validated on a console. Note `.claude/debug/inactivity-timeout-self-deadlock.md`.
 - Test harness note: `TEST()` bodies run from static initializers, so the test object is linked last for this suite and the wait divisor is set from a prioritized constructor.
 - Observed, not changed: `RyuLdnClient` consumes the server `Disconnect` and `Ping` packets itself, so the matching cases of `HandleServerPacket` are not reachable through it.

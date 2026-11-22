@@ -4,6 +4,8 @@
 
 Fixed: if a game sat idle on the LDN service until its inactivity timeout, the sysmodule could lock up instead of disconnecting from the server. Found by the new automated tests of the communication service; not yet confirmed on a console.
 
+Fixed: joining a second network right after leaving the first could report success before the server had answered. Fixed: a rare crash or freeze when a peer-to-peer connection attempt was cancelled while still in progress. Not yet confirmed on a console.
+
 No change to the software: the LDN game-selection and service-creation code is now covered by automated tests.
 
 ## 2026-11-21 - hosting fixes

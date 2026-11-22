@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-22 (coverage ticket)** - `ldn/ldn_icommunication.cpp`, `ldn/ldn_mitm_service.cpp` and `p2p/p2p_proxy_server.cpp` are at 100 % of their lines under host tests. Remaining for the 100 % ticket: `bsd/bsd_mitm_service.cpp`, `main.cpp`, `protocol/ryu_protocol.hpp` (98.7 %). Nothing run on a console.
+
 > **2026-11-21 (docs to wiki + agentic-backend discipline)** - the code repo
 > branch `chore/post-audit-fixes` carries the migration: wiki layout and
 > generator (`scripts/gen_docs.py`, `make docs`), tracked hooks (`hooks/`,
