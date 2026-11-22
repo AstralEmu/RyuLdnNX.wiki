@@ -71,6 +71,10 @@ All compose services run as the calling user: `make` exports `DOCS_UID`/`DOCS_GI
 
 `make style` runs `scripts/style.py check` in the lint image: clang-format conformance (`.clang-format`), the 80-column limit and Doxygen completeness (every member, parameter and return value documented, tests included). `make style-fix` formats in place. Editing `lint.Dockerfile`, `docker-compose.yml` or `scripts/style.py` moves this page.
 
+## CodeQL local gate
+
+`CODEQL_HOME=<unpacked CodeQL bundle> docker compose run --rm codeql` (`scripts/codeql.sh`, about 10 minutes) builds a CodeQL database over the host tests (`COVERAGE=1`) and the cross-compiled sysmodule, analyses it with the suite of `.github/codeql-config.yml` (`security-and-quality`), drops the results under that file's `paths-ignore` (the CLI ignores it for C++) and exits 1 on any remaining alert. It is meant for the pre-push stage, next to the full test run; the bundle is not in the image, so the host provides it. `// codeql[...]` comments are not a suppression mechanism and are rejected by `style.py`.
+
 ## Coverage surface gate
 
 `scripts/check-coverage-surface.py` (run from the repo root after the tests, in the test container as `python3 /workspace/scripts/check-coverage-surface.py --root /workspace`) requires every tracked `sysmodule/source` `.c`/`.cpp` to be measured and executed to 100 % by the unit and integration runs together. `make -C tests coverage-full-enforce` runs it as Phase 5, after the integration tests against LdnServer (their failure now fails the target). The pre-commit and pre-push hooks belong to the owner: add the same command after the per-file coverage step there.

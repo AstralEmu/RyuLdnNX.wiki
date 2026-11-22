@@ -1,5 +1,13 @@
 # Changes log
 
+## 2026-11-23 - CodeQL at zero, run locally
+
+- Local CodeQL run with the same suite (`security-and-quality`) as the workflow: `CODEQL_HOME=<unpacked bundle> docker compose run --rm codeql` (`scripts/codeql.sh`, replaces `codeql-create`/`codeql-analyze`). It traces the host tests and the cross-compiled sysmodule, then filters the results with the `paths-ignore` of `.github/codeql-config.yml` (the CLI ignores it for C++). Any remaining alert fails.
+- Real fixes of the 7 alerts: host `fopen` of config/log created world-writable files (now `open_stream`, mode 0644, 3 tests); `GetLibnxBsdTransferMemorySize` was an unused static function; three long switches split into `handle_connected_state`, `handle_handshake_initialize`, `handle_handshake_network_error` (`RyuLdnClient`) and `HandleProxyConfigPacket` (`ICommunicationService`); `decode_with_data`, `decode_create_access_point`, `decode_proxy_data` return an offset instead of a pointer into the buffer (stack-address-escape), tests updated with equal assertions.
+- All `// codeql[...]` comments are removed (they never suppressed anything); `_BYPASS` now rejects `codeql[`.
+- Proof: local CodeQL 0 alert after paths-ignore filtering, `style check` rc=0, tests with coverage rc=0, surface gate 31 of 31 at 100 %, `docker compose run build` rc=0.
+- Open: the old `scripts/codeql-create.sh` and `scripts/codeql-analyze.sh` are unreferenced and still present (the agent cannot delete files); the owner removes them.
+
 ## 2026-11-22 - clang-tidy at zero without NOLINT
 
 - The 12 baseline clang-tidy warnings are fixed in the code (ownership), and the 13 NOLINT markers of the sysmodule are gone: MITM constructors `std::move`, `getaddrinfo` nodes in a `unique_ptr` with `std::free` deleter, miniupnpc structs as `unique_ptr` members, sessions moved into the zombie queue, P2P client/server/sessions in `unique_ptr`. `config_ipc_service.hpp` lost its macro-usage NOLINT.

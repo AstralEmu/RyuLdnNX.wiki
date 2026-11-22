@@ -65,3 +65,5 @@ Where coverage exposed code that no caller can reach (`LdnStateMachine::Transiti
 ## Standalone copy-tests do not count as coverage (2026-11-21)
 Tests that compile a private copy of the logic prove nothing about the shipped source. They are replaced by tests that link the real source through the host stand-in; the old files stay until their real counterpart exists.
 
+## CodeQL runs locally with the workflow's suite (2026-11-23)
+`security-and-quality` is the suite of `.github/codeql-config.yml`; the local run (`docker compose run codeql`) must report zero alert after applying that file's `paths-ignore`, because the CLI does not. Alerts are fixed in the code; `// codeql[...]` comments do nothing and are rejected by `style.py`. Pre-push candidate (about 10 min), not pre-commit.

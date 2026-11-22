@@ -1,5 +1,12 @@
 # Technical changelog
 
+## 2026-11-23 - CodeQL local gate and its fixes
+
+- `scripts/codeql.sh` + compose service `codeql`: database over `make -C tests COVERAGE=1 test` and the sysmodule build, `security-and-quality`, SARIF filtered by the config `paths-ignore`, exit 1 on any result. The bundle is mounted read-only from `CODEQL_HOME`; npdm is generated before tracing (tracer breaks npdmtool).
+- `config.hpp`: host-only `open_stream(path, flags, mode)` (`open` with 0644 then `fdopen`), used by `save_config` and `Logger` host branches. Switch code paths untouched.
+- Protocol decoders `decode_with_data`/`decode_create_access_point`/`decode_proxy_data` now give `extra_offset`/`advertise_offset`/`data_offset` (no pointer escapes through an out-parameter). Wire format unchanged; none has a production caller.
+- Switch-visible behaviour is unchanged by construction (case bodies moved verbatim into methods); nothing run on a console.
+
 ## 2026-11-22 - Ownership instead of NOLINT
 
 - `dns_wrap.cpp`: `StoragePtr = unique_ptr<AddrinfoStorage, void (*)(void*)>` with `&std::free`; `__wrap_freeaddrinfo` re-wraps the list node. The C ABI still receives one malloc'd block per node, freed by a single `free`.

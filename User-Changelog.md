@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - internal code quality
+
+No visible change on the console. On a PC build, the configuration and log files are no longer created writable by every user.
+
 ## 2026-11-22 - internal code quality
 
 No visible change: memory ownership in the network and P2P code is now explicit and checked by the static analysis.
