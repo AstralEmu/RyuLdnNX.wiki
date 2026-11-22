@@ -1,5 +1,25 @@
 # Handoff — Decisions
 
+## Python checks and their C++ equivalents (2026-11-22)
+Inventory of what the reference project's gate runs (`make check-back`, `lint-staged`, `cover-staged`, `enforce-staged`, pre-push, CI) and the standard C++ tool chosen for each. Only maintained, standard tools; custom code only where no standard exists. "Fast" = pre-commit on staged files (about a minute at most), "Heavy" = pre-push or CI. State is measured, not planned, unless marked todo.
+
+| Python check | C++ equivalent | Step | State |
+|---|---|---|---|
+| yapf `--diff`, docformatter | clang-format (`.clang-format`, 80 columns, comments reflowed) | Fast | done, whole tree at zero |
+| ruff D, pydoclint (docstrings, every arg/return) | Doxygen warnings with `EXTRACT_ALL = NO` (`scripts/style.py`) | Fast | done, whole tree at zero |
+| `scripts/style.py` whole-tree rules, no bypass | `style.py` bypass markers (`\cond`, `clang-format off`, `@return n/a`, ...) | Fast | done |
+| ruff F, E, W, B, SIM, RET, PIE, PERF, C4, UP, RUF (bug/simplify/perf lint) | clang-tidy `bugprone-*`, `misc-*`, `performance-*`, `modernize-*`, `readability-*`; compiler `-Wall -Wextra -Wpedantic -Werror` | Fast (staged) + Heavy (all) | todo: measure alerts, add `.clang-tidy` |
+| ruff N (naming) | clang-tidy `readability-identifier-naming` | Fast | todo |
+| ruff ANN, mypy, basedpyright strict, `reportAny` (explicit types) | `-Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wdouble-promotion -Wformat=2`, clang-tidy `cppcoreguidelines-*` | Heavy | todo |
+| bandit (security) | CodeQL `security-extended` (same suite as GitHub), cppcheck, clang static analyzer, gcc `-fanalyzer`, hardening flags (`_FORTIFY_SOURCE`, `-fstack-protector-strong`, `-D_GLIBCXX_ASSERTIONS`) | Heavy | todo |
+| (borrow checker, absent in Python) | ASan, UBSan, LSan, TSan on host tests; libFuzzer on parsers; `-Wthread-safety` | Heavy | todo |
+| pytest, coverage 100 % per file | host suites with gcov; per-file 80 % (owner's gate) and `check-coverage-surface.py` (100 %, unit + integration) | Fast (touched) + Heavy | done; surface gate not yet in hooks (owner) |
+| integration-only code backed by integration tests | `tests/integration` against LdnServer, merged into the surface gate | Heavy | wired in `coverage-full-enforce`, not run here |
+| guard tests | the agent guards have no test suite here | Fast | todo |
+| workflow lint | actionlint (`make workflow-lint`), zizmor | Heavy | actionlint done, zizmor todo |
+| dependencies, secrets | Dependabot, secret scanning; local `gitleaks`, `osv-scanner` | Heavy | todo |
+| pre-push: branch name, not behind remote | `hooks/pre-push` | Push | done |
+
 ## Whatever unit tests cannot reach must be covered by integration tests, else an error (2026-11-22)
 Same rule as the Python side of the owner's projects: no coverage exemption, no `NOLINT`/exclusion list. `check-coverage-surface.py` enforces 100 % of lines over the union of unit and integration runs, and fails on a source no test binary measures. Dead code is removed rather than excluded; a duplicated guard moves to the callee. Rejected: per-file thresholds below 100 %, `|| true` on the integration run.
 
