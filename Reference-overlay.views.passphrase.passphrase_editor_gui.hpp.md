@@ -8,11 +8,17 @@ Displays 8 hex characters on a single row with a cursor indicator. ←/→ moves
 
 ## class `PassphraseEditorGui`
 
+Overlay screen editing the 8 hex characters of the LDN passphrase.
+
+The passphrase is "Ryujinx-" followed by the 8 edited hex characters. Runs on the Tesla overlay UI thread.
+
 ### `PassphraseEditorGui`
 
 ```cpp
 PassphraseEditorGui()
 ```
+
+Load the current passphrase from the sysmodule and take the update lock so live sync does not overwrite edits.
 
 ### `createUI`
 
@@ -20,11 +26,17 @@ PassphraseEditorGui()
 tsl::elm::Element * createUI() override
 ```
 
+Build the frame with the preview, character and caret lines.
+
+**Returns:** Newly allocated root element (owned by Tesla).
+
 ### `update`
 
 ```cpp
 void update() override
 ```
+
+Every 60 frames, re-read the passphrase from the sysmodule unless an editor holds the update lock.
 
 ### `handleInput`
 
@@ -32,8 +44,24 @@ void update() override
 bool handleInput(u64 keysDown, u64 keysHeld, const HidTouchState &touchPos, HidAnalogStickState joyStickPosLeft, HidAnalogStickState joyStickPosRight) override
 ```
 
+Handle navigation and edit keys.
+
+Left/Right move the cursor (wrapping), Up/Down change the hex digit (wrapping), B or Plus apply the passphrase and go back.
+
+**Parameters**
+
+- `keysDown` — Buttons pressed this frame.
+- `keysHeld` — Buttons currently held (unused).
+- `touchPos` — Touch state (unused).
+- `joyStickPosLeft` — Left stick state (unused).
+- `joyStickPosRight` — Right stick state (unused).
+
+**Returns:** true when the input was consumed, false otherwise.
+
 ### `~PassphraseEditorGui`
 
 ```cpp
 ~PassphraseEditorGui()
 ```
+
+Release the update lock taken by the constructor.

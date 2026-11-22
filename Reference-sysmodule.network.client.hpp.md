@@ -46,10 +46,11 @@ RyuLdnClient(const RyuLdnClientConfig &config)
 
 Constructor with custom configuration.
 
+The configuration includes the server address; `config` is documented on the declaration.
+
 **Parameters**
 
 - `config` — Client configuration
-- `config` — Client configuration including server address
 
 ### `RyuLdnClient`
 
@@ -126,10 +127,11 @@ Update client configuration.
 
 Can be called while disconnected to change settings.
 
+Also forwards the reconnect settings to the reconnect manager.
+
 **Parameters**
 
 - `config` — New configuration @gdb{tag="NETWORK:LIFECYCLE", msg="Configuration set"}
-- `config` — New configuration to use
 
 ### `get_config`
 
@@ -152,7 +154,7 @@ Set callback for state changes.
 **Parameters**
 
 - `callback` — Function to call on state change (nullptr to disable) @gdb{tag="NETWORK:STATE_CALLBACKS", msg="set_state_callback: cb=%p user_data=%p", args="$x1, $x2"}
-- `callback` — Function to call when state changes
+- `user_data` — Opaque pointer handed back to the callback on every state change (null by default).
 
 ### `set_packet_callback`
 
@@ -162,12 +164,12 @@ void set_packet_callback(ClientPacketCallback callback, void *user_data=nullptr)
 
 Set callback for received packets.
 
+The callback is invoked for each received packet; the context pointer is stored and passed back with every call.
+
 **Parameters**
 
 - `callback` — Function to call on packet receive (nullptr to disable)
 - `user_data` — User-provided context pointer passed to callback @gdb{tag="NETWORK:STATE_CALLBACKS", msg="set_packet_callback: cb=%p user_data=%p", args="$x1, $x2"}
-- `callback` — Function to call for each received packet
-- `user_data` — User-provided context pointer passed to callback
 
 ### `connect`
 
@@ -199,8 +201,6 @@ Updates configuration and starts connection process.
 
 - `host` — Server hostname or IP
 - `port` — Server port
-- `host` — Server hostname or IP address
-- `port` — Server port number
 
 **Returns:** ClientOpResult indicating success or failure @gdb{tag="NETWORK:CONNECTION", msg="Connect initiated"}
 
@@ -230,12 +230,11 @@ This method: - Processes incoming packets - Handles reconnection logic - Sends k
 
 Call this from your main loop, ideally every frame or tick.
 
-Handles all client maintenance tasks.
+Handles all client maintenance tasks, driven by the monotonic clock value passed as `current_time_ms` (documented on the declaration).
 
 **Parameters**
 
 - `current_time_ms` — Current time in milliseconds (for timing) @gdb{tag="NETWORK:STATE_CALLBACKS", msg="update: state=%d tick", args="$x1"}
-- `current_time_ms` — Current time in milliseconds
 
 ### `get_state`
 
@@ -328,7 +327,6 @@ Send scan request.
 **Parameters**
 
 - `filter` — Scan filter parameters
-- `filter` — Scan filter parameters
 
 **Returns:** ClientOpResult indicating success or failure @gdb{tag="NETWORK:STATE_CALLBACKS", msg="send_scan"}
 
@@ -345,7 +343,8 @@ Send create access point request.
 **Parameters**
 
 - `request` — Access point parameters
-- `request` — Access point parameters
+- `advertise_data` — Advertise data blob sent with the request; may be null when `advertise_size` is 0.
+- `advertise_size` — Size of `advertise_data` in bytes.
 
 **Returns:** ClientOpResult indicating success or failure @gdb{tag="NETWORK:STATE_CALLBACKS", msg="send_create_access_point"}
 
@@ -361,7 +360,6 @@ Send connect request.
 
 **Parameters**
 
-- `request` — Connection parameters
 - `request` — Connection parameters
 
 **Returns:** ClientOpResult indicating success or failure @gdb{tag="NETWORK:STATE_CALLBACKS", msg="send_connect"}
@@ -411,9 +409,6 @@ Send proxy data.
 **Parameters**
 
 - `header` — Proxy header with destination info
-- `data` — Data to send
-- `size` — Size of data
-- `header` — Proxy header
 - `data` — Data to send
 - `size` — Size of data
 
@@ -616,9 +611,8 @@ Constructor from Config structure.
 
 Constructor from application Config.
 
-Translates application-level configuration to client configuration.
+Translates application-level configuration to client configuration. The source is the application Config parsed from the INI file (`cfg` is documented on the declaration).
 
 **Parameters**
 
 - `cfg` — Application configuration
-- `cfg` — Application configuration from INI file

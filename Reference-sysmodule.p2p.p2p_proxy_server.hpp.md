@@ -112,13 +112,14 @@ Constructor.
 
 Constructor - initializes server state.
 
+server. Used to notify about client disconnections. Can be nullptr if notifications aren't needed.
+
 The constructor initializes all member variables to safe defaults: - Socket file descriptor to -1 (invalid) - Ports to 0 (not yet bound) - Session array to all nullptr - Token queue to empty
 
 **Parameters**
 
 - `master_callback` — Callback to send data to master server
 - `user_data` — User data passed to callback
-- `master_callback` — Callback function to send packets to the master server. Used to notify about client disconnections. Can be nullptr if notifications aren't needed.
 
 ### `~P2pProxyServer`
 
@@ -161,7 +162,6 @@ Socket Creation Flow1. ::socket(AF_INET, SOCK_STREAM, 0) │ ├─ AF_INET = IP
 **Parameters**
 
 - `port` — Port to listen on (default: auto-select from range)
-- `port` — Specific port to bind to, or 0 for auto-select from range
 
 **Returns:** true if server started successfully
 
@@ -268,7 +268,6 @@ Queue Full HandlingIf the token queue is full (MAX_WAITING_TOKENS = 16), we drop
 **Parameters**
 
 - `token` — Token from master server
-- `token` — Token received from master server
 
 ### `TryRegisterUser`
 
@@ -293,9 +292,6 @@ Thread SafetyUses condition variable (m_token_cv) to efficiently wait for new to
 - `session` — The session attempting to register
 - `config` — The auth config sent by the client
 - `remote_ip` — Remote IP address (for validation)
-- `session` — The P2pProxySession attempting to authenticate
-- `config` — The ExternalProxyConfig sent by the client
-- `remote_ip` — The client's physical IP address (network byte order)
 
 **Returns:** true if registration succeeded
 
@@ -349,7 +345,6 @@ Example for 10.114.0.1 with /16 mask: - proxy_ip = 0x0A720001 - proxy_subnet_mas
 **Parameters**
 
 - `config` — Configuration with subnet info @gdb{tag="P2P:SERVER", msg="Server configuration updated"}
-- `config` — ProxyConfig containing IP and subnet mask
 
 ### `SetHostVirtualIp`
 
@@ -401,6 +396,8 @@ Handle ProxyData message from a session.
 
 Routes it to the matching joiner sessions and, when the packet is also addressed to the host, to the host data callback. A packet with a spoofed source is dropped entirely.
 
+ProxyData is the main data transfer message used for UDP game traffic. Routes the data to the destination session(s) based on ProxyInfo and, when the destination also covers the host (see HostShouldReceive), hands it to the host callback. A spoofed source is dropped for everyone.
+
 **Parameters**
 
 - `sender` — Session that sent the packet
@@ -420,6 +417,11 @@ Handle ProxyConnect message from a session.
 
 ProxyConnect initiates a virtual TCP connection between two players. The target responds with ProxyConnectReply (accept/reject).
 
+**Parameters**
+
+- `sender` — Session the request came from (spoof check in RouteMessage)
+- `request` — Connect request; its ProxyInfo selects the target(s)
+
 ### `HandleProxyConnectReply`
 
 ```cpp
@@ -432,6 +434,11 @@ Handle ProxyConnectReply message from a session.
 
 Response to ProxyConnect - indicates whether the connection was accepted.
 
+**Parameters**
+
+- `sender` — Session the reply came from (spoof check in RouteMessage)
+- `response` — Reply; its ProxyInfo selects the target(s)
+
 ### `HandleProxyDisconnect`
 
 ```cpp
@@ -443,6 +450,11 @@ Handle ProxyDisconnect message from a session.
 @gdb{tag="P2P:ROUTE", msg="Proxy disconnect handled (server)"}
 
 Notifies the target that a virtual connection has been closed.
+
+**Parameters**
+
+- `sender` — Session the message came from (spoof check in RouteMessage)
+- `message` — Disconnect message; its ProxyInfo selects the target(s)
 
 ### `OnSessionDisconnected`
 
@@ -527,9 +539,6 @@ Constructor - initialize session state.
 - `server` — Parent server
 - `socket_fd` — Connected socket file descriptor
 - `remote_ip` — Remote IP address
-- `server` — Parent P2pProxyServer
-- `socket_fd` — Connected TCP socket file descriptor
-- `remote_ip` — Client's IP address (host byte order)
 
 ### `~P2pProxySession`
 
@@ -639,7 +648,6 @@ Closes the socket and optionally notifies the parent server. If from_master is t
 **Parameters**
 
 - `from_master` — true if disconnect was initiated by master server @gdb{tag="P2P:SESSION", msg="Session disconnecting"}
-- `from_master` — true if disconnect was initiated by master server/cleanup
 
 ### `IsConnected`
 

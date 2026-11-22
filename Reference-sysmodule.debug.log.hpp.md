@@ -278,7 +278,7 @@ Log an error message.
 
 Always logged when debug is enabled (level >= 0).
 
-**Note:** Uses GNU extension ##__VA_ARGS__ to handle zero variadic arguments. This is well-supported by GCC, Clang, and devkitPro toolchains.
+**Note:** Uses the GNU comma-swallowing paste extension on the variadic arguments to handle zero of them. This is well-supported by GCC, Clang, and devkitPro toolchains.
 
 ### `LOG_WARN`
 

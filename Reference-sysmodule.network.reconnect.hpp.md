@@ -141,7 +141,6 @@ Allows customizing all backoff parameters for specific use cases. For example, a
 **Parameters**
 
 - `config` — Custom configuration parameters
-- `config` — Custom configuration parameters
 
 ### `get_next_delay_ms`
 
@@ -176,7 +175,6 @@ For example, with 10% jitter and 1000ms base delay: - Minimum: 900ms (1000 * 0.9
 **Parameters**
 
 - `seed` — Random seed for jitter calculation (e.g., tick count)
-- `seed` — Random seed (e.g., system tick count, time)
 
 **Returns:** Delay in milliseconds with jitter applied
 
@@ -267,4 +265,3 @@ Allows changing the backoff parameters without creating a new manager instance. 
 **Parameters**
 
 - `config` — New configuration to use @gdb{tag="NETWORK:STATE_MACHINE", msg="ReconnectManager set_config"}
-- `config` — New configuration to use

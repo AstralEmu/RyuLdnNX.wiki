@@ -89,7 +89,6 @@ This is the main entry point for driving the state machine. Events are validated
 **Parameters**
 
 - `event` — Event to process
-- `event` — Event to process
 
 **Returns:** Result of the transition attempt @gdb{tag="NETWORK:STATE_MACHINE", msg="Processing event"}
 
@@ -108,7 +107,6 @@ The callback will be invoked after each successful state transition with the old
 **Parameters**
 
 - `callback` — Function to call on state change (nullptr to disable) @gdb{tag="NETWORK:STATE_MACHINE", msg="set_state_change_callback: cb=%p", args="$x0"}
-- `callback` — Function pointer to callback, or nullptr to disable
 
 ### `get_retry_count`
 
@@ -145,7 +143,6 @@ This method bypasses all transition validation and directly sets the state. Use 
 **Parameters**
 
 - `state` — State to force @gdb{tag="NETWORK:STATE_MACHINE", msg="force_state: new=%d", args="$x1"}
-- `state` — State to force
 
 ### `state_to_string`
 
@@ -159,7 +156,6 @@ Convert ConnectionState enum to human-readable string.
 
 **Parameters**
 
-- `state` — State to convert
 - `state` — State to convert
 
 **Returns:** Human-readable state name
@@ -176,7 +172,6 @@ Convert ConnectionEvent enum to human-readable string.
 
 **Parameters**
 
-- `event` — Event to convert
 - `event` — Event to convert
 
 **Returns:** Human-readable event name

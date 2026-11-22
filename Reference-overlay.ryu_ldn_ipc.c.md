@@ -70,6 +70,8 @@ Global service handle.
 bool g_ryuCfgInitialized
 ```
 
+True between a successful ryuLdnInitialize() and ryuLdnExit().
+
 ### `ryuLdnInitialize`
 
 ```cpp

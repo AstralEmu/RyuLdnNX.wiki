@@ -32,11 +32,15 @@ These services will be cleaned up when the game process exits or when we explici
 std::shared_ptr<::Service > service
 ```
 
+Kept-alive forward service of the abandoned session.
+
 ### `valid`
 
 ```cpp
 bool valid
 ```
+
+True when the slot is in use.
 
 ## struct `ams::mitm::bsd::MitmPidEntry`
 
@@ -50,17 +54,23 @@ Tracks how many BSD sessions have been intercepted per process. We intercept ALL
 u64 pid
 ```
 
+Process id key.
+
 ### `count`
 
 ```cpp
 u32 count
 ```
 
+Number of BSD sessions intercepted for this pid.
+
 ### `valid`
 
 ```cpp
 bool valid
 ```
+
+True when the slot is in use.
 
 ## struct `ams::mitm::bsd::SocketInfo`
 
@@ -74,11 +84,15 @@ We need to track this because when Bind/Connect is called later, we need to know
 ryu_ldn::bsd::SocketType type
 ```
 
+Socket type (stream or datagram) requested in Socket().
+
 ### `protocol`
 
 ```cpp
 ryu_ldn::bsd::ProtocolType protocol
 ```
+
+Protocol (TCP or UDP) requested in Socket().
 
 ### `is_proxy`
 
@@ -86,17 +100,23 @@ ryu_ldn::bsd::ProtocolType protocol
 bool is_proxy
 ```
 
+True if this socket is an LDN proxy socket.
+
 ### `broadcast`
 
 ```cpp
 bool broadcast
 ```
 
+SO_BROADCAST option (tracked before proxy creation).
+
 ### `session_id`
 
 ```cpp
 u32 session_id
 ```
+
+Session ID that owns this socket (for cleanup on session close).
 
 ## struct `ams::mitm::bsd::SocketInfoEntry`
 
@@ -112,14 +132,20 @@ NOTE: This is a global static shared across all MITM clients. Access must be pro
 s32 fd
 ```
 
+File descriptor key, -1 when the slot is free.
+
 ### `info`
 
 ```cpp
 SocketInfo info
 ```
 
+Tracked type/protocol/proxy state of the fd.
+
 ### `valid`
 
 ```cpp
 bool valid
 ```
+
+True when the slot is in use.

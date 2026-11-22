@@ -2,6 +2,7 @@
 
 ## 2026-11-22 - Workflow secrets, style service user
 
+- `style.py check` accepts file paths (`run_check(only)`), used by the pre-commit hook on staged files.
 - `build-container.yml`: `password: ${{ secrets.GITHUB_TOKEN }}` (job has `packages: write`); `PAT_PKG` no longer used.
 - `_build-base.yml` `workflow_call.secrets.GIST_BADGE_SECRET` (optional); `build.yml` and `release.yml` pass it explicitly on the `badge-always` job.
 - compose base `user: "${DOCS_UID:-1000}:${DOCS_GID:-1000}"` + `HOME=/tmp` for all services; Makefile exports `DOCS_UID`/`DOCS_GID`; `_build-base.yml` (test, build) and `build.yml` (lint) write them to `$GITHUB_ENV` first.

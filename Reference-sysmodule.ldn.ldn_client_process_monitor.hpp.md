@@ -8,6 +8,10 @@ Required for firmware 18.0.0+ compatibility. This is a stub implementation - the
 
 ## class `ams::mitm::ldn::IClientProcessMonitor`
 
+Stateless implementation of the client process monitor interface.
+
+Exposed to games alongside the LDN communication service; it only logs the registration of the client process.
+
 ### `IClientProcessMonitor`
 
 ```cpp
@@ -29,3 +33,11 @@ IClientProcessMonitor()
 ```cpp
 Result RegisterClient(const sf::ClientProcessId &client_process_id)
 ```
+
+Registers the calling client process (logged only).
+
+**Parameters**
+
+- `client_process_id` — Process id of the client, from the IPC context.
+
+**Returns:** Always ResultSuccess.

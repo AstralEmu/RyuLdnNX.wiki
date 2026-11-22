@@ -69,7 +69,6 @@ The callback is invoked whenever the session state changes. Useful for updating 
 **Parameters**
 
 - `callback` — Function to call on state change (nullptr to disable) @gdb{tag="LDN:SESSION_HANDLER", msg="State callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_network_updated_callback`
 
@@ -84,7 +83,6 @@ Called when: - Successfully joined a network (Connected) - Network state changes
 **Parameters**
 
 - `callback` — Function to call when network info changes @gdb{tag="LDN:SESSION_HANDLER", msg="Network updated callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_scan_result_callback`
 
@@ -99,7 +97,6 @@ Called once for each network found during scan operation. Application should col
 **Parameters**
 
 - `callback` — Function to call for each scan result @gdb{tag="LDN:SESSION_HANDLER", msg="Scan result callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_scan_completed_callback`
 
@@ -114,7 +111,6 @@ Called when ScanReplyEnd is received, indicating no more scan results will be se
 **Parameters**
 
 - `callback` — Function to call when scan ends @gdb{tag="LDN:SESSION_HANDLER", msg="Scan completed callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_disconnected_callback`
 
@@ -129,7 +125,6 @@ Called when: - Another player disconnects from the session - We are kicked from 
 **Parameters**
 
 - `callback` — Function to call on disconnect @gdb{tag="LDN:SESSION_HANDLER", msg="Disconnected callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_error_callback`
 
@@ -146,7 +141,6 @@ Called when NetworkError packet is received from server. Application should chec
 **Parameters**
 
 - `callback` — Function to call on error @gdb{tag="LDN:SESSION_HANDLER", msg="Error callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_rejected_callback`
 
@@ -161,7 +155,6 @@ Called when a player is rejected/kicked from the session.
 **Parameters**
 
 - `callback` — Function to call when a player is rejected @gdb{tag="LDN:SESSION_HANDLER", msg="Rejected callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_accept_policy_changed_callback`
 
@@ -176,7 +169,6 @@ Called when accept policy is confirmed changed.
 **Parameters**
 
 - `callback` — Function to call when accept policy changes @gdb{tag="LDN:SESSION_HANDLER", msg="Accept policy callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `handle_initialize`
 
@@ -196,8 +188,6 @@ After receiving this, we are ready to scan, create, or join networks.
 
 - `header` — Packet header
 - `msg` — Initialize message with assigned values @gdb{tag="LDN:SESSION_HANDLER", msg="handle_initialize"}
-- `header` — Packet header (unused but kept for consistency)
-- `msg` — Initialize message containing assigned ID and MAC
 
 ### `handle_connected`
 
@@ -215,8 +205,6 @@ Server sends Connected when we successfully join a network. The packet contains 
 
 - `header` — Packet header
 - `info` — Network info of joined network @gdb{tag="LDN:SESSION_HANDLER", msg="handle_connected"}
-- `header` — Packet header (unused)
-- `info` — Complete network information
 
 ### `handle_sync_network`
 
@@ -236,8 +224,6 @@ This packet is also sent when we successfully create an access point, confirming
 
 - `header` — Packet header
 - `info` — Updated network info @gdb{tag="LDN:SESSION_HANDLER", msg="handle_sync_network"}
-- `header` — Packet header (unused)
-- `info` — Updated network information
 
 ### `handle_scan_reply`
 
@@ -257,8 +243,6 @@ The application should collect these results until scan_completed is called.
 
 - `header` — Packet header
 - `info` — Network found @gdb{tag="LDN:SESSION_HANDLER", msg="handle_scan_reply"}
-- `header` — Packet header (unused)
-- `info` — Network information for one found network
 
 ### `handle_scan_reply_end`
 
@@ -275,7 +259,6 @@ Server sends this after all ScanReply packets to indicate the scan operation is 
 **Parameters**
 
 - `header` — Packet header @gdb{tag="LDN:SESSION_HANDLER", msg="handle_scan_reply_end"}
-- `header` — Packet header (unused)
 
 ### `handle_ping`
 
@@ -293,8 +276,6 @@ Ping packets serve two purposes: 1. Server keepalive (requester=0): Server check
 
 - `header` — Packet header
 - `msg` — Ping message
-- `header` — Packet header (unused)
-- `msg` — Ping message with requester and ID
 
 **Returns:** true if echo should be sent (server requested), false otherwise @gdb{tag="LDN:SESSION_HANDLER", msg="handle_ping"}
 
@@ -316,8 +297,6 @@ If the disconnecting IP matches our IP, we've been kicked or the session was clo
 
 - `header` — Packet header
 - `msg` — Disconnect message @gdb{tag="LDN:SESSION_HANDLER", msg="handle_disconnect"}
-- `header` — Packet header (unused)
-- `msg` — Disconnect message with client IP
 
 ### `handle_network_error`
 
@@ -337,8 +316,6 @@ The application should check the error code and handle appropriately. Some error
 
 - `header` — Packet header
 - `msg` — Error message @gdb{tag="LDN:SESSION_HANDLER", msg="handle_network_error"}
-- `header` — Packet header (unused)
-- `msg` — Error message with code
 
 ### `handle_reject`
 
@@ -358,8 +335,6 @@ If the rejected node_id matches our local node ID, we have been kicked and shoul
 
 - `header` — Packet header
 - `req` — Reject request with node_id and reason @gdb{tag="LDN:SESSION_HANDLER", msg="handle_reject"}
-- `header` — Packet header (unused)
-- `req` — Reject request containing node_id and reason
 
 ### `handle_set_accept_policy`
 
@@ -377,8 +352,6 @@ SetAcceptPolicy response confirms that the accept policy was changed. This is se
 
 - `header` — Packet header
 - `req` — Accept policy request @gdb{tag="LDN:SESSION_HANDLER", msg="handle_set_accept_policy"}
-- `header` — Packet header (unused)
-- `req` — Accept policy request containing new policy
 
 ### `get_state`
 
@@ -455,7 +428,6 @@ Called when the server assigns us a node ID or when we determine our node ID fro
 **Parameters**
 
 - `node_id` — Node ID (0-7)
-- `node_id` — Our node ID (0-7)
 
 ### `get_network_info`
 
@@ -546,4 +518,3 @@ RejectReply is sent by the server to confirm that a rejection request was proces
 **Parameters**
 
 - `header` — Packet header @gdb{tag="LDN:SESSION_HANDLER", msg="handle_reject_reply"}
-- `header` — Packet header (unused)

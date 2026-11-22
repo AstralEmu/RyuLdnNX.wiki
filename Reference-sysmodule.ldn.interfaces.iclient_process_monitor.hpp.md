@@ -20,3 +20,12 @@ Required for firmware 18.0.0+ compatibility.
     (const ams::sf::ClientProcessId& client_process_id), \
     (client_process_id))
 ```
+
+Method table of IClientProcessMonitorInterface.
+
+Declares the single command 0, RegisterClient, taking the caller's ClientProcessId. Instantiated by AMS_SF_DEFINE_INTERFACE below.
+
+**Parameters**
+
+- `C` — Interface class name supplied by the SF macro.
+- `H` — Handler macro supplied by the SF macro.

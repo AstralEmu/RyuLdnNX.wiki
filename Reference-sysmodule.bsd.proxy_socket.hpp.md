@@ -77,6 +77,10 @@ Move constructor.
 ProxySocket & operator=(ProxySocket &&)=default
 ```
 
+Move assignment (defaulted); same ownership transfer as the move constructor.
+
+**Returns:** This socket.
+
 ### `GetState`
 
 ```cpp
@@ -531,17 +535,23 @@ Most options are stored locally since we're proxying. Format: (level << 16 | opt
 uint32_t key
 ```
 
+(level << 16 | optname), see MakeOptionKey().
+
 ### `value`
 
 ```cpp
 s32 value
 ```
 
+Stored integer option value.
+
 ### `valid`
 
 ```cpp
 bool valid
 ```
+
+True when the slot is in use.
 
 ## struct `ams::mitm::bsd::ReceivedPacket`
 

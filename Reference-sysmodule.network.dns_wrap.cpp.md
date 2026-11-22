@@ -4,7 +4,7 @@ Linker wrappers for resolver functions that crash in our sysmodule.
 
 libnx's getaddrinfo() / gethostbyname() / getnameinfo() route to the `sfdnsres` system service. From the boot2 sysmodule context (TitleID 0x4200000000000010) those calls reliably DABRT — likely because of a resource-limit / capability mismatch around the way the service hands out a TransferMemory-backed buffer. Diagnosed in upnp_port_mapper's BSD pre-flight test where `getaddrinfo("239.255.255.250","1900",AF_INET)` never returned and never logged a result line — the syscall chain panics inside libnx before getting back to us.
 
-This compilation unit defines `__wrap_*` versions and the Makefile adds `-Wl,--wrap=getaddrinfo,--wrap=freeaddrinfo,--wrap=getnameinfo,--wrap=gai_strerror`. The linker redirects every call (including those baked into `libminiupnpc.a`) to these implementations, so miniupnpc's SSDP discovery + HTTP control flow can run without ever touching sfdnsres.
+This compilation unit defines `__wrap_*` versions and the Makefile adds the linker options `-Wl,--wrap=getaddrinfo`, `--wrap=freeaddrinfo`, `--wrap=getnameinfo` and `--wrap=gai_strerror`. The linker redirects every call (including those baked into `libminiupnpc.a`) to these implementations, so miniupnpc's SSDP discovery + HTTP control flow can run without ever touching sfdnsres.
 
 **Scope of substitution**: IPv4 numeric literals are resolved via `inet_pton`. Hostname resolution is performed via direct UDP DNS queries to the configured (or fallback) DNS server, bypassing sfdnsres entirely. This allows both IP-literal and hostname-based lookups to work from the boot2 sysmodule context.
 
@@ -22,11 +22,15 @@ addrinfo and sockaddr_in are allocated together to keep the ai_addr pointer vali
 struct addrinfo ai
 ```
 
+Result node handed to the caller; ai_addr points at sa.
+
 ### `sa`
 
 ```cpp
 struct sockaddr_in sa
 ```
+
+IPv4 socket address referenced by ai.ai_addr.
 
 ## Functions and declarations
 
@@ -228,20 +232,65 @@ Maximum number of A records returned by a single getaddrinfo call.
 void __wrap_freeaddrinfo(struct addrinfo *res)
 ```
 
+Frees a list built by __wrap_getaddrinfo.
+
+Each node is one malloc block (addrinfo + sockaddr_in), so a single std::free per node releases ai_addr too.
+
+**Parameters**
+
+- `res` — Head of the list; null is accepted (no-op).
+
 ### `__wrap_getaddrinfo`
 
 ```cpp
 int __wrap_getaddrinfo(const char *node, const char *service, const struct addrinfo *hints, struct addrinfo **res)
 ```
 
+IPv4-only replacement for getaddrinfo (linker `--wrap` target).
+
+Accepts an IPv4 literal, resolves a hostname through the built-in DNS client (ResolveHostnameDns), or, when `node` is null, yields the loopback (or wildcard with AI_PASSIVE) address. The result is a heap list released with __wrap_freeaddrinfo. Only AF_INET and AF_UNSPEC are supported; `service` is parsed as a numeric port (atoi), never as a service name.
+
+**Parameters**
+
+- `node` — Hostname or dotted IPv4 literal; may be null if `service` is not.
+- `service` — Numeric port string; may be null if `node` is not.
+- `hints` — Optional filter; only ai_family, ai_socktype, ai_protocol and the AI_PASSIVE flag are honored. May be null.
+- `res` — Receives the head of the addrinfo list, or null on failure.
+
+**Returns:** 0 on success, otherwise an EAI_* code (EAI_SYSTEM if `res` is null, EAI_NONAME, EAI_FAMILY, EAI_AGAIN, EAI_FAIL, EAI_MEMORY).
+
 ### `__wrap_getnameinfo`
 
 ```cpp
-int __wrap_getnameinfo(const struct sockaddr *sa, socklen_t salen, char *host, socklen_t hostlen, char *serv, socklen_t servlen, int)
+int __wrap_getnameinfo(const struct sockaddr *sa, socklen_t salen, char *host, socklen_t hostlen, char *serv, socklen_t servlen, int flags)
 ```
+
+Numeric-only getnameinfo replacement (no reverse DNS).
+
+Formats the IPv4 address with inet_ntop and the port in decimal. Flags are ignored.
+
+**Parameters**
+
+- `sa` — Socket address; must be AF_INET.
+- `salen` — Size of `sa` in bytes; must cover a sockaddr_in.
+- `host` — Receives the dotted address; skipped if null or `hostlen` is 0.
+- `hostlen` — Capacity of `host` in bytes.
+- `serv` — Receives the port number; skipped if null or `servlen` is 0.
+- `servlen` — Capacity of `serv` in bytes.
+- `flags` — Ignored.
+
+**Returns:** 0 on success, EAI_FAMILY for a bad address, EAI_OVERFLOW if `host` is too small.
 
 ### `__wrap_gai_strerror`
 
 ```cpp
 const char * __wrap_gai_strerror(int)
 ```
+
+gai_strerror replacement returning one fixed message.
+
+**Parameters**
+
+- `ecode` — EAI_* code (unused).
+
+**Returns:** Static string "dns error"; never null, must not be freed.

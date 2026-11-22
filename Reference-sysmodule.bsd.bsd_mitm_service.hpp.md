@@ -34,8 +34,6 @@ Client TrackingWe store the client's PID for logging and future socket tracking.
 
 - `s` — Shared pointer to the original service
 - `c` — MITM process info for the client @gdb{tag="BSD:LIFECYCLE", msg="Constructor: program_id=0x%lx, pid=%lu", args="$x2, $x1"}
-- `s` — Shared pointer to the original bsd:u service session
-- `c` — Process information for the client (PID, program ID, etc.)
 
 ### `~BsdMitmService`
 
@@ -78,11 +76,6 @@ Transfer MemoryThe transfer_memory handle is a shared memory region used for soc
 - `client_pid` — Client process ID supplied by the framework
 - `tmem_size` — Size of the client's transfer memory region
 - `transfer_memory` — Handle to the client transfer memory
-- `out_errno` — BSD errno on failure (0 on success)
-- `config_size` — Size of config buffer (0x20 for LibraryConfigData)
-- `config` — LibraryConfigData with socket buffer settings
-- `client_pid` — Client's process ID
-- `transfer_memory` — Handle to transfer memory for buffers
 
 **Returns:** Result code @gdb{tag="BSD:LIFECYCLE", msg="RegisterClient: config_size=%u", args="$x2"}
 
@@ -105,8 +98,6 @@ IPC InterfaceInput: [8] u64 pid Output: [4] s32 errno
 **Parameters**
 
 - `out_errno` — Output errno value from the real service
-- `pid` — Process ID to monitor
-- `out_errno` — BSD errno on failure
 - `pid` — Process ID to monitor
 
 **Returns:** Result code @gdb{tag="BSD:LIFECYCLE", msg="StartMonitoring: pid=%lu", args="$x2"}
@@ -136,11 +127,6 @@ Socket Tracking (Future Story 8.4)After creating the socket, we'll register it i
 - `domain` — Address family (AF_INET, etc.)
 - `type` — Socket type (SOCK_STREAM, SOCK_DGRAM, etc.)
 - `protocol` — Protocol number
-- `out_errno` — BSD errno on failure (0 on success)
-- `out_fd` — File descriptor for the new socket
-- `domain` — Address family (AF_INET=2, AF_INET6=28)
-- `type` — Socket type (SOCK_STREAM=1, SOCK_DGRAM=2)
-- `protocol` — Protocol (0=default, TCP=6, UDP=17)
 
 **Returns:** Result code @gdb{tag="BSD:SOCKET", msg="Socket: domain=%d type=%d protocol=%d", args="$x3, $x4, $x5"}
 
@@ -167,11 +153,6 @@ IPC InterfaceSame as Socket (Command 2)
 - `domain` — Address family
 - `type` — Socket type
 - `protocol` — Protocol number
-- `out_errno` — BSD errno
-- `out_fd` — File descriptor
-- `domain` — Address family
-- `type` — Socket type
-- `protocol` — Protocol
 
 **Returns:** Result code @gdb{tag="BSD:SOCKET", msg="SocketExempt: domain=%d type=%d protocol=%d", args="$x3, $x4, $x5"}
 
@@ -196,9 +177,6 @@ IPC InterfaceInput: [0x5] Type-A buffer (path string) Output: [4] s32 errno [4] 
 - `out_errno` — Output errno
 - `out_fd` — Output file descriptor
 - `path` — Path buffer
-- `out_errno` — BSD errno
-- `out_fd` — File descriptor
-- `path` — Device path
 
 **Returns:** Result code @gdb{tag="BSD:SOCKET", msg="Open"}
 
@@ -230,16 +208,6 @@ IPC InterfaceInput: [4] s32 nfds [0x21] Type-0x21 buffer (readfds, auto-select) 
 - `readfds_out` — Output read set
 - `writefds_out` — Output write set
 - `errorfds_out` — Output error set
-- `out_errno` — BSD errno
-- `out_count` — Number of ready sockets
-- `nfds` — Highest fd + 1
-- `readfds_in` — Sockets to check for reading
-- `writefds_in` — Sockets to check for writing
-- `errorfds_in` — Sockets to check for errors
-- `timeout` — Timeout
-- `readfds_out` — Ready for reading
-- `writefds_out` — Ready for writing
-- `errorfds_out` — Have errors
 
 **Returns:** Result code @gdb{tag="BSD:CONFIG", msg="Select: nfds=%d", args="$x3"}
 
@@ -265,12 +233,6 @@ IPC InterfaceInput: [4] s32 nfds [4] s32 timeout [0x21] Type-0x21 buffer (pollfd
 - `fds_out` — Output pollfd array
 - `nfds` — Number of pollfd entries
 - `timeout` — Timeout in milliseconds (-1 = infinite)
-- `out_errno` — BSD errno
-- `out_count` — Number of ready sockets
-- `fds_in` — Array of PollFd structures
-- `fds_out` — Updated PollFd array with revents
-- `nfds` — Number of file descriptors
-- `timeout` — Timeout in milliseconds
 
 **Returns:** Result code @gdb{tag="BSD:CONFIG", msg="Poll: nfds=%d timeout=%d", args="$x4, $x5"}
 
@@ -295,11 +257,6 @@ IPC InterfaceInput: [0x5] Type-A buffer (name) [0x5] Type-A buffer (old_val) [0x
 - `old_val_in` — Input old value buffer
 - `old_val_out` — Output old value buffer
 - `new_val` — New value buffer
-- `out_errno` — BSD errno
-- `name` — Sysctl name
-- `old_val_in` — Old value buffer
-- `old_val_out` — Current value
-- `new_val` — New value to set
 
 **Returns:** Result code @gdb{tag="BSD:CONFIG", msg="Sysctl"}
 
@@ -328,11 +285,6 @@ LDN Proxy (Future Story 8.6)For LDN sockets: - Check ProxyData queue for incomin
 - `fd` — File descriptor
 - `flags` — Recv flags (MSG_DONTWAIT, etc.)
 - `buffer` — Output receive buffer
-- `out_errno` — BSD errno
-- `out_size` — Bytes received
-- `fd` — Socket file descriptor
-- `flags` — Recv flags
-- `buffer` — Buffer to receive into
 
 **Returns:** Result code @gdb{tag="BSD:DATA", msg="Recv: fd=%d flags=%d", args="$x3, $x4"}
 
@@ -361,12 +313,6 @@ IPC InterfaceInput: [4] s32 fd [4] s32 flags Output: [4] s32 errno [4] s32 size 
 - `flags` — Recv flags
 - `buffer` — Output receive buffer
 - `addr_out` — Output source address
-- `out_errno` — BSD errno
-- `out_size` — Bytes received
-- `fd` — Socket file descriptor
-- `flags` — Recv flags
-- `buffer` — Data buffer
-- `addr_out` — Source address
 
 **Returns:** Result code @gdb{tag="BSD:DATA", msg="RecvFrom: fd=%d flags=%d", args="$x3, $x4"}
 
@@ -395,11 +341,6 @@ LDN Proxy (Future Story 8.6)For LDN sockets, instead of sending to real network:
 - `fd` — File descriptor
 - `flags` — Send flags
 - `buffer` — Input send buffer
-- `out_errno` — BSD errno
-- `out_size` — Bytes sent
-- `fd` — Socket file descriptor
-- `flags` — Send flags (MSG_DONTWAIT, etc.)
-- `buffer` — Data to send
 
 **Returns:** Result code @gdb{tag="BSD:DATA", msg="Send: fd=%d flags=%d", args="$x3, $x4"}
 
@@ -429,12 +370,6 @@ LDN Proxy (Future Story 8.6)If destination address is 10.114.x.x: - Create Proxy
 - `flags` — Send flags
 - `buffer` — Input send buffer
 - `addr` — Destination address
-- `out_errno` — BSD errno
-- `out_size` — Bytes sent
-- `fd` — Socket file descriptor
-- `flags` — Send flags
-- `buffer` — Data to send
-- `addr` — Destination address
 
 **Returns:** Result code @gdb{tag="BSD:DATA", msg="SendTo: fd=%d flags=%d", args="$x3, $x4"}
 
@@ -460,10 +395,6 @@ IPC InterfaceInput: [4] s32 fd Output: [4] s32 errno [4] s32 new_fd [0x22] Type-
 - `out_fd` — Output accepted file descriptor
 - `fd` — Listening socket file descriptor
 - `addr_out` — Output peer address
-- `out_errno` — BSD errno
-- `out_fd` — New socket for accepted connection
-- `fd` — Listening socket
-- `addr_out` — Remote address of connector
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="Accept: fd=%d", args="$x3"}
 
@@ -490,9 +421,6 @@ LDN Detection (Future Story 8.5)If the address is in 10.114.0.0/16, this socket 
 - `out_errno` — Output errno
 - `fd` — File descriptor
 - `addr` — Local address to bind to
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `addr` — Address to bind (SockAddrIn for IPv4)
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="Bind: fd=%d", args="$x2"}
 
@@ -519,9 +447,6 @@ LDN Detection (Future Story 8.5)If the address is in 10.114.0.0/16, this socket 
 - `out_errno` — Output errno
 - `fd` — File descriptor
 - `addr` — Destination address
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `addr` — Remote address to connect to
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="Connect: fd=%d", args="$x2"}
 
@@ -546,9 +471,6 @@ IPC InterfaceInput: [4] s32 fd Output: [4] s32 errno [0x22] Type-0x22 buffer (so
 - `out_errno` — Output errno
 - `fd` — File descriptor
 - `addr_out` — Output peer address
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `addr_out` — Peer address buffer
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="GetPeerName: fd=%d", args="$x2"}
 
@@ -573,9 +495,6 @@ IPC InterfaceSame as GetPeerName
 - `out_errno` — Output errno
 - `fd` — File descriptor
 - `addr_out` — Output local address
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `addr_out` — Local address buffer
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="GetSockName: fd=%d", args="$x2"}
 
@@ -600,11 +519,6 @@ IPC InterfaceInput: [4] s32 fd [4] s32 level [4] s32 optname Output: [4] s32 err
 - `level` — Protocol level (SOL_SOCKET, IPPROTO_*)
 - `optname` — Option name
 - `optval` — Output option value buffer
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `level` — Option level
-- `optname` — Option name
-- `optval` — Option value
 
 **Returns:** Result code @gdb{tag="BSD:CONFIG", msg="GetSockOpt: fd=%d level=%d optname=%d", args="$x2, $x3, $x4"}
 
@@ -627,9 +541,6 @@ IPC InterfaceInput: [4] s32 fd [4] s32 backlog Output: [4] s32 errno
 - `out_errno` — Output errno
 - `fd` — File descriptor
 - `backlog` — Maximum queue length for pending connections
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `backlog` — Connection queue size
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="Listen: fd=%d backlog=%d", args="$x2, $x3"}
 
@@ -656,13 +567,6 @@ IPC InterfaceInput: [4] s32 fd [4] u32 request [4] u32 bufcount [0x21] Type-0x21
 - `bufcount` — Number of buffer pairs
 - `buf_in` — Input buffer
 - `buf_out` — Output buffer
-- `out_errno` — BSD errno
-- `out_result` — Ioctl result
-- `fd` — Socket file descriptor
-- `request` — Ioctl request code
-- `bufcount` — Number of buffers
-- `buf_in` — Input buffer
-- `buf_out` — Output buffer
 
 **Returns:** Result code @gdb{tag="BSD:CONFIG", msg="Ioctl: fd=%d request=0x%x", args="$x3, $x4"}
 
@@ -687,11 +591,6 @@ IPC InterfaceInput: [4] s32 fd [4] s32 cmd [4] s32 arg Output: [4] s32 errno [4]
 - `fd` — File descriptor
 - `cmd` — fcntl command
 - `arg` — Command argument
-- `out_errno` — BSD errno
-- `out_result` — Fcntl result
-- `fd` — Socket file descriptor
-- `cmd` — Fcntl command
-- `arg` — Argument
 
 **Returns:** Result code @gdb{tag="BSD:CONFIG", msg="Fcntl: fd=%d cmd=%d arg=%d", args="$x3, $x4, $x5"}
 
@@ -716,11 +615,6 @@ IPC InterfaceInput: [4] s32 fd [4] s32 level [4] s32 optname [0x21] Type-0x21 bu
 - `level` — Protocol level (SOL_SOCKET, IPPROTO_*)
 - `optname` — Option name
 - `optval` — Input option value buffer
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `level` — Option level
-- `optname` — Option name
-- `optval` — Option value
 
 **Returns:** Result code @gdb{tag="BSD:CONFIG", msg="SetSockOpt: fd=%d level=%d optname=%d", args="$x2, $x3, $x4"}
 
@@ -743,9 +637,6 @@ IPC InterfaceInput: [4] s32 fd [4] s32 how Output: [4] s32 errno
 - `out_errno` — Output errno
 - `fd` — File descriptor
 - `how` — Direction to shut down (SHUT_RD / SHUT_WR / SHUT_RDWR)
-- `out_errno` — BSD errno
-- `fd` — Socket file descriptor
-- `how` — Shutdown direction
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="Shutdown: fd=%d how=%d", args="$x2, $x3"}
 
@@ -768,9 +659,6 @@ IPC InterfaceInput: [8] u64 pid [4] s32 how Output: [4] s32 errno
 - `out_errno` — Output errno
 - `pid` — Process ID whose sockets should be closed
 - `how` — Direction to shut down
-- `out_errno` — BSD errno
-- `pid` — Process ID
-- `how` — Shutdown direction
 
 **Returns:** Result code @gdb{tag="BSD:CONNECT", msg="ShutdownAllSockets: pid=%lu how=%d", args="$x2, $x3"}
 
@@ -796,10 +684,6 @@ IPC InterfaceInput: [4] s32 fd [0x21] Type-0x21 buffer (data, auto-select) Outpu
 - `out_size` — Output number of bytes written
 - `fd` — File descriptor
 - `buffer` — Input buffer
-- `out_errno` — BSD errno
-- `out_size` — Bytes written
-- `fd` — Socket file descriptor
-- `buffer` — Data to write
 
 **Returns:** Result code @gdb{tag="BSD:DATA", msg="Write: fd=%d", args="$x3"}
 
@@ -825,10 +709,6 @@ IPC InterfaceInput: [4] s32 fd Output: [4] s32 errno [4] s32 size [0x22] Type-0x
 - `out_size` — Output number of bytes read
 - `fd` — File descriptor
 - `buffer` — Output read buffer
-- `out_errno` — BSD errno
-- `out_size` — Bytes read
-- `fd` — Socket file descriptor
-- `buffer` — Buffer to read into
 
 **Returns:** Result code @gdb{tag="BSD:DATA", msg="Read: fd=%d", args="$x3"}
 
@@ -854,8 +734,6 @@ Socket Cleanup (Future Story 8.4)When socket tracking is implemented, we'll remo
 
 - `out_errno` — Output errno
 - `fd` — File descriptor
-- `out_errno` — BSD errno
-- `fd` — File descriptor to close
 
 **Returns:** Result code @gdb{tag="BSD:SOCKET", msg="Close: fd=%d", args="$x2"}
 
@@ -880,10 +758,6 @@ IPC InterfaceInput: [4] s32 fd [8] u64 target_pid Output: [4] s32 errno [4] s32 
 - `out_errno` — Output errno
 - `out_fd` — Output duplicated file descriptor
 - `fd` — Source file descriptor
-- `target_pid` — Target process ID
-- `out_errno` — BSD errno
-- `out_fd` — New file descriptor
-- `fd` — Socket to duplicate
 - `target_pid` — Target process ID
 
 **Returns:** Result code @gdb{tag="BSD:SOCKET", msg="DuplicateSocket: fd=%d target_pid=%lu", args="$x3, $x4"}
@@ -1008,10 +882,6 @@ IPC Interface (from switchbrew)Same input/output as RegisterClient except this d
 - `config` — Library-side BSD configuration
 - `client_pid` — Client process ID supplied by the framework
 - `tmem_size` — Size of the shared transfer memory region
-- `out_errno` — BSD errno on failure (0 on success)
-- `config` — LibraryConfigData with socket buffer settings
-- `client_pid` — Client's process ID
-- `tmem_size` — Size for work buffer
 
 **Returns:** Result code
 
@@ -1034,7 +904,6 @@ StrategyWe intercept BSD sessions from applications that are in the LDN game whi
 **Parameters**
 
 - `client_info` — Process information for the client
-- `client_info` — Process information (PID, program ID, etc.)
 
 **Returns:** true Always intercept @gdb{tag="BSD:LIFECYCLE", msg="ShouldMitm: program_id=0x%lx", args="$x1"}
 

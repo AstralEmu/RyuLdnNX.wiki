@@ -8,11 +8,17 @@ Initializes the ryu:cfg IPC service, queries the sysmodule version, and loads th
 
 ## class `RyuLdnOverlay`
 
+Tesla overlay object: owns the ryu:cfg service session lifetime.
+
 ### `initServices`
 
 ```cpp
 void initServices() override
 ```
+
+Connects to ryu:cfg and caches its version in OverlayState.
+
+Runs inside an sm session; the status ends as Error when the connection fails, Loaded otherwise (version "Unknown" if the version query fails).
 
 ### `exitServices`
 
@@ -20,11 +26,15 @@ void initServices() override
 void exitServices() override
 ```
 
+Closes the ryu:cfg session if initServices() loaded it.
+
 ### `onShow`
 
 ```cpp
 void onShow() override
 ```
+
+Overlay became visible; nothing to do.
 
 ### `onHide`
 
@@ -32,11 +42,15 @@ void onShow() override
 void onHide() override
 ```
 
+Overlay was hidden; nothing to do.
+
 ### `loadInitialGui`
 
 ```cpp
 std::unique_ptr< tsl::Gui > loadInitialGui() override
 ```
+
+**Returns:** The MainDashboardGui shown when the overlay opens.
 
 ## Functions and declarations
 
@@ -51,3 +65,12 @@ std::unique_ptr< tsl::Gui > loadInitialGui() override
 ```cpp
 int main(int argc, char **argv)
 ```
+
+Overlay entry point; runs the Tesla loop for RyuLdnOverlay.
+
+**Parameters**
+
+- `argc` — Argument count forwarded to Tesla.
+- `argv` — Argument vector forwarded to Tesla.
+
+**Returns:** Exit code of tsl::loop.

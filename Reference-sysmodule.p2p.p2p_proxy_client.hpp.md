@@ -52,12 +52,11 @@ P2pProxyClient(ProxyPacketCallback packet_callback=nullptr)
 
 Constructor.
 
-Initializes client state but does not establish a connection. Call Connect() to connect to a host.
+Initializes client state but does not establish a connection. Call Connect() to connect to a host. The callback parameter is documented with the declaration.
 
 **Parameters**
 
 - `packet_callback` — Callback for forwarding received packets
-- `packet_callback` — Callback for forwarding received proxy packets
 
 ### `~P2pProxyClient`
 
@@ -95,13 +94,13 @@ Connect to a P2P host using string address.
 
 Establishes a TCP connection to the P2P host server. Does not perform authentication - call PerformAuth() after connecting. @gdb{tag="P2P:CLIENT", msg="Client connecting"}
 
+The address is a dotted decimal string (e.g. "192.168.1.100"). Parameters and return value are documented with the declaration.
+
 Implementation Notes1. Parse IP address using inet_pton() 2. Create TCP socket 3. Set socket options (TCP_NODELAY for low latency) 4. Connect with timeout 5. Start receive thread
 
 **Parameters**
 
 - `address` — Host IP address (dotted decimal string)
-- `port` — Host port number
-- `address` — Host IP address as dotted decimal string (e.g., "192.168.1.100")
 - `port` — Host port number
 
 **Returns:** true if connection established
@@ -118,9 +117,6 @@ This overload is used when we have the IP address from ExternalProxyConfig.
 
 **Parameters**
 
-- `ip_bytes` — IP address as byte array (network order)
-- `ip_len` — Length of IP address (4 for IPv4)
-- `port` — Host port number
 - `ip_bytes` — IP address as byte array (network order)
 - `ip_len` — Length of IP address (4 for IPv4)
 - `port` — Host port number
@@ -147,7 +143,7 @@ bool IsConnected() const
 
 Check if connected to host.
 
-@gdb{tag="P2P:CLIENT", msg="Connection state queried"}
+**Returns:** true while the TCP connection to the host is established (read under the client mutex). @gdb{tag="P2P:CLIENT", msg="Connection state queried"}
 
 ### `PerformAuth`
 
@@ -161,12 +157,13 @@ Sends the ExternalProxyConfig to the host for token validation. The host will re
 
 **Note:** Call EnsureProxyReady() after this to wait for the response. @gdb{tag="P2P:CLIENT", msg="Performing authentication"} Sends the ExternalProxyConfig packet to the host. The host validates the authentication token and responds with ProxyConfig on success.
 
+The config comes from the master server (see the declaration for the parameter and return value).
+
 Ryujinx Referencepublic bool PerformAuth(ExternalProxyConfig config) { _connected.WaitOne(FailureTimeout); SendAsync(_protocol.Encode(PacketId.ExternalProxy, config)); return true; }
 
 **Parameters**
 
 - `config` — ExternalProxyConfig from master server
-- `config` — ExternalProxyConfig received from master server
 
 **Returns:** true if auth packet sent successfully
 
@@ -182,12 +179,13 @@ Blocks until the host sends ProxyConfig (authentication success) or timeout expi
 
 Blocks until the host sends ProxyConfig (indicating successful authentication) or timeout expires.
 
+See the declaration for the timeout and return value.
+
 Ryujinx Referencepublic bool EnsureProxyReady() { return _ready.WaitOne(FailureTimeout); }
 
 **Parameters**
 
 - `timeout_ms` — Timeout in milliseconds (default: FAILURE_TIMEOUT_MS)
-- `timeout_ms` — Timeout in milliseconds
 
 **Returns:** true if ProxyConfig received within timeout
 
@@ -202,6 +200,8 @@ Check if proxy is ready (authenticated).
 Check if proxy is ready.
 
 @gdb{tag="P2P:CLIENT", msg="Ready state queried"}
+
+**Returns:** true once ProxyConfig was received from the host (cleared when the receive thread exits with an error).
 
 ### `GetProxyConfig`
 

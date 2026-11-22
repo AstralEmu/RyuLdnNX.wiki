@@ -61,6 +61,8 @@ No AI-driven issue/ticket handling is used on this public repository: issues are
 
 ## Style gate
 
+The pre-commit hook runs `docker compose run --rm style check <staged C/C++ files>`: every file a commit touches must be formatted, within 80 columns and fully documented, so the backlog shrinks with each commit instead of being cleared in one pass. `style.py check` without arguments covers the whole tree (target state for CI once the backlog is zero).
+
 All compose services run as the calling user: `make` exports `DOCS_UID`/`DOCS_GID`, plain `docker compose` falls back to 1000 (export them if your ids differ), CI jobs export them from the runner. Nothing the containers create in the checkout is root-owned. Doxygen runs with its HTML backend into a scratch directory because the 1.9.x of the lint image otherwise misreports documented parameters.
 
 `make style` runs `scripts/style.py check` in the lint image: clang-format conformance (`.clang-format`), the 80-column limit and Doxygen completeness (every member, parameter and return value documented, tests included). `make style-fix` formats in place. Editing `lint.Dockerfile`, `docker-compose.yml` or `scripts/style.py` moves this page.

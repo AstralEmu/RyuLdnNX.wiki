@@ -79,7 +79,6 @@ The callback is invoked when ProxyConfig packet is received. Use this to initial
 **Parameters**
 
 - `callback` — Function to call when config received (nullptr to disable) @gdb{tag="LDN:PROXY_HANDLER", msg="Config callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_connect_callback`
 
@@ -94,7 +93,6 @@ Called when a peer initiates a P2P connection to us. The application should prep
 **Parameters**
 
 - `callback` — Function to call for connect requests @gdb{tag="LDN:PROXY_HANDLER", msg="Connect callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_connect_reply_callback`
 
@@ -109,7 +107,6 @@ Called when a peer responds to our connect request. A successful reply means the
 **Parameters**
 
 - `callback` — Function to call for connect replies @gdb{tag="LDN:PROXY_HANDLER", msg="Connect reply callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_data_callback`
 
@@ -124,7 +121,6 @@ Called when game data arrives through the proxy tunnel. This is the main data pa
 **Parameters**
 
 - `callback` — Function to call when data arrives @gdb{tag="LDN:PROXY_HANDLER", msg="Data callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `set_disconnect_callback`
 
@@ -139,7 +135,6 @@ Called when a proxied connection is closed by peer or server. The application sh
 **Parameters**
 
 - `callback` — Function to call on disconnect @gdb{tag="LDN:PROXY_HANDLER", msg="Disconnect callback registered"}
-- `callback` — Function pointer or nullptr to disable
 
 ### `handle_proxy_config`
 
@@ -159,8 +154,6 @@ This information is used to configure the virtual network interface that the gam
 
 - `header` — Packet header
 - `config` — Proxy configuration @gdb{tag="LDN:PROXY_HANDLER", msg="Handling proxy config"}
-- `header` — Packet header (unused but kept for consistency)
-- `config` — Proxy configuration with network settings
 
 ### `handle_proxy_connect`
 
@@ -180,8 +173,6 @@ We add this to our connection table to track the active connection.
 
 - `header` — Packet header
 - `req` — Connect request @gdb{tag="LDN:PROXY_HANDLER", msg="Handling proxy connect"}
-- `header` — Packet header (unused)
-- `req` — Connect request with connection info
 
 ### `handle_proxy_connect_reply`
 
@@ -201,8 +192,6 @@ Note: We don't add to connection table here because we already added it when we 
 
 - `header` — Packet header
 - `resp` — Connect response @gdb{tag="LDN:PROXY_HANDLER", msg="Handling proxy connect reply"}
-- `header` — Packet header (unused)
-- `resp` — Connect response with connection info
 
 ### `handle_proxy_data`
 
@@ -224,10 +213,6 @@ The application callback receives the raw payload to forward to the game's virtu
 - `data_header` — Proxy data header
 - `payload` — Pointer to payload data
 - `payload_length` — Length of payload in bytes @gdb{tag="LDN:PROXY_HANDLER", msg="Handling proxy data"}
-- `header` — Packet header (unused)
-- `data_header` — Proxy data header with connection info and length
-- `payload` — Pointer to game data (may be nullptr if length is 0)
-- `payload_length` — Length of payload in bytes
 
 ### `handle_proxy_disconnect`
 
@@ -247,8 +232,6 @@ We remove the connection from our table and notify the application.
 
 - `header` — Packet header
 - `msg` — Disconnect message @gdb{tag="LDN:PROXY_HANDLER", msg="Handling proxy disconnect"}
-- `header` — Packet header (unused)
-- `msg` — Disconnect message with connection info and reason
 
 ### `is_configured`
 
@@ -304,11 +287,6 @@ Searches the connection table for an entry matching all parameters. Note that pr
 
 **Parameters**
 
-- `src_ip` — Source IPv4 address
-- `src_port` — Source port
-- `dest_ip` — Destination IPv4 address
-- `dest_port` — Destination port
-- `proto` — Protocol type (default UDP)
 - `src_ip` — Source IPv4 address
 - `src_port` — Source port
 - `dest_ip` — Destination IPv4 address
