@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - internal code quality (warnings)
+
+No visible change on the console. The code now compiles without any compiler warning under a much stricter set of checks.
+
 ## 2026-11-23 - internal code quality
 
 No visible change on the console. On a PC build, the configuration and log files are no longer created writable by every user.

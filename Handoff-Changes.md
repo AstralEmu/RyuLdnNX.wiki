@@ -1,5 +1,14 @@
 # Changes log
 
+## 2026-11-23 - strict compiler warnings as errors
+
+- Measured 137 distinct warnings with `-Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wcast-qual -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wuseless-cast -Wduplicated-cond -Wlogical-op -Woverloaded-virtual -Wnon-virtual-dtor -Wimplicit-fallthrough` over the whole host test build (sources and tests); all fixed in code, 0 left.
+- `tests/Makefile` now builds with those flags and `-Werror` (`STRICT_WARNINGS`). The `#include_next` stub moved to `tests/stubs/system/` on `-isystem` instead of any pragma.
+- `sysmodule/Makefile` no longer passes `-Wno-missing-field-initializers` and `-Wno-unused-result`; the devkitA64 build still succeeds (rc=0, no error).
+- `scripts/style.py` rejects `-Wno-<x>`, `-Wno-error` and `-fpermissive` in the Makefiles, Dockerfile and compose file (checked by adding a `-Wno-sign-conversion` line: the gate fails, then restored).
+- Dead code found by `-Werror`: unused test helper `create_the_network` removed.
+- Proof: warning measurement empty, `style check` rc=0, tests with coverage rc=0 (53 suites passed), surface gate 31 of 31 at 100 %, build rc=0.
+
 ## 2026-11-23 - CodeQL at zero, run locally
 
 - Local CodeQL run with the same suite (`security-and-quality`) as the workflow: `CODEQL_HOME=<unpacked bundle> docker compose run --rm codeql` (`scripts/codeql.sh`, replaces `codeql-create`/`codeql-analyze`). It traces the host tests and the cross-compiled sysmodule, then filters the results with the `paths-ignore` of `.github/codeql-config.yml` (the CLI ignores it for C++). Any remaining alert fails.

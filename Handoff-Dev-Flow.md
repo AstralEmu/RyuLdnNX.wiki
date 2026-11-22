@@ -71,6 +71,10 @@ All compose services run as the calling user: `make` exports `DOCS_UID`/`DOCS_GI
 
 `make style` runs `scripts/style.py check` in the lint image: clang-format conformance (`.clang-format`), the 80-column limit and Doxygen completeness (every member, parameter and return value documented, tests included). `make style-fix` formats in place. Editing `lint.Dockerfile`, `docker-compose.yml` or `scripts/style.py` moves this page.
 
+## Strict warnings gate
+
+`tests/Makefile` compiles every host test and every sysmodule source it links with `STRICT_WARNINGS` (pedantic, shadow, conversion, sign-conversion, old-style-cast, cast-qual, null-dereference, double-promotion, format=2, useless-cast, duplicated-cond, logical-op, overloaded-virtual, non-virtual-dtor, implicit-fallthrough) and `-Werror`, so `docker compose run test` fails on any new warning. Fix the code; never add `-Wno-*`: `style.py check` rejects `-Wno-<x>`, `-Wno-error` and `-fpermissive` in the Makefiles, the Dockerfile and the compose file. Host stubs that wrap a system header with `#include_next` live in `tests/stubs/system/` and are put on `-isystem`.
+
 ## CodeQL local gate
 
 `CODEQL_HOME=<unpacked CodeQL bundle> docker compose run --rm codeql` (`scripts/codeql.sh`, about 10 minutes) builds a CodeQL database over the host tests (`COVERAGE=1`) and the cross-compiled sysmodule, analyses it with the suite of `.github/codeql-config.yml` (`security-and-quality`), drops the results under that file's `paths-ignore` (the CLI ignores it for C++) and exits 1 on any remaining alert. It is meant for the pre-push stage, next to the full test run; the bundle is not in the image, so the host provides it. `// codeql[...]` comments are not a suppression mechanism and are rejected by `style.py`.

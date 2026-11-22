@@ -1,5 +1,11 @@
 # Technical changelog
 
+## 2026-11-23 - strict warnings gate
+
+- Source fixes: sign conversions at the `TimeSpan`/tick boundaries (`proxy_socket.cpp`, `ldn_network_timeout.cpp`), `vsnprintf` remaining size in `debug/log.cpp`, `IsWouldBlock` helper in `network/socket.cpp`, redundant casts dropped, `std::move` of the session copy in `main.cpp`. Switch-visible behaviour unchanged by construction; the cross build passes, nothing run on a console.
+- Test stubs: `MAKERESULT` no longer casts (same as the SDK macro), `TimeSpan::FromMilliSeconds` takes `s64`, `netdb.h` stub under `stubs/system` (`-isystem`).
+- Build: `tests/Makefile` `STRICT_WARNINGS` + `-Werror`; `sysmodule/Makefile` global `-Wno-*` removed.
+
 ## 2026-11-23 - CodeQL local gate and its fixes
 
 - `scripts/codeql.sh` + compose service `codeql`: database over `make -C tests COVERAGE=1 test` and the sysmodule build, `security-and-quality`, SARIF filtered by the config `paths-ignore`, exit 1 on any result. The bundle is mounted read-only from `CODEQL_HOME`; npdm is generated before tracing (tracer breaks npdmtool).
