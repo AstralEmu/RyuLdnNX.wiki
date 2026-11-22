@@ -6,6 +6,7 @@
 - Proof that no behaviour changed: a token-level comparison (comments and whitespace stripped) of every modified file against HEAD shows no change in `sysmodule/` except one in `network/dns_wrap.cpp` (the unused `getnameinfo` parameter `int /*flags*/` became `[[maybe_unused]] int flags`, same behaviour) and the `ecode` doc. In tests: shortened `TEST()` identifiers (over 80 columns), named anonymous recorder structs (`CallbackState`) and one-per-line field declarations so each is documented; test and assertion counts per file did not decrease.
 - Comments that were wrong and are corrected: `exhaust_ports` (void, not a count), `connect_pair` (returns bool, not a pointer), a stray line in `proxy_socket_tests.cpp`.
 - 49 host suites pass with coverage; the devkitA64 build of the sysmodule and the overlay succeeds. Nothing run on a console.
+- `make hooks` writes `.env` (`DOCS_UID`, `DOCS_GID`, git-ignored) so compose calls made directly by the git hooks also run as the caller; see Handoff-Dev-Flow.
 - Open: `DoSaveConfig`/`DoReloadConfig` appear in two overlay headers (`auto_save_controller.hpp`, `config_actions.hpp`); the build is unaffected, to be checked.
 
 ## 2026-11-22 - Style gate: bypass markers are errors, full Doxygen context

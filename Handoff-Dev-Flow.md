@@ -19,6 +19,8 @@ Authoritative description of how a change travels from a branch to `develop`. It
 | `pre-push` | Branch name, branch not behind its remote, wiki not behind its remote, then publishes the wiki |
 | wiki `pre-commit` | Refuses a commit in the wiki off its default branch (detached HEAD included) |
 
+Containers run as the calling user. `make` exports `DOCS_UID`/`DOCS_GID`, but a git hook calls `docker compose` directly, where the compose fallback is 1000: with another uid the hook's `make clean` could not delete the caller's build products (reproduced: `rm: cannot remove 'run_main_tests': Permission denied` at commit time, uid 1100). `make hooks` therefore also writes the untracked `.env` with the caller's ids, which compose reads on its own; rerun `make hooks` after cloning.
+
 There is no skip switch: `--no-verify`, `-n`, `HUSKY=0`, `SKIP_DOCS_GATE` and a `core.hooksPath` override are refused by `.claude/hooks/block-hook-skip.sh` for the agent and are not honoured by the hooks.
 
 ### Doc-sync policy
