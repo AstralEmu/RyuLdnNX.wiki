@@ -4,7 +4,7 @@
 
 - `build-container.yml`: `password: ${{ secrets.GITHUB_TOKEN }}` (job has `packages: write`); `PAT_PKG` no longer used.
 - `_build-base.yml` `workflow_call.secrets.GIST_BADGE_SECRET` (optional); `build.yml` and `release.yml` pass it explicitly on the `badge-always` job.
-- compose `style`: `user: "${DOCS_UID:-1000}:${DOCS_GID:-1000}"`; Makefile `style`/`style-fix` export the ids.
+- compose base `user: "${DOCS_UID:-1000}:${DOCS_GID:-1000}"` + `HOME=/tmp` for all services; Makefile exports `DOCS_UID`/`DOCS_GID`; `_build-base.yml` (test, build) and `build.yml` (lint) write them to `$GITHUB_ENV` first.
 - `style.py`: `GENERATE_HTML = YES` (output in the temp dir) to avoid Doxygen 1.9.x false "not documented" warnings.
 
 ## 2026-11-22 - Style gate

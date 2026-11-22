@@ -3,7 +3,7 @@
 ## 2026-11-22 - Workflow secrets and style-gate fixes
 
 - `build-container.yml` logs in to GHCR with the job's `GITHUB_TOKEN` instead of the long-lived `PAT_PKG`; `_build-base.yml` declares the optional `GIST_BADGE_SECRET` and `build.yml`/`release.yml` forward it (before, the reusable workflow never received it).
-- `make style` / `make style-fix` run the `style` service as the calling user (`DOCS_UID`/`DOCS_GID`), so formatting no longer leaves root-owned sources.
+- Every compose service now runs as the calling user (`user: ${DOCS_UID}:${DOCS_GID}` on the shared base, ids exported by the Makefile and by a first step of the CI jobs that call compose). Before, only `docs` did: `test`, `build`, `lint`, `style` ran as root and left root-owned objects, `output/` and reformatted sources in the checkout (reproduced: one `docker compose run test` left 122 root-owned files; as the caller, test and build leave 0).
 - `scripts/style.py` enables Doxygen's HTML backend in a scratch directory: Doxygen 1.9.x of the lint image otherwise flags every fully documented parameter and return value (reproduced on a scratch header: 8 of 9 warnings were false).
 - Open: `GITHUB_TOKEN` write access to the existing GHCR package is unverified until the next CI run; `codeql.yml` still runs on the unpinned `:latest` image.
 

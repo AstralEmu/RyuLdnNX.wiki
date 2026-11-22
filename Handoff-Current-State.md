@@ -1,6 +1,6 @@
 # Handoff — Current state
 
-> **2026-11-22 (workflow security)** - GHCR login uses `GITHUB_TOKEN`, the badge secret is forwarded to the reusable workflow (actionlint clean). Unverified until the next CI run: package write access of `GITHUB_TOKEN`. `codeql.yml` still on `:latest`. The style gate no longer reports false parameter/return warnings (Doxygen HTML backend on); about 4400 real lines remain, and 542 tracked files are root-owned from an early containerised run, which blocks the doc agents until the owner runs `chown`.
+> **2026-11-22 (workflow security)** - GHCR login uses `GITHUB_TOKEN`, the badge secret is forwarded to the reusable workflow (actionlint clean). Unverified until the next CI run: package write access of `GITHUB_TOKEN`. `codeql.yml` still on `:latest`. The style gate no longer reports false parameter/return warnings (Doxygen HTML backend on); about 4400 real lines remain, and the root-owned files came from compose services running as root; they now run as the caller (verified: test and build leave 0 root files).
 >
 > **2026-11-22 (style ticket)** - `.clang-format`, `scripts/style.py` (`make style`) and the formatted tree are in place; the Doxygen completeness backlog (about 5400 warnings, mostly test cases and parameter/return tags) and the over-long test names are open, so `make style` is still red. Nothing run on a console.
 
