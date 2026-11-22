@@ -11,5 +11,12 @@ Required for firmware 18.0.0+ compatibility.
 ### `AMS_ICLIENT_PROCESS_MONITOR_INTERFACE`
 
 ```cpp
-#define AMS_ICLIENT_PROCESS_MONITOR_INTERFACE(C, H) AMS_SF_METHOD_INFO(C, H, 0, Result, RegisterClient, (const ams::sf::ClientProcessId &client_process_id), (client_process_id))
+#define AMS_ICLIENT_PROCESS_MONITOR_INTERFACE(C, H) AMS_SF_METHOD_INFO(                                      \
+    C,                                                   \
+    H,                                                   \
+    0,                                                   \
+    Result,                                              \
+    RegisterClient,                                      \
+    (const ams::sf::ClientProcessId& client_process_id), \
+    (client_process_id))
 ```

@@ -19,7 +19,8 @@ Any state can transition to Error on fatal errors. Finalize from any state retur
 ### `StateCallback`
 
 ```cpp
-using ams::mitm::ldn::LdnStateMachine::StateCallback = void (*)(CommState old_state, CommState new_state, void* user_data)
+using ams::mitm::ldn::LdnStateMachine::StateCallback =
+void (*)(CommState old_state, CommState new_state, void* user_data)
 ```
 
 ### `LdnStateMachine`

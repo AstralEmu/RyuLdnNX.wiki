@@ -11,10 +11,24 @@ This file defines the IPC interface for the ldn:u service using Atmosphere's sf 
 ### `AMS_RYU_LDN_MITM_SERVICE`
 
 ```cpp
-#define AMS_RYU_LDN_MITM_SERVICE(C, H) AMS_SF_METHOD_INFO(C, H, 0, Result, CreateUserLocalCommunicationService,                                     \
-    (ams::sf::Out<ams::sf::SharedPointer<ams::mitm::ldn::ICommunicationInterface>> out), (out))              \
-AMS_SF_METHOD_INFO(C, H, 1, Result, CreateClientProcessMonitor,                                              \
-    (ams::sf::Out<ams::sf::SharedPointer<ams::mitm::ldn::IClientProcessMonitorInterface>> out), (out))
+#define AMS_RYU_LDN_MITM_SERVICE(C, H) AMS_SF_METHOD_INFO(                                             \
+    C,                                                          \
+    H,                                                          \
+    0,                                                          \
+    Result,                                                     \
+    CreateUserLocalCommunicationService,                        \
+    (ams::sf::Out<ams::sf::SharedPointer<                       \
+         ams::mitm::ldn::ICommunicationInterface>> out),        \
+    (out))                                                      \
+AMS_SF_METHOD_INFO(                                             \
+    C,                                                          \
+    H,                                                          \
+    1,                                                          \
+    Result,                                                     \
+    CreateClientProcessMonitor,                                 \
+    (ams::sf::Out<ams::sf::SharedPointer<                       \
+         ams::mitm::ldn::IClientProcessMonitorInterface>> out), \
+    (out))
 ```
 
 Interface definition for ILdnMitMService.

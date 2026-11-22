@@ -96,7 +96,7 @@ Enable LDN emulation.
 char passphrase[MAX_PASSPHRASE_LENGTH+1]
 ```
 
-Room passphrase (null-terminated).
+Room passphrase (null-terminated)
 
 ### `use_passphrase`
 

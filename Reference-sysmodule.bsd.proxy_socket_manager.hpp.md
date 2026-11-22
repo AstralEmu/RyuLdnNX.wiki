@@ -27,10 +27,14 @@ File Descriptor StrategyWe use the game's real file descriptors (from Socket() c
 ### `SendProxyDataCallback`
 
 ```cpp
-using ams::mitm::bsd::ProxySocketManager::SendProxyDataCallback = bool (*)(uint32_t source_ip, uint16_t source_port,
-                                          uint32_t dest_ip, uint16_t dest_port,
-                                          ryu_ldn::bsd::ProtocolType protocol,
-                                          const void* data, size_t data_len)
+using ams::mitm::bsd::ProxySocketManager::SendProxyDataCallback = bool (*)(
+       uint32_t source_ip,
+       uint16_t source_port,
+       uint32_t dest_ip,
+       uint16_t dest_port,
+       ryu_ldn::bsd::ProtocolType protocol,
+       const void* data,
+       size_t data_len)
 ```
 
 Callback type for sending ProxyData to the LDN server.
@@ -52,9 +56,12 @@ This callback is invoked when a proxy socket needs to send data. The LDN MITM se
 ### `SendProxyConnectCallback`
 
 ```cpp
-using ams::mitm::bsd::ProxySocketManager::SendProxyConnectCallback = bool (*)(uint32_t source_ip, uint16_t source_port,
-                                              uint32_t dest_ip, uint16_t dest_port,
-                                              ryu_ldn::bsd::ProtocolType protocol)
+using ams::mitm::bsd::ProxySocketManager::SendProxyConnectCallback = bool (*)(
+       uint32_t source_ip,
+       uint16_t source_port,
+       uint32_t dest_ip,
+       uint16_t dest_port,
+       ryu_ldn::bsd::ProtocolType protocol)
 ```
 
 Callback type for sending ProxyConnect to the LDN server.
@@ -74,9 +81,12 @@ This callback is invoked when a TCP proxy socket calls Connect().
 ### `SendProxyConnectReplyCallback`
 
 ```cpp
-using ams::mitm::bsd::ProxySocketManager::SendProxyConnectReplyCallback = bool (*)(uint32_t source_ip, uint16_t source_port,
-                                                   uint32_t dest_ip, uint16_t dest_port,
-                                                   ryu_ldn::bsd::ProtocolType protocol)
+using ams::mitm::bsd::ProxySocketManager::SendProxyConnectReplyCallback = bool (*)(
+       uint32_t source_ip,
+       uint16_t source_port,
+       uint32_t dest_ip,
+       uint16_t dest_port,
+       ryu_ldn::bsd::ProtocolType protocol)
 ```
 
 Callback type for sending ProxyConnectReply to the LDN server.
@@ -86,9 +96,12 @@ This callback is invoked when a listening TCP socket accepts a connection.
 ### `SendProxyDisconnectCallback`
 
 ```cpp
-using ams::mitm::bsd::ProxySocketManager::SendProxyDisconnectCallback = bool (*)(uint32_t source_ip, uint16_t source_port,
-                                                 uint32_t dest_ip, uint16_t dest_port,
-                                                 ryu_ldn::bsd::ProtocolType protocol)
+using ams::mitm::bsd::ProxySocketManager::SendProxyDisconnectCallback = bool (*)(
+       uint32_t source_ip,
+       uint16_t source_port,
+       uint32_t dest_ip,
+       uint16_t dest_port,
+       ryu_ldn::bsd::ProtocolType protocol)
 ```
 
 Callback type for sending ProxyDisconnect to the LDN server.

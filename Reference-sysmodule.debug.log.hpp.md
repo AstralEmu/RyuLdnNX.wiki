@@ -265,11 +265,13 @@ Should be called periodically. Closes the file if no writes occurred within the 
 ### `LOG_ERROR`
 
 ```cpp
-#define LOG_ERROR(fmt, ...) do { \
-    if (::ryu_ldn::debug::g_logger.should_log(::ryu_ldn::debug::LogLevel::Error)) { \
-        ::ryu_ldn::debug::g_logger.log(::ryu_ldn::debug::LogLevel::Error, fmt, ##__VA_ARGS__); \
-    } \
-} while(0)
+#define LOG_ERROR(fmt, ...) do {                                                                \
+    if (::ryu_ldn::debug::g_logger.should_log(                      \
+            ::ryu_ldn::debug::LogLevel::Error)) {                   \
+        ::ryu_ldn::debug::g_logger.log(                             \
+            ::ryu_ldn::debug::LogLevel::Error, fmt, ##__VA_ARGS__); \
+    }                                                               \
+} while (0)
 ```
 
 Log an error message.
@@ -281,11 +283,13 @@ Always logged when debug is enabled (level >= 0).
 ### `LOG_WARN`
 
 ```cpp
-#define LOG_WARN(fmt, ...) do { \
-    if (::ryu_ldn::debug::g_logger.should_log(::ryu_ldn::debug::LogLevel::Warning)) { \
-        ::ryu_ldn::debug::g_logger.log(::ryu_ldn::debug::LogLevel::Warning, fmt, ##__VA_ARGS__); \
-    } \
-} while(0)
+#define LOG_WARN(fmt, ...) do {                                                                  \
+    if (::ryu_ldn::debug::g_logger.should_log(                        \
+            ::ryu_ldn::debug::LogLevel::Warning)) {                   \
+        ::ryu_ldn::debug::g_logger.log(                               \
+            ::ryu_ldn::debug::LogLevel::Warning, fmt, ##__VA_ARGS__); \
+    }                                                                 \
+} while (0)
 ```
 
 Log a warning message.
@@ -295,11 +299,13 @@ Logged when debug level >= 1.
 ### `LOG_INFO`
 
 ```cpp
-#define LOG_INFO(fmt, ...) do { \
-    if (::ryu_ldn::debug::g_logger.should_log(::ryu_ldn::debug::LogLevel::Info)) { \
-        ::ryu_ldn::debug::g_logger.log(::ryu_ldn::debug::LogLevel::Info, fmt, ##__VA_ARGS__); \
-    } \
-} while(0)
+#define LOG_INFO(fmt, ...) do {                                                               \
+    if (::ryu_ldn::debug::g_logger.should_log(                     \
+            ::ryu_ldn::debug::LogLevel::Info)) {                   \
+        ::ryu_ldn::debug::g_logger.log(                            \
+            ::ryu_ldn::debug::LogLevel::Info, fmt, ##__VA_ARGS__); \
+    }                                                              \
+} while (0)
 ```
 
 Log an info message.
@@ -309,11 +315,13 @@ Logged when debug level >= 2.
 ### `LOG_VERBOSE`
 
 ```cpp
-#define LOG_VERBOSE(fmt, ...) do { \
-    if (::ryu_ldn::debug::g_logger.should_log(::ryu_ldn::debug::LogLevel::Verbose)) { \
-        ::ryu_ldn::debug::g_logger.log(::ryu_ldn::debug::LogLevel::Verbose, fmt, ##__VA_ARGS__); \
-    } \
-} while(0)
+#define LOG_VERBOSE(fmt, ...) do {                                                                  \
+    if (::ryu_ldn::debug::g_logger.should_log(                        \
+            ::ryu_ldn::debug::LogLevel::Verbose)) {                   \
+        ::ryu_ldn::debug::g_logger.log(                               \
+            ::ryu_ldn::debug::LogLevel::Verbose, fmt, ##__VA_ARGS__); \
+    }                                                                 \
+} while (0)
 ```
 
 Log a verbose debug message.

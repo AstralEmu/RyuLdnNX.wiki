@@ -25,11 +25,15 @@ Lifecycle1. Create server 2. Start(port) - begin listening 3. NatPunch() - open 
 ### `HostProxyDataCallback`
 
 ```cpp
-using ams::mitm::p2p::P2pProxyServer::HostProxyDataCallback = void (*)(uint32_t source_ip, uint16_t source_port,
-                                          uint32_t dest_ip,   uint16_t dest_port,
-                                          ryu_ldn::protocol::ProtocolType protocol,
-                                          const uint8_t* data, size_t data_len,
-                                          void* user_data)
+using ams::mitm::p2p::P2pProxyServer::HostProxyDataCallback = void (*)(
+       uint32_t source_ip,
+       uint16_t source_port,
+       uint32_t dest_ip,
+       uint16_t dest_port,
+       ryu_ldn::protocol::ProtocolType protocol,
+       const uint8_t* data,
+       size_t data_len,
+       void* user_data)
 ```
 
 Callback invoked when an inbound proxy packet is destined to the host (its virtual IP or broadcast). Same shape as the relay-mode ProxyData handler in ldn_icommunication.cpp.
