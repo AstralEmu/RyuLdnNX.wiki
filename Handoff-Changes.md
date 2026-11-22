@@ -1,5 +1,12 @@
 # Changes log
 
+## 2026-11-22 - Workflow secrets and style-gate fixes
+
+- `build-container.yml` logs in to GHCR with the job's `GITHUB_TOKEN` instead of the long-lived `PAT_PKG`; `_build-base.yml` declares the optional `GIST_BADGE_SECRET` and `build.yml`/`release.yml` forward it (before, the reusable workflow never received it).
+- `make style` / `make style-fix` run the `style` service as the calling user (`DOCS_UID`/`DOCS_GID`), so formatting no longer leaves root-owned sources.
+- `scripts/style.py` enables Doxygen's HTML backend in a scratch directory: Doxygen 1.9.x of the lint image otherwise flags every fully documented parameter and return value (reproduced on a scratch header: 8 of 9 warnings were false).
+- Open: `GITHUB_TOKEN` write access to the existing GHCR package is unverified until the next CI run; `codeql.yml` still runs on the unpinned `:latest` image.
+
 ## 2026-11-22 - Formatting and documentation gate
 
 New `scripts/style.py` (`make style`, `make style-fix`, compose service `style`) and `.clang-format` (Google base, 4 spaces, 80 columns, include order untouched). The check reports, per `path:line`: a file that clang-format would change, a line wider than 80 columns, and every Doxygen warning with `EXTRACT_ALL = NO` and `EXTRACT_PRIVATE = YES` (undocumented member, parameter or return value, malformed comment), tests included. It runs in the lint image, which now ships `clang-format-21`, so the formatter version is pinned. The lint image has its own tag (`ryu_ldn_nx-lint:local`): it no longer overwrites the published dev image tag.

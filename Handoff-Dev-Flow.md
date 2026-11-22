@@ -61,4 +61,6 @@ No AI-driven issue/ticket handling is used on this public repository: issues are
 
 ## Style gate
 
+The `style` service runs as the calling user (`make style` exports `DOCS_UID`/`DOCS_GID`); never run `docker compose run style format` bare as root, it leaves tracked sources root-owned. Doxygen runs with its HTML backend into a scratch directory because the 1.9.x of the lint image otherwise misreports documented parameters.
+
 `make style` runs `scripts/style.py check` in the lint image: clang-format conformance (`.clang-format`), the 80-column limit and Doxygen completeness (every member, parameter and return value documented, tests included). `make style-fix` formats in place. Editing `lint.Dockerfile`, `docker-compose.yml` or `scripts/style.py` moves this page.

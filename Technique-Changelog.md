@@ -1,5 +1,12 @@
 # Technical changelog
 
+## 2026-11-22 - Workflow secrets, style service user
+
+- `build-container.yml`: `password: ${{ secrets.GITHUB_TOKEN }}` (job has `packages: write`); `PAT_PKG` no longer used.
+- `_build-base.yml` `workflow_call.secrets.GIST_BADGE_SECRET` (optional); `build.yml` and `release.yml` pass it explicitly on the `badge-always` job.
+- compose `style`: `user: "${DOCS_UID:-1000}:${DOCS_GID:-1000}"`; Makefile `style`/`style-fix` export the ids.
+- `style.py`: `GENERATE_HTML = YES` (output in the temp dir) to avoid Doxygen 1.9.x false "not documented" warnings.
+
 ## 2026-11-22 - Style gate
 
 - `scripts/style.py check|format [--dry-run]`: clang-format (`--dry-run --Werror`), 80-column width, Doxygen warning log. Doxygen config is built in the script (same approach as `gen_docs.py`).
