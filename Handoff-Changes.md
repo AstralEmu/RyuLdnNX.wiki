@@ -1,5 +1,11 @@
 # Changes log
 
+## 2026-11-22 - Boot code (`main.cpp`) under host tests
+
+`main.cpp` is measured at 100 % of its lines (158/158 by gcov) by `tests/main_tests.cpp` (12 tests, suite `test-main`). The test includes `main.cpp` (unity build) to reach its file-local server managers, heap and socket configuration; the services it registers are the real ones. The libnx boot calls, the expanded heap and the SF server manager are host stand-ins in `tests/stubs` that record what the boot code gave them (call order, registered names, thread names, socket and BSD configuration). Every allocation of the test binary goes through the sysmodule heap wrappers.
+
+Fixed: the host-only branch of `InitializeSystemModule` (`#ifndef __SWITCH__`) referred to `g_heap_init_mutex` without its `mitm::` scope, so `main.cpp` did not compile outside the console toolchain. The console build never compiles that branch; nothing changes on the console. All files under `sysmodule/source` that the host build links are now at 100 %.
+
 ## 2026-11-22 - Per-instantiation coverage closed
 
 The gate counts each template instantiation separately. New tests: `encode<T>` success and too-small-buffer paths for ConnectPrivateRequest, ExternalProxyConfig, ProxyConfig and ExternalProxyConnectionState (`tests/protocol_tests.cpp`); the P2P server control messages (ProxyConnect, ProxyConnectReply, ProxyDisconnect) under zero source, spoofed source and legacy broadcast rules (`tests/p2p_proxy_server_real_tests.cpp`). All 53 linked files have no zero-count line, including per instantiation (gcovr, merge-use-line-max).

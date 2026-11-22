@@ -1,6 +1,6 @@
 # Handoff — Current state
 
-> **2026-11-22 (coverage ticket)** - `ldn/ldn_icommunication.cpp`, `ldn/ldn_mitm_service.cpp`, `bsd/bsd_mitm_service.cpp`, `protocol/ryu_protocol.hpp` and `p2p/p2p_proxy_server.cpp` are at 100 % of their lines under host tests. All 53 linked source files are at 100 % per line and per template instantiation. Remaining for the 100 % ticket: `main.cpp`. Nothing run on a console.
+> **2026-11-22 (coverage ticket)** - `ldn/ldn_icommunication.cpp`, `ldn/ldn_mitm_service.cpp`, `bsd/bsd_mitm_service.cpp`, `protocol/ryu_protocol.hpp` and `p2p/p2p_proxy_server.cpp` are at 100 % of their lines under host tests. All linked source files are at 100 % per line and per template instantiation. `main.cpp` is covered too (`test-main`). Nothing run on a console.
 
 > **2026-11-21 (docs to wiki + agentic-backend discipline)** - the code repo
 > branch `chore/post-audit-fixes` carries the migration: wiki layout and

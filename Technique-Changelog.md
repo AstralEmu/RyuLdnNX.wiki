@@ -1,5 +1,11 @@
 # Technical changelog
 
+## 2026-11-22 - Boot code under host tests
+
+- New suite `test-main`: `main.cpp` unity-included in `tests/main_tests.cpp`, linked with the real LDN, BSD, config and network sources. The stand-ins added to `tests/stubs/stratosphere.hpp` and `switch/services/bsd.h`: `lmem` expanded heap (malloc, with creation/allocation counters), `sf::hipc::ServerManager` (records registrations and accepted sessions, `LoopProcess` returns at once), `sm`, `fs` mount/allocator calls, `init::InitializeAllocator`, nifm/bsd/socket init and exit, `AMS_ABORT` (throws `ams::HostAbort`), `os::HostThreadExit` (ends a thread whose entry loops forever, swallowed by `StartThread`), `svc::g_host_before_sleep_thread`.
+- Defect fixed in the host-only branch: `os::InitializeSdkMutex(std::addressof(mitm::g_heap_init_mutex))` (the mutex lives in `ams::mitm`). Not compiled on the console (`__SWITCH__`).
+- Boot writes the default configuration through the real `config.cpp`; the test runs in a temporary directory holding `sdmc:/config/ryu_ldn_nx`.
+
 ## 2026-11-22 - Template instantiation coverage
 
 - `RouteMessage` is instantiated per message type; each control handler now runs the zero-source, spoof-drop and `0xc0a800ff` broadcast translation paths in the P2P server suite.
