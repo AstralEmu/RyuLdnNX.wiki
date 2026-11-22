@@ -1,5 +1,12 @@
 # Technical changelog
 
+## 2026-11-22 - Style gate
+
+- `scripts/style.py check|format [--dry-run]`: clang-format (`--dry-run --Werror`), 80-column width, Doxygen warning log. Doxygen config is built in the script (same approach as `gen_docs.py`).
+- `lint.Dockerfile` installs `clang-format-21`; compose services `lint` and `style` use the image tag `ryu_ldn_nx-lint:local`.
+- `gdb_codegen.py`: `join_annotations()` folds wrapped `@gdb{}` comments onto their last line before scanning; line numbers are preserved.
+- Sources reformatted with `.clang-format`; verified by the host suites and the devkitA64 build.
+
 ## 2026-11-22 - Boot code under host tests
 
 - New suite `test-main`: `main.cpp` unity-included in `tests/main_tests.cpp`, linked with the real LDN, BSD, config and network sources. The stand-ins added to `tests/stubs/stratosphere.hpp` and `switch/services/bsd.h`: `lmem` expanded heap (malloc, with creation/allocation counters), `sf::hipc::ServerManager` (records registrations and accepted sessions, `LoopProcess` returns at once), `sm`, `fs` mount/allocator calls, `init::InitializeAllocator`, nifm/bsd/socket init and exit, `AMS_ABORT` (throws `ams::HostAbort`), `os::HostThreadExit` (ends a thread whose entry loops forever, swallowed by `StartThread`), `svc::g_host_before_sleep_thread`.

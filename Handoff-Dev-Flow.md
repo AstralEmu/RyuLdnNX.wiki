@@ -58,3 +58,7 @@ Merging a PR into `main` with a `release:vX.Y.Z` label makes `tag-release.yml` t
 ## Not adopted from the reference project
 
 No AI-driven issue/ticket handling is used on this public repository: issues are triaged by people and by the deterministic workflows above only.
+
+## Style gate
+
+`make style` runs `scripts/style.py check` in the lint image: clang-format conformance (`.clang-format`), the 80-column limit and Doxygen completeness (every member, parameter and return value documented, tests included). `make style-fix` formats in place. Editing `lint.Dockerfile`, `docker-compose.yml` or `scripts/style.py` moves this page.

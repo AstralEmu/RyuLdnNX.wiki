@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-22 (style ticket)** - `.clang-format`, `scripts/style.py` (`make style`) and the formatted tree are in place; the Doxygen completeness backlog (about 5400 warnings, mostly test cases and parameter/return tags) and the over-long test names are open, so `make style` is still red. Nothing run on a console.
+
 > **2026-11-22 (coverage ticket)** - `ldn/ldn_icommunication.cpp`, `ldn/ldn_mitm_service.cpp`, `bsd/bsd_mitm_service.cpp`, `protocol/ryu_protocol.hpp` and `p2p/p2p_proxy_server.cpp` are at 100 % of their lines under host tests. All linked source files are at 100 % per line and per template instantiation. `main.cpp` is covered too (`test-main`). Nothing run on a console.
 
 > **2026-11-21 (docs to wiki + agentic-backend discipline)** - the code repo

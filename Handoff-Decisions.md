@@ -1,5 +1,8 @@
 # Handoff — Decisions
 
+## Lint and docstring rules follow agentic-backend: clang-format 80 columns plus Doxygen completeness (2026-11-22)
+The owner requires the same discipline as agentic-backend (line length 80, every member documented, tests included) and found the C++ code unchecked on these points. `scripts/style.py` is the equivalent of its `style.py` plus ruff `D` rules: clang-format conformance, 80 columns and Doxygen warnings with `EXTRACT_ALL = NO`. The formatter runs in the lint image (`clang-format-21`) so its version is pinned. Include order is never sorted (Horizon toolchain order matters); comments are reflowed, and wrapped `@gdb{}` annotations are folded back by `gdb_codegen.py`. Over-long test names must be renamed, never exempted.
+
 ## Documentation moves to the GitHub wiki, in the agentic-backend layout (2026-11-21)
 The Astro/Starlight GitHub Pages site is removed. Documentation lives in the GitHub wiki (flat pages, prefixes `Handoff-`, `Technique-`, `User-`, `Design-`, `Roadmap-`, `Reference-`), reached from the code repo through the untracked `docs` symlink. The layout, the `dsl` Handoff pages, the generated navigation and the doc-sync policy mirror the agentic-backend project exactly. Rejected: keeping a second docs site, nested wiki folders (GitHub wikis are flat).
 

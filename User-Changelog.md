@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-22 - code formatting
+
+No change to the software: the source code is now formatted uniformly and checked by an automated style gate.
+
 ## 2026-11-22 - boot tests
 
 No change to the software: the start-up and shutdown code is now covered by automated tests.

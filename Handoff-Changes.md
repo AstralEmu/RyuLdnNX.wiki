@@ -1,5 +1,13 @@
 # Changes log
 
+## 2026-11-22 - Formatting and documentation gate
+
+New `scripts/style.py` (`make style`, `make style-fix`, compose service `style`) and `.clang-format` (Google base, 4 spaces, 80 columns, include order untouched). The check reports, per `path:line`: a file that clang-format would change, a line wider than 80 columns, and every Doxygen warning with `EXTRACT_ALL = NO` and `EXTRACT_PRIVATE = YES` (undocumented member, parameter or return value, malformed comment), tests included. It runs in the lint image, which now ships `clang-format-21`, so the formatter version is pinned. The lint image has its own tag (`ryu_ldn_nx-lint:local`): it no longer overwrites the published dev image tag.
+
+All tracked C/C++ sources were reformatted (no code change: 49 host suites pass, the console cross-build passes). `@gdb{}` annotations may now wrap over several `///` lines; `scripts/gdb_codegen.py` folds them back (generated `.gdb` files are byte-identical). Doxygen aliases for the project tags (`@gdb`, `@license`, `@role`, `@modified_by`, `@thread_safety`) live in `scripts/style.py`.
+
+Open: the Doxygen completeness backlog and a few over-long test names; the gate stays red until they are cleared.
+
 ## 2026-11-22 - Boot code (`main.cpp`) under host tests
 
 `main.cpp` is measured at 100 % of its lines (158/158 by gcov) by `tests/main_tests.cpp` (12 tests, suite `test-main`). The test includes `main.cpp` (unity build) to reach its file-local server managers, heap and socket configuration; the services it registers are the real ones. The libnx boot calls, the expanded heap and the SF server manager are host stand-ins in `tests/stubs` that record what the boot code gave them (call order, registered names, thread names, socket and BSD configuration). Every allocation of the test binary goes through the sysmodule heap wrappers.
