@@ -1,6 +1,8 @@
 # Changes log
 
-## 2026-11-23 - clang-tidy findings 114 -> 17
+## 2026-11-23 - clang-tidy findings 114 -> 7
+
+- Test interposers (`socket`, `send`, `recv`, `poll`, `setsockopt`, `getsockopt`, `sendto`, `recvfrom`) renamed and bound to the libc symbols with `__asm__` labels; `send_recv_connected` now asserts the accepted descriptor is valid.
 
 - Scoped file handles in `config.cpp` (`unique_ptr<FILE>`), static member functions called through their class in the tests, enum values built with `std::bit_cast`, explicit comparisons instead of implicit bool conversions.
 - `tests/integration/integration_tests.cpp`: the 87 tests now run from a section table; an always-true assertion on a refused connection became a real assertion (`r != Success`).
