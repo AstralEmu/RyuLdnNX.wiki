@@ -228,3 +228,5 @@ Twelve test suites extended (list in Technique-Changelog), mock helper extended,
 ## 2026-11-21 - wire proof and coverage scope
 
 Byte-level test of every fixed-size outgoing message against the reference encoder (passes before and after the `tcp_client.cpp` refactor). Coverage scope corrected: 48 source files (23 418 lines) are not built by the host tests and are unmeasured.
+
+- 2026-11-24: `ldn/interfaces/iservice.hpp` carries one narrow `NOLINTNEXTLINE(performance-unnecessary-value-param)` on the SF interface macro (libstratosphere `Out<SharedPointer>` is by-value by API, `SetValue` is non-const). Reproduced in CI and locally with `docker compose run --rm lint`; passes after.
