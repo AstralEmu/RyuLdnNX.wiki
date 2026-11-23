@@ -24,6 +24,74 @@ Lifecycle1. Create TcpClient instance 2. Call connect() to establish connection 
 
 ReconnectionAfter disconnection (intentional or due to error), call connect() again to re-establish connection. Previous session state is NOT preserved - send Initialize again after reconnecting.
 
+### `send_create_access_point`
+
+```cpp
+ClientResult send_create_access_point(const protocol::CreateAccessPointRequest &request)
+```
+
+Create an access point without advertise data.
+
+Forwards to the full-arity override with a null advertise buffer.
+
+**Parameters**
+
+- `request` — Request configuration
+
+**Returns:** ClientResult indicating success or failure
+
+### `send_create_access_point_private`
+
+```cpp
+ClientResult send_create_access_point_private(const protocol::CreateAccessPointPrivateRequest &request)
+```
+
+Create a private access point without advertise data.
+
+Forwards to the full-arity override with a null advertise buffer.
+
+**Parameters**
+
+- `request` — Request configuration
+
+**Returns:** ClientResult indicating success or failure
+
+### `connect`
+
+```cpp
+ClientResult connect(const char *host, uint16_t port)
+```
+
+Connect with the default timeout.
+
+Forwards to the full-arity override with ITcpClient::kDefaultConnectTimeoutMs.
+
+**Parameters**
+
+- `host` — Server hostname or IP address
+- `port` — Server port number
+
+**Returns:** ClientResult indicating success or failure
+
+### `receive_packet`
+
+```cpp
+ClientResult receive_packet(protocol::PacketId &type, void *payload, size_t payload_buffer_size, size_t &payload_size)
+```
+
+Receive a packet without a timeout.
+
+Forwards to the full-arity override with timeout_ms = -1.
+
+**Parameters**
+
+- `type` — Received packet identifier
+- `payload` — Buffer receiving the payload
+- `payload_buffer_size` — Size of payload buffer
+- `payload_size` — Actual size of received payload
+
+**Returns:** ClientResult indicating success or failure
+
 ### `TcpClient`
 
 ```cpp
@@ -107,7 +175,7 @@ Disconnects current connection (if any) and takes ownership from other: socket, 
 ### `connect`
 
 ```cpp
-ClientResult connect(const char *host, uint16_t port, uint32_t timeout_ms=5000) override
+ClientResult connect(const char *host, uint16_t port, uint32_t timeout_ms) override
 ```
 
 Connect to RyuLdn server.
@@ -278,7 +346,7 @@ Notifies server that client is leaving the session gracefully.
 ### `send_create_access_point`
 
 ```cpp
-ClientResult send_create_access_point(const protocol::CreateAccessPointRequest &request, const uint8_t *advertise_data=nullptr, size_t advertise_size=0) override
+ClientResult send_create_access_point(const protocol::CreateAccessPointRequest &request, const uint8_t *advertise_data, size_t advertise_size) override
 ```
 
 Send CreateAccessPoint request.
@@ -296,7 +364,7 @@ Request to create a new network session (host mode).
 ### `send_create_access_point_private`
 
 ```cpp
-ClientResult send_create_access_point_private(const protocol::CreateAccessPointPrivateRequest &request, const uint8_t *advertise_data=nullptr, size_t advertise_size=0) override
+ClientResult send_create_access_point_private(const protocol::CreateAccessPointPrivateRequest &request, const uint8_t *advertise_data, size_t advertise_size) override
 ```
 
 Send CreateAccessPointPrivate request.
@@ -431,7 +499,7 @@ Host-only command to reject/kick a player from the network.
 ### `receive_packet`
 
 ```cpp
-ClientResult receive_packet(protocol::PacketId &type, void *payload, size_t payload_buffer_size, size_t &payload_size, int32_t timeout_ms=-1) override
+ClientResult receive_packet(protocol::PacketId &type, void *payload, size_t payload_buffer_size, size_t &payload_size, int32_t timeout_ms) override
 ```
 
 Receive next protocol packet.

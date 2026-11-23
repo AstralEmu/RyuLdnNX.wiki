@@ -16,6 +16,14 @@ Dependency InjectionRyuLdnClient accepts an ITcpClient via constructor injection
 
 **See:** TcpClient for the production implementation **See:** MockTcpClient for the test double
 
+### `kDefaultConnectTimeoutMs`
+
+```cpp
+uint32_t kDefaultConnectTimeoutMs
+```
+
+Default connection timeout (ms) used by the short connect() overload.
+
 ### `~ITcpClient`
 
 ```cpp
@@ -39,7 +47,7 @@ Called once before the first connect() attempt. For TcpClient, this calls socket
 ### `connect`
 
 ```cpp
-ClientResult connect(const char *host, uint16_t port, uint32_t timeout_ms=5000)=0
+ClientResult connect(const char *host, uint16_t port, uint32_t timeout_ms)=0
 ```
 
 Connect to a remote server.
@@ -49,6 +57,23 @@ Connect to a remote server.
 - `host` — Server hostname or IP address
 - `port` — Server port number
 - `timeout_ms` — Connection timeout in milliseconds
+
+**Returns:** ClientResult indicating success or failure
+
+### `connect`
+
+```cpp
+ClientResult connect(const char *host, uint16_t port)
+```
+
+Connect to a remote server with the default 5000 ms timeout.
+
+Non-virtual convenience overload; forwards to the full-arity connect().
+
+**Parameters**
+
+- `host` — Server hostname or IP address
+- `port` — Server port number
 
 **Returns:** ClientResult indicating success or failure
 
@@ -176,7 +201,7 @@ Send Disconnect notification to server.
 ### `send_create_access_point`
 
 ```cpp
-ClientResult send_create_access_point(const protocol::CreateAccessPointRequest &request, const uint8_t *advertise_data=nullptr, size_t advertise_size=0)=0
+ClientResult send_create_access_point(const protocol::CreateAccessPointRequest &request, const uint8_t *advertise_data, size_t advertise_size)=0
 ```
 
 Send CreateAccessPoint request (host mode).
@@ -189,10 +214,26 @@ Send CreateAccessPoint request (host mode).
 
 **Returns:** ClientResult indicating success or failure
 
+### `send_create_access_point`
+
+```cpp
+ClientResult send_create_access_point(const protocol::CreateAccessPointRequest &request)
+```
+
+Convenience overload without advertise data.
+
+Non-virtual; forwards to the full-arity send_create_access_point() with a null advertise buffer of size 0.
+
+**Parameters**
+
+- `request` — Request configuration
+
+**Returns:** ClientResult indicating success or failure
+
 ### `send_create_access_point_private`
 
 ```cpp
-ClientResult send_create_access_point_private(const protocol::CreateAccessPointPrivateRequest &request, const uint8_t *advertise_data=nullptr, size_t advertise_size=0)=0
+ClientResult send_create_access_point_private(const protocol::CreateAccessPointPrivateRequest &request, const uint8_t *advertise_data, size_t advertise_size)=0
 ```
 
 Send CreateAccessPointPrivate request (private host mode).
@@ -202,6 +243,22 @@ Send CreateAccessPointPrivate request (private host mode).
 - `request` — Private access point configuration
 - `advertise_data` — Optional advertise data buffer
 - `advertise_size` — Size of advertise data
+
+**Returns:** ClientResult indicating success or failure
+
+### `send_create_access_point_private`
+
+```cpp
+ClientResult send_create_access_point_private(const protocol::CreateAccessPointPrivateRequest &request)
+```
+
+Convenience overload without advertise data.
+
+Non-virtual; forwards to the full-arity send_create_access_point_private() with a null advertise buffer of size 0.
+
+**Parameters**
+
+- `request` — Request configuration
 
 **Returns:** ClientResult indicating success or failure
 
@@ -309,7 +366,7 @@ Send Reject request (host-only, kick a player).
 ### `receive_packet`
 
 ```cpp
-ClientResult receive_packet(protocol::PacketId &type, void *payload, size_t payload_buffer_size, size_t &payload_size, int32_t timeout_ms=-1)=0
+ClientResult receive_packet(protocol::PacketId &type, void *payload, size_t payload_buffer_size, size_t &payload_size, int32_t timeout_ms)=0
 ```
 
 Receive the next complete protocol packet.
@@ -323,6 +380,25 @@ Handles TCP stream reassembly internally.
 - `payload_buffer_size` — Size of payload buffer
 - `payload_size` — Actual size of received payload
 - `timeout_ms` — Receive timeout in milliseconds (-1 = blocking)
+
+**Returns:** ClientResult indicating success or failure
+
+### `receive_packet`
+
+```cpp
+ClientResult receive_packet(protocol::PacketId &type, void *payload, size_t payload_buffer_size, size_t &payload_size)
+```
+
+Receive a packet, blocking until one arrives.
+
+Non-virtual convenience overload; forwards to the full-arity receive_packet() with timeout_ms = -1.
+
+**Parameters**
+
+- `type` — Packet type of received packet
+- `payload` — Buffer to receive payload data
+- `payload_buffer_size` — Size of payload buffer
+- `payload_size` — Actual size of received payload
 
 **Returns:** ClientResult indicating success or failure
 

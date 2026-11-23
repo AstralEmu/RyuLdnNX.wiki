@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-23 - default arguments on virtual functions
+
+- A default argument is bound to the static type of the call, not to the dynamic one, so an override that repeats or changes it behaves differently through a base reference (google-default-arguments). The interface now has one pure virtual per operation and non-virtual overloads that forward the defaults; derived classes re-declare the convenience overloads explicitly because an override hides every base overload of the same name (a `using` declaration works but Doxygen cannot document it).
+- User-defined literal operators must take `unsigned long long`; google-runtime-int flags that signature and cannot be satisfied.
+
 ## 2026-11-23 - unchecked receive timeout in the DNS resolver
 
 - Without `SO_RCVTIMEO` the resolver's `recvfrom()` blocks until a reply arrives, and a lost UDP datagram never ends the wait. A `setsockopt` failure used to be ignored; it now aborts the lookup with `-EAI_FAIL` (the same code as a failed `socket()`), so the caller sees a failed resolution instead of a hung thread. The success path is unchanged.

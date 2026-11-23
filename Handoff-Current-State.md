@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-23 (google-\*)** - `.clang-tidy` now includes `google-*`; default arguments on `ITcpClient` virtuals replaced by overloads, test using-directives removed. tidy-host leaves only the known findings in `BLOCKED.md` (2 blocking-call-in-lock, 1 move, 2 suspicious includes, 2 `operator""` literals, owner probe file). style rc=0, 49/49 suites, build rc=0.
+
 > **2026-11-23 (CodeQL, secrets)** - `scripts/codeql.sh` runs locally: 4 alerts in `sysmodule/source`, 1 fixed (`dns_wrap.cpp` `setsockopt` result checked, test added), 3 left and recorded in `BLOCKED.md` (2 inside the vendored `AMS_SF_DEFINE_INTERFACE` macro, `parse_uint32` reported unreachable although called). gitleaks gate wired (340 commits, 0 leak). Gates at this point: style rc=0, 49/49 suites, devkitA64 build rc=0, tidy-host 7 known findings.
 
 > **2026-11-23 (valgrind)** - memcheck over all 46 host binaries: 43 clean, 3 fail because they replace the global `operator new`, which memcheck redirects (probe: 1 call directly, 0 under valgrind). Not a gate; ASan/LSan/UBSan keep the program's allocator. See `BLOCKED.md`.

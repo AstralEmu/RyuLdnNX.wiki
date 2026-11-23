@@ -1,5 +1,14 @@
 # Changes log
 
+## 2026-11-23 - google-* clang-tidy family, no default arguments on virtuals
+
+- `.clang-tidy` enables `google-*`; `scripts/style.py` lists it in `_REQUIRED_FAMILIES` so the family cannot be dropped silently.
+- `sysmodule/source/network/itcp_client.hpp`: the four pure virtuals (`connect`, `send_create_access_point`, `send_create_access_point_private`, `receive_packet`) lose their default arguments; non-virtual convenience overloads forward the same defaults (5000 ms, no advertise data, receive timeout -1). `TcpClient` and `MockTcpClient` declare the same documented convenience overloads so the override does not hide them. Behaviour unchanged.
+- Tests: using-directives replaced by using-declarations/aliases, `long long` -> `int64_t` (printed with `PRId64`), `long` -> `ssize_t`; `tests/stubs/stratosphere.hpp`: `m_generation` is `uint64_t`, the anonymous namespace in the header is gone.
+- `config.cpp`, `proxy_socket.cpp`, `ldn_packet_dispatcher.cpp`: small google-* fixes (const, explicit cast, using-declarations).
+- Not fixable, recorded in `BLOCKED.md`: `operator""_KB` / `operator""_MB` must take `unsigned long long` (language rule).
+- Proof: style check rc=0, 49/49 host suites, devkitA64 build rc=0.
+
 ## 2026-11-23 - dns_wrap receive timeout checked, gitleaks gate
 
 - `sysmodule/source/network/dns_wrap.cpp`: the `setsockopt(SO_RCVTIMEO)` result is checked; on failure the socket is closed and `-EAI_FAIL` returned. Test `transport_failures_are_retryable` extended (`g_net.setsockopt_fails`).
