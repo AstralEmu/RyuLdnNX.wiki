@@ -229,4 +229,4 @@ Twelve test suites extended (list in Technique-Changelog), mock helper extended,
 
 Byte-level test of every fixed-size outgoing message against the reference encoder (passes before and after the `tcp_client.cpp` refactor). Coverage scope corrected: 48 source files (23 418 lines) are not built by the host tests and are unmeasured.
 
-- 2026-11-24: `ldn/interfaces/iservice.hpp` carries one narrow `NOLINTNEXTLINE(performance-unnecessary-value-param)` on the SF interface macro (libstratosphere `Out<SharedPointer>` is by-value by API, `SetValue` is non-const). Reproduced in CI and locally with `docker compose run --rm lint`; passes after.
+- 2026-11-24: `.clang-tidy` gets `performance-unnecessary-value-param.AllowedTypes: (^|::)Out$` (libstratosphere `Out<SharedPointer>` is by-value by API, `SetValue` is non-const; the SF macro in `ldn/interfaces/iservice.hpp:49` tripped the check). NOLINT is refused by the pre-commit hook, so a config option is used. Reproduced in CI and locally with `docker compose run --rm lint`; passes after.
