@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - code-quality fixes
+
+No user-visible change.
+
 ## 2026-11-23 - static-analysis cleanup
 
 Internal code-quality cleanup; no change on the console.

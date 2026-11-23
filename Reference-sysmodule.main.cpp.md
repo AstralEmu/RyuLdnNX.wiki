@@ -8,50 +8,6 @@ Built on Atmosphere's libstratosphere framework.
 
 **Copyright:** Copyright (c) 2026 ryu_ldn_nx contributors @license GPL-2.0-or-later
 
-## struct `ams::cfg::ConfigServerManagerOptions`
-
-Server manager options for config service.
-
-### `PointerBufferSize`
-
-```cpp
-size_t PointerBufferSize
-```
-
-Size of the per-session IPC pointer buffer (bytes).
-
-### `MaxDomains`
-
-```cpp
-size_t MaxDomains
-```
-
-No HIPC domains are used.
-
-### `MaxDomainObjects`
-
-```cpp
-size_t MaxDomainObjects
-```
-
-No domain objects are used.
-
-### `CanDeferInvokeRequest`
-
-```cpp
-bool CanDeferInvokeRequest
-```
-
-Deferred IPC requests are not used.
-
-### `CanManageMitmServers`
-
-```cpp
-bool CanManageMitmServers
-```
-
-ryu:cfg is a regular service, not a MITM.
-
 ## Functions and declarations
 
 ### `operator new`

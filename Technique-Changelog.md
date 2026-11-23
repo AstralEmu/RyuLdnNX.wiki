@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-23 - test seam instead of a unity build
+
+- A test that includes a `.cpp` compiles it into the test object and hides the real link; with an `*_internal.hpp` header the source is its own translation unit and the test reaches its state through `extern` declarations. Link order matters: the source `.o` goes before the test `.o` so static initialisers run in the same order as on the console.
+- `os::ThreadType` is a C struct: without `{}` a constructor leaves it indeterminate until the thread is created; the default member initialiser zeroes it for every constructor.
+
 ## 2026-11-23 - default arguments on virtual functions
 
 - A default argument is bound to the static type of the call, not to the dynamic one, so an override that repeats or changes it behaves differently through a base reference (google-default-arguments). The interface now has one pure virtual per operation and non-virtual overloads that forward the defaults; derived classes re-declare the convenience overloads explicitly because an override hides every base overload of the same name (a `using` declaration works but Doxygen cannot document it).

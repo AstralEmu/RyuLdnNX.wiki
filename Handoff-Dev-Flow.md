@@ -104,3 +104,7 @@ The host test binaries link as PIE with full RELRO (`-pie -Wl,-z,relro,-z,now` i
 ## Coverage surface gate
 
 `scripts/check-coverage-surface.py` (run from the repo root after the tests, in the test container as `python3 /workspace/scripts/check-coverage-surface.py --root /workspace`) requires every tracked `sysmodule/source` `.c`/`.cpp` to be measured and executed to 100 % by the unit and integration runs together. `make -C tests coverage-full-enforce` runs it as Phase 5, after the integration tests against LdnServer (their failure now fails the target). The pre-commit and pre-push hooks belong to the owner: add the same command after the per-file coverage step there.
+
+## Test seam link order (2026-11-23)
+
+`tests/Makefile` links `sysmodule/source/main.cpp` and `bsd/bsd_mitm_service.cpp` as their own objects for `main_tests` and `bsd_mitm_service_tests`; the source `.o` must come BEFORE the test `.o` (static-initialiser order). The tests include `main_internal.hpp` / `bsd_mitm_service_internal.hpp`, never the `.cpp`.

@@ -1,35 +1,12 @@
 # Handoff — Current state
 
-> **2026-11-23 (PAUSED, ticket L9 unfinished — resume here)** - all work
-> stopped on owner order; nothing committed or pushed this session, the wiki
-> is at `60e4e9a` and the branch `chore/post-audit-fixes` is 40 commits ahead
-> of `origin` (PR #104 open). Uncommitted working tree: the two test seams
-> (`sysmodule/source/main_internal.hpp` + `bsd/bsd_mitm_service_internal.hpp`,
-> with `main.cpp` / `bsd_mitm_service.cpp` defining that file-local state with
-> external linkage and `tests/Makefile` linking both `.cpp` as their own
-> translation units before the test TUs); `tests/stubs/stratosphere.hpp`
-> `CopyHandle` made non-copyable (removes `hicpp-move-const-arg`);
-> `tests/stubs/miniupnpc/miniupnpc.h` `freeUPNPDevlist` frees with `std::free`
-> instead of an unused `unique_ptr` guard (removes cppcheck `unreadVariable`);
-> `BLOCKED.md` updated. Measured in that tree: `style check` rc=0, `test`
-> rc=0 with 49 of 49 suites passing, `docker compose run build` (sysmodule +
-> overlay) rc=0, `cppcheck` rc=0, `tidy-host` 7 distinct findings (2
-> `BlockInCriticalSection` in `p2p/p2p_proxy_client.cpp:620` and
-> `p2p/p2p_proxy_server.cpp:2239`, cause unproven, `BLOCKED.md`; 3 in the
-> owner's untracked `tests/_probe_move.cpp`; 2 `google-runtime-int` on
-> `operator""_KB/_MB` in `tests/stubs/stratosphere.hpp:1512,1521`).
-> **Interrupted**: `docker compose run lint` (clang-tidy over 31 sources) was
-> killed mid-run, result unknown; a worker reported 5 findings
-> (`ldn/interfaces/iservice.hpp:49`, `ldn/ldn_icommunication.cpp:256`,
-> `p2p/p2p_proxy_client.cpp:130`, `p2p/p2p_proxy_server.cpp:332`, `:2062`) and
-> claimed them pre-existing, not re-verified. Next: rerun `lint`; rewrite the
-> stale `bugprone-suspicious-include` section of `BLOCKED.md` as resolved;
-> wiki lot ([[Handoff-Changes]], [[Technique-Changelog]], [[User-Changelog]],
-> [[Handoff-Dev-Flow]] for the `tests/Makefile` change) then `make docs`, wiki
-> commit first, repo commit signed off with explicit paths (never
-> `hooks/pre-commit`, never `tests/_probe_move.cpp`), push, then follow the
-> PR #104 checks (the CodeQL check should turn green with the `nothrow`
-> fixes). `hooks/pre-commit` is modified by the owner and is never committed.
+> **2026-11-23 (ticket L9, state)** - test seams in the working tree
+> (`main_internal.hpp`, `bsd/bsd_mitm_service_internal.hpp`, `tests/Makefile` links
+> the sources before the tests); 4 `pro-type-member-init` findings fixed. `lint`
+> still exits 1 on one finding, `ldn/interfaces/iservice.hpp:49`
+> (`performance-unnecessary-value-param`, AMS macro), see `BLOCKED.md`.
+> Branch `chore/post-audit-fixes`, PR #104; the wiki push to the AstralEmu wiki
+> returned 403 (`BLOCKED.md`).
 
 > **2026-11-23 (google-\*)** - `.clang-tidy` now includes `google-*`; default arguments on `ITcpClient` virtuals replaced by overloads, test using-directives removed. tidy-host leaves only the known findings in `BLOCKED.md` (2 blocking-call-in-lock, 1 move, 2 suspicious includes, 2 `operator""` literals, owner probe file). style rc=0, 49/49 suites, build rc=0.
 

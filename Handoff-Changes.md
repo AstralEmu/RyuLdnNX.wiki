@@ -1,5 +1,12 @@
 # Changes log
 
+## 2026-11-23 - test seams replace the unity includes, thread members value-initialised
+
+- New `sysmodule/source/main_internal.hpp` and `sysmodule/source/bsd/bsd_mitm_service_internal.hpp`: `main.cpp` and `bsd_mitm_service.cpp` define their file-local state with external linkage, declared there; `tests/main_tests.cpp` and `tests/bsd_mitm_service_tests.cpp` include the headers instead of the `.cpp` (clears `bugprone-suspicious-include`). `tests/Makefile` links the sources as their own objects, source `.o` before the test `.o`.
+- `os::ThreadType` members of `ICommunicationService`, `P2pProxyClient`, `P2pProxyServer` and `P2pProxySession` get `{}` (clears 4 `cppcoreguidelines-pro-type-member-init` findings).
+- Stubs: `CopyHandle` non-copyable, `freeUPNPDevlist` uses `std::free`.
+- Open: `performance-unnecessary-value-param` at `ldn/interfaces/iservice.hpp:49` (AMS macro, `BLOCKED.md`). Proof: the lint rerun leaves only that finding.
+
 ## 2026-11-23 - google-* clang-tidy family, no default arguments on virtuals
 
 - `.clang-tidy` enables `google-*`; `scripts/style.py` lists it in `_REQUIRED_FAMILIES` so the family cannot be dropped silently.
