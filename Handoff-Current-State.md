@@ -20,6 +20,8 @@
 
 > **2026-11-23 (workflows, flawfinder, semgrep)** - zizmor over `.github/workflows`: 52 findings -> 5 (`artipacked` x3 in jobs that push, floating `latest` image in `codeql.yml`, `issue_comment` trigger), all left for the owner in `BLOCKED.md`. flawfinder: 5 hits at level >= 3, 3 real (time-seeded `rand()` for passphrases), 2 false positives. semgrep not measurable offline (rc=7). Workflows not exercised on GitHub (no push).
 
+> **2026-11-23 (fuzzing, cppcheck measured)** - `docker compose run --rm -T -e FUZZ_SECONDS=30 fuzz` ends rc=0: 408007 runs in 31 s on the protocol and INI targets, `fuzz: all targets clean`, no crash. `docker compose run --rm -T cppcheck` rc=0. Fuzzing is therefore wired and clean; the open L1 items are `-Wthread-safety` (needs the stub `Mutex` annotated, `BLOCKED.md`), the CodeQL helper scripts and the gate placement ([[Handoff-Gate-Placement]]).
+
 > **2026-11-23 (-fanalyzer)** - measured over all of `sysmodule/source`: 3 findings (`config.hpp:332` x2 leak, `ldn_icommunication.cpp:3201` null `this`), all false positives of GCC's C++ analyzer (a named-functor deleter did not change the result, reverted). Not a gate; clang-analyzer via clang-tidy covers this. See `BLOCKED.md`.
 
 > **2026-11-23 (clang 21, thread-safety)** - the lint image now ships clang 21 (`clang++ --version` answers LLVM 21). `-Wthread-safety` is blocked: zero capability annotations in `sysmodule/source` and `tests/stubs` while 22 files use a mutex (`BLOCKED.md`, owner decision). Previous state unchanged: tidy-host 7 findings, `style check` rc=0, 49 suites pass.
