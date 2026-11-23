@@ -1,5 +1,10 @@
 # Changes log
 
+## 2026-11-23 - DCO CI gate removed
+
+- `.github/workflows/build.yml`: job `dco-check` deleted and the `needs`/`if` of `lint` and `base` no longer reference it. Owner decision: a `Signed-off-by` string proves nothing, and the job failing on 196 historical commits skipped clang-tidy and Test & Build on PR #104.
+- Proof: `grep -ni dco .github/workflows/build.yml` empty; `make workflow-lint` clean.
+
 ## 2026-11-23 - exit-status-specific fallbacks in the hooks
 
 - `hooks/lib.sh`, `hooks/docs-pre-commit`: `git symbolic-ref --quiet ...` fallbacks forced the exit status to success; now `|| [ $? -eq 1 ]`, so only "ref absent" (exit 1) is tolerated and any other git error propagates. `.claude/hooks/block-hook-skip.sh`: dropped the redundant fallback after the python extraction (python already catches its exceptions).

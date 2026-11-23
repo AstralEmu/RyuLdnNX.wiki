@@ -10,7 +10,7 @@ A hook fallback tolerates one named exit status (`|| [ $? -eq 1 ]`), never every
 
 - `main` (releases) and `develop` (integration) are never committed on directly.
 - Work branches are `feature/*`, `bugfix/*`, `hotfix/*`, `chore/*`, `docs/*`. The pre-push hook refuses any other name.
-- Commits are DCO-signed (`git commit -s`); CI re-checks every commit of a PR.
+- Commits are DCO-signed (`git commit -s`); CI no longer re-checks sign-offs.
 - No history rewrite on a published branch, no force push.
 
 ## Git hooks (`hooks/`, wired by `make hooks`)
@@ -37,7 +37,7 @@ A commit touching the flow files (`Makefile`, `hooks/`, `.github/workflows/`, `s
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| `build.yml` | PR, push to `develop` | DCO check, clang-tidy, tests + coverage, build, `dev` pre-release |
+| `build.yml` | PR, push to `develop` | clang-tidy, tests + coverage, build, `dev` pre-release |
 | `_build-base.yml` | reusable | tests (host + integration against LdnServer), per-file coverage >= 80 %, build |
 | `release.yml` | tag `v*` / dispatch | build and publish a release; the tag must be on `main` |
 | `tag-release.yml` | merged PR to `main` | creates the tag from the `release:vX.Y.Z` label and dispatches `release.yml` |

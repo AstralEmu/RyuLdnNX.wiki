@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-23 - no DCO gate
+
+- The sign-off check re-verified a text line anyone can write, and as a `needs` of `lint` and `base` its failure silenced the real checks (clang-tidy, tests). The real gates are the lint and the tests; `git commit -s` stays a habit, not a CI gate.
+
 ## 2026-11-23 - exit-status-specific fallbacks in the hooks
 
 - A blanket fallback inside a command substitution hides every failure of the command, not just the expected one. `git symbolic-ref --quiet` documents exit 1 for "not a symbolic ref", so `|| [ $? -eq 1 ]` keeps that case and lets exit 128 (not a repository, corrupt ref) abort under `set -e`.
