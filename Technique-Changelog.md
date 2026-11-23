@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-23 - PIE and RELRO for the host test binaries
+
+- The suites used to link `-no-pie`; they now link as a position-independent executable with full RELRO and eager binding. The libc interposers (socket, send/recv, sendto/recvfrom) keep taking effect: a suite that expects an injected failure would fail loudly if they did not, and all 49 suites pass.
+
 ## 2026-11-23 - fuzzing the protocol and INI parsers
 
 - Two libFuzzer targets run under ASan+UBSan with clang 21: arbitrary bytes split into arbitrary recv() chunks through `PacketBuffer` (peek, extract, resync), and arbitrary file content through `load_config`. 60 s each: 13.7 M and 0.9 M executions, no crash.

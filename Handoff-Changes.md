@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-23 - host test binaries: PIE + full RELRO
+
+- `tests/Makefile`: `-no-pie` replaced by `-pie -Wl,-z,relro,-z,now`; 49 host suites still pass, `readelf` shows `DYN`/`GNU_RELRO`/`BIND_NOW`.
+
 ## 2026-11-23 - libFuzzer targets
 
 - `tests/fuzz/fuzz_packet_buffer.cpp`, `tests/fuzz/fuzz_config_ini.cpp`, `scripts/fuzz.sh`, `make fuzz`, compose service `fuzz`; `lint.Dockerfile` adds `libclang-rt-21-dev` for the libFuzzer runtime.

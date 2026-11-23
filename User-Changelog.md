@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - test binary hardening
+
+Internal hardening of the test binaries; no change on the console.
+
 ## 2026-11-23 - robustness checks
 
 Internal robustness testing of the network buffer and the configuration file parser; no change on the console.

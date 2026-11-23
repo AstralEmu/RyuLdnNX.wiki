@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-23 (PIE + RELRO)** - host test binaries now link with `-pie -Wl,-z,relro,-z,now` instead of `-no-pie`; 49 suites pass and `readelf` confirms `DYN`, `GNU_RELRO`, `BIND_NOW`. Interposers still work (a missed injection would fail the suite, not pass it).
+
 > **2026-11-23 (libFuzzer)** - `make fuzz` builds and runs two libFuzzer targets (protocol stream reassembly, INI parser) under ASan+UBSan with clang 21: 0 crash in 60 s each. Not yet part of the pre-push proposal. The whitelist target is excluded by the load-once latch.
 
 > **2026-11-23 (workflows, flawfinder, semgrep)** - zizmor over `.github/workflows`: 52 findings -> 5 (`artipacked` x3 in jobs that push, floating `latest` image in `codeql.yml`, `issue_comment` trigger), all left for the owner in `BLOCKED.md`. flawfinder: 5 hits at level >= 3, 3 real (time-seeded `rand()` for passphrases), 2 false positives. semgrep not measurable offline (rc=7). Workflows not exercised on GitHub (no push).
