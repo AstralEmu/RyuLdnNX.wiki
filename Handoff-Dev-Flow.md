@@ -2,6 +2,10 @@
 
 Authoritative description of how a change travels from a branch to `develop`. It moves with the files it describes (`Makefile`, `hooks/`, `.github/workflows/`, `scripts/`, `docker-compose*.yml`, `.claude/hooks/`); the `dev-flow` skill is only a map to this page.
 
+## Hook fallbacks
+
+A hook fallback tolerates one named exit status (`|| [ $? -eq 1 ]`), never every failure; regress-guard flags the latter as a swallowed error.
+
 ## Branches
 
 - `main` (releases) and `develop` (integration) are never committed on directly.

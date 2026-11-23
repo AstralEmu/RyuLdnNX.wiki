@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-23 - exit-status-specific fallbacks in the hooks
+
+- A blanket fallback inside a command substitution hides every failure of the command, not just the expected one. `git symbolic-ref --quiet` documents exit 1 for "not a symbolic ref", so `|| [ $? -eq 1 ]` keeps that case and lets exit 128 (not a repository, corrupt ref) abort under `set -e`.
+
 ## 2026-11-23 - test seam instead of a unity build
 
 - A test that includes a `.cpp` compiles it into the test object and hides the real link; with an `*_internal.hpp` header the source is its own translation unit and the test reaches its state through `extern` declarations. Link order matters: the source `.o` goes before the test `.o` so static initialisers run in the same order as on the console.

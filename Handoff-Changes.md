@@ -1,5 +1,11 @@
 # Changes log
 
+## 2026-11-23 - exit-status-specific fallbacks in the hooks
+
+- `hooks/lib.sh`, `hooks/docs-pre-commit`: `git symbolic-ref --quiet ...` fallbacks forced the exit status to success; now `|| [ $? -eq 1 ]`, so only "ref absent" (exit 1) is tolerated and any other git error propagates. `.claude/hooks/block-hook-skip.sh`: dropped the redundant fallback after the python extraction (python already catches its exceptions).
+- Proof: `bash -n` on the three files, and `git symbolic-ref --quiet --short refs/remotes/nope/HEAD` exits 1.
+- Open: the same idiom is still to apply in the owner's `hooks/pre-commit` (lines 18-21, 47, 76, 78, 92).
+
 ## 2026-11-23 - test seams replace the unity includes, thread members value-initialised
 
 - New `sysmodule/source/main_internal.hpp` and `sysmodule/source/bsd/bsd_mitm_service_internal.hpp`: `main.cpp` and `bsd_mitm_service.cpp` define their file-local state with external linkage, declared there; `tests/main_tests.cpp` and `tests/bsd_mitm_service_tests.cpp` include the headers instead of the `.cpp` (clears `bugprone-suspicious-include`). `tests/Makefile` links the sources as their own objects, source `.o` before the test `.o`.

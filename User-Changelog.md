@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - hook error handling
+
+Internal developer-hook change only; no change on the console.
+
 ## 2026-11-23 - code-quality fixes
 
 No user-visible change.
