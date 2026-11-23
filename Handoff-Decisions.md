@@ -122,3 +122,10 @@ Other measurements recorded the same day: `clang -Wdangling -Wdangling-gsl -Wdan
 
 ## Work paused mid-ticket, handoff is the resume point (2026-11-23)
 Owner order: stop every running job and record whatever is not yet in the handoff, because the next session starts fresh. Consequences: the in-flight ticket stays uncommitted in the working tree (nothing is committed or pushed for it), the interrupted `docker compose run lint` result is recorded as unknown rather than guessed, and the next session resumes from `Handoff-Current-State` instead of replaying the transcript.
+
+## Owner answers to the QCM of 2026-11-23, recovered from the transcript
+Recorded late: the previous session did not note them; recovered from the session transcript (AskUserQuestion answers, 2026-11-23 about 15:20 UTC).
+- Unity includes in `tests/main_tests.cpp` and `tests/bsd_mitm_service_tests.cpp`: use a test-seam header (done: `main_internal.hpp`, `bsd_mitm_service_internal.hpp`), with tests proving the Switch behaviour is unchanged.
+- `std::move` of `sf::CopyHandle` in `bsd_mitm_service.cpp:749`: fix the stub (`tests/stubs/stratosphere.hpp`), making its CopyHandle non-copyable like the real one. The owner authorises that edit of the stub.
+- 3 CodeQL alerts on `sysmodule/source`: fix them if and only if the RyuLDN protocol stays compatible (the server is not under our control, so wire compatibility is mandatory); verify carefully; where no behaviour-preserving fix exists, skipping is accepted.
+- Push: the PR (#104) is already open. Push once the work is finished, then wire onto the GitHub gates and follow them.
