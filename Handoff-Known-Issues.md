@@ -14,4 +14,7 @@ semantic max_reconnect_attempts=0: disables_auto_reconnect & infinite=not_meant
 hygiene tracked_artifacts: sysmodule/source/ldn/ldn_icommunication.cpp.bak & .github/agents/*bmad* -> review_for_removal
 build host_ide: devkitpro_only_in_container & host_ide_diagnostics=noise(<stratosphere.hpp>)
 wire padding: csharp_default_structlayout & load_bearing & investigate_elsewhere_first(game,proxy_routing,state_machine)
+suspect tcp_disconnect_unlocked: TcpClient::disconnect() (tcp_client.cpp:154) runs without m_locks.send & handle_connection_lost(false) reachable from send_* without lock & status=unproven(no_repro)
+suspect network_connected_unlocked: m_network_connected written without m_shared_mutex at ldn_icommunication.cpp:1156,1427,1451,1664,1701,2319 & read at :113,:1475,:1495,:1947,:2889 & OnInactivityTimeout reads_unlocked & status=unproven(no_repro)
+suspect dtor_wait: ICommunicationService destructor may wait up_to CONNECT_TIMEOUT_MS & status=unproven
 ```
