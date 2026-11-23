@@ -2,6 +2,8 @@
 
 ## 2026-11-23 - clang-tidy findings 114 -> 7
 
+- `scripts/style.py`: the bypass check also rejects `[[clang::suppress]]`, `gsl::suppress`, `__clang_analyzer__` guards and `analyzer_noreturn`.
+
 - Test interposers (`socket`, `send`, `recv`, `poll`, `setsockopt`, `getsockopt`, `sendto`, `recvfrom`) renamed and bound to the libc symbols with `__asm__` labels; `send_recv_connected` now asserts the accepted descriptor is valid.
 
 - Scoped file handles in `config.cpp` (`unique_ptr<FILE>`), static member functions called through their class in the tests, enum values built with `std::bit_cast`, explicit comparisons instead of implicit bool conversions.

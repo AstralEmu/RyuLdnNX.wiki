@@ -2,6 +2,8 @@
 
 ## 2026-11-23 - clang-tidy cleanup
 
+- `scripts/style.py` `_BYPASS`: analyzer suppression attributes added.
+
 - `config/config.cpp`: INI file handles owned by `std::unique_ptr<FILE, deleter>`.
 - `ldn/ldn_icommunication.hpp`: scalar members grouped by size (padding); `ldn_state_machine.hpp`: defaulted destructor; `p2p/p2p_proxy_server.*`: constant socket descriptor.
 - `lint.Dockerfile`: analyser virtualenv (`/opt/analysers`) with flawfinder, semgrep, zizmor; valgrind from apt.

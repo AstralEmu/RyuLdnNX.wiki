@@ -11,7 +11,7 @@ Proposal only: the git hooks are changed by the repository owner. Everything run
 | tests of touched code | `docker compose run -T test` | wired |
 | cppcheck | `docker compose run -T cppcheck` | wired |
 | workflow lint | `make workflow-lint` | wired |
-| clang-tidy on staged files | `docker compose run -T tidy-host <staged files>` | proposed, enabled once the repository count is 0 |
+| clang-tidy on staged files | `docker compose run -T tidy-host <staged files>` | proposed, enabled once the repository count is 0 (7 left, all recorded in `BLOCKED.md` or in the owner's untracked probe) |
 
 ## pre-push (heavy)
 
