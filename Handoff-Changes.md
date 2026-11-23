@@ -1,5 +1,13 @@
 # Changes log
 
+## 2026-11-23 - cppcheck at zero
+
+- Measured with `cppcheck --enable=warning,style,performance,portability --inconclusive` over `sysmodule/source` and `overlay/source`: 196 findings at the start, 0 now.
+- Real fixes: `std::find_if` / `std::count_if` / `std::none_of` replace raw loops (`proxy_socket`, `proxy_socket_manager`, `bsd_mitm_service`, `ldn_node_mapper`, `p2p_proxy_server`); getters and senders that do not mutate are `const`; `p2p_proxy_server` shared flags are atomics (a real data race); redundant conditions removed; `Locks` move assignment deleted; members read only through `ServerManager` options are asserted next to their definition.
+- New gate: `docker compose run --rm cppcheck` (`scripts/cppcheck.sh`, `make cppcheck`), `--error-exitcode=1`, no suppression (`cppcheck-suppress` was already rejected by `style.py`).
+- Test stub: `ams::Result` takes its raw code through an explicit constructor; `R_THROW`, `R_RETURN` and `R_ABORT_UNLESS` accept a `Result`, an `s32` or a libnx `u32` through `ams::detail::AsResult`.
+- Proof: cppcheck 0 finding (rc=0) and rc=1 on a probe file with an out-of-bounds read (probe deleted), 49 host suites pass, `style check` rc=0, `docker compose run build` rc=0.
+
 ## 2026-11-23 - strict compiler warnings as errors
 
 - Measured 137 distinct warnings with `-Wpedantic -Wshadow -Wconversion -Wsign-conversion -Wold-style-cast -Wcast-qual -Wnull-dereference -Wdouble-promotion -Wformat=2 -Wuseless-cast -Wduplicated-cond -Wlogical-op -Woverloaded-virtual -Wnon-virtual-dtor -Wimplicit-fallthrough` over the whole host test build (sources and tests); all fixed in code, 0 left.

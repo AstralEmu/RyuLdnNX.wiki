@@ -1,5 +1,11 @@
 # Technical changelog
 
+## 2026-11-23 - cppcheck gate
+
+- Source: STL algorithms instead of raw search loops, `const` on non-mutating members, atomics for the P2P server flags shared between threads, `Locks& operator=(Locks&&) = delete`.
+- Tooling: `scripts/cppcheck.sh`, compose service `cppcheck`, `make cppcheck`; the gate fails on any finding.
+- Test stubs: explicit `Result(std::uint32_t)`, `ams::detail::AsResult` behind `R_THROW` / `R_RETURN` / `R_ABORT_UNLESS`.
+
 ## 2026-11-23 - strict warnings gate
 
 - Source fixes: sign conversions at the `TimeSpan`/tick boundaries (`proxy_socket.cpp`, `ldn_network_timeout.cpp`), `vsnprintf` remaining size in `debug/log.cpp`, `IsWouldBlock` helper in `network/socket.cpp`, redundant casts dropped, `std::move` of the session copy in `main.cpp`. Switch-visible behaviour unchanged by construction; the cross build passes, nothing run on a console.

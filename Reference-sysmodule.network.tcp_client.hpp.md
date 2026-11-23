@@ -96,7 +96,7 @@ TcpClient & operator=(TcpClient &&other) noexcept
 
 Move assignment operator.
 
-Disconnects current connection (if any) and takes ownership from other.
+Disconnects current connection (if any) and takes ownership from other: socket, reassembly buffer and send buffer content all follow the moved connection. The locks stay with their object, since a lock protects the state of its owner rather than being part of the moved value.
 
 **Parameters**
 
@@ -499,3 +499,49 @@ Maps low-level socket errors to appropriate client-level results. WouldBlock is 
 - `socket_result` — Socket operation result
 
 **Returns:** Corresponding ClientResult
+
+## struct `ryu_ldn::network::TcpClient::Locks`
+
+The per-object locks, which are identity and never move.
+
+A lock protects the state of the object that owns it; it carries no value of its own, so it is neither copied nor moved. TcpClient's move assignment leaves the target's locks alone and assigns the rest.
+
+### `send`
+
+```cpp
+mutable::ams::os::Mutex send
+```
+
+Guards m_send_buffer and socket send calls (non-recursive).
+
+### `recv`
+
+```cpp
+mutable::ams::os::Mutex recv
+```
+
+Guards the receive buffer and socket recv calls (non-recursive).
+
+### `Locks`
+
+```cpp
+Locks()=default
+```
+
+### `Locks`
+
+```cpp
+Locks(const Locks &)=delete
+```
+
+### `operator=`
+
+```cpp
+Locks & operator=(const Locks &)=delete
+```
+
+### `operator=`
+
+```cpp
+Locks & operator=(Locks &&)=delete
+```

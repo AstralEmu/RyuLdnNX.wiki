@@ -41,7 +41,7 @@ Destructor.
 ### `GetState`
 
 ```cpp
-Result GetState(ams::sf::Out< u32 > state)
+Result GetState(ams::sf::Out< u32 > state) const
 ```
 
 Get current communication state.
@@ -84,7 +84,7 @@ Get assigned IPv4 address.
 ### `GetDisconnectReason`
 
 ```cpp
-Result GetDisconnectReason(ams::sf::Out< u32 > reason)
+Result GetDisconnectReason(ams::sf::Out< u32 > reason) const
 ```
 
 Get last disconnect reason.

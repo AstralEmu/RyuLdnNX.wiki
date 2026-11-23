@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - internal code quality (static analysis)
+
+No visible change on the console. A shared flag of the P2P server is now accessed atomically between threads.
+
 ## 2026-11-23 - internal code quality (warnings)
 
 No visible change on the console. The code now compiles without any compiler warning under a much stricter set of checks.

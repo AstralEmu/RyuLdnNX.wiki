@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-23 (cppcheck at zero)** - `docker compose run cppcheck` rc=0 (0 finding over sysmodule and overlay sources, rc=1 on a probe); 49 host suites pass, `style check` rc=0, `docker compose run build` rc=0. Next: full clang-tidy set, scan-build/`-fanalyzer`, sanitizers, fuzzing, placement of fast and heavy gates (see Handoff-Decisions).
+
 > **2026-11-23 (strict warnings)** - host tests build with the strict warning set and `-Werror` (0 warning, 53 suites pass with coverage, surface gate 31 of 31 at 100 %); the sysmodule Makefile has no `-Wno-*` left and the devkitA64 build passes; the style gate rejects `-Wno-*`. Next: clang static analyzer, cppcheck, hardening flags, sanitizers, fuzzing of the parsers; hook placement proposal.
 
 > **2026-11-23 (CodeQL at zero)** - local CodeQL (`docker compose run codeql`, suite `security-and-quality`) reports 0 alert after the config's `paths-ignore`; style, tests with coverage, surface gate (31 of 31 at 100 %) and the devkitA64 build pass. Clang-tidy rerun after the refactors: see Handoff-Changes. Nothing run on a console.

@@ -347,7 +347,7 @@ Called by the LDN MITM service during initialization.
 ### `SendProxyData`
 
 ```cpp
-bool SendProxyData(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol, const void *data, size_t data_len)
+bool SendProxyData(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol, const void *data, size_t data_len) const
 ```
 
 Send data through a proxy socket.
@@ -387,7 +387,7 @@ Called by the LDN MITM service during initialization.
 ### `SendProxyConnect`
 
 ```cpp
-bool SendProxyConnect(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol)
+bool SendProxyConnect(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol) const
 ```
 
 Send ProxyConnect request for TCP connection handshake.
@@ -421,7 +421,7 @@ Set the callback for sending ProxyConnectReply to the LDN server.
 ### `SendProxyConnectReply`
 
 ```cpp
-bool SendProxyConnectReply(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol)
+bool SendProxyConnectReply(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol) const
 ```
 
 Send ProxyConnectReply for accepted TCP connection.
@@ -453,7 +453,7 @@ Set the callback for sending ProxyDisconnect to the LDN server.
 ### `SendProxyDisconnect`
 
 ```cpp
-bool SendProxyDisconnect(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol)
+bool SendProxyDisconnect(uint32_t source_ip, uint16_t source_port, uint32_t dest_ip, uint16_t dest_port, ryu_ldn::bsd::ProtocolType protocol) const
 ```
 
 Send ProxyDisconnect for closed TCP connection.
