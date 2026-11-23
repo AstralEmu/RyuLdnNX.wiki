@@ -2,6 +2,8 @@
 
 Proposal only: the git hooks are changed by the repository owner. Everything runs through `docker compose` (see [[Handoff-Dev-Flow]]).
 
+The ready-to-apply pre-push block is `hooks-proposal/pre-push-heavy-gates.sh` in the code repository (style, cppcheck, clang-tidy, coverage suite, ASan+UBSan, TSan, devkitA64 build). It fails today on `tidy-host` (7 recorded findings, see `BLOCKED.md`), so the owner decides whether to apply it before they are cleared.
+
 ## pre-commit (fast, staged files, target under about one minute)
 
 | Gate | Command | Status |

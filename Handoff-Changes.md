@@ -2,6 +2,8 @@
 
 ## 2026-11-23 - clang-tidy findings 114 -> 7
 
+- `hooks-proposal/pre-push-heavy-gates.sh`: proposed heavy pre-push gates (not active, owner applies).
+
 - `scripts/style.py`: the bypass check also rejects `[[clang::suppress]]`, `gsl::suppress`, `__clang_analyzer__` guards and `analyzer_noreturn`.
 
 - Test interposers (`socket`, `send`, `recv`, `poll`, `setsockopt`, `getsockopt`, `sendto`, `recvfrom`) renamed and bound to the libc symbols with `__asm__` labels; `send_recv_connected` now asserts the accepted descriptor is valid.
