@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-23 - unchecked receive timeout in the DNS resolver
+
+- Without `SO_RCVTIMEO` the resolver's `recvfrom()` blocks until a reply arrives, and a lost UDP datagram never ends the wait. A `setsockopt` failure used to be ignored; it now aborts the lookup with `-EAI_FAIL` (the same code as a failed `socket()`), so the caller sees a failed resolution instead of a hung thread. The success path is unchanged.
+- gitleaks 8.30.1 (archive checksum verified at image build) scans the whole history through `docker compose run --rm secrets`.
+
 ## 2026-11-23 - valgrind memcheck and a replaced operator new
 
 - memcheck redirects `operator new`/`delete` in every loaded object, including the executable. A probe defining its own `operator new` reports 1 call directly and 0 under valgrind, so the three suites that own the allocator (main_tests, ldn_icommunication_real_tests, p2p_proxy_server_real_tests) cannot be judged by it: counters stay at zero and injected allocation failures never fire. ASan/LSan/UBSan keep the program's allocator and pass on all 49 suites, so they remain the memory gate.

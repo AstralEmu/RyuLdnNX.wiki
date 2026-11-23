@@ -1,5 +1,11 @@
 # Changes log
 
+## 2026-11-23 - dns_wrap receive timeout checked, gitleaks gate
+
+- `sysmodule/source/network/dns_wrap.cpp`: the `setsockopt(SO_RCVTIMEO)` result is checked; on failure the socket is closed and `-EAI_FAIL` returned. Test `transport_failures_are_retryable` extended (`g_net.setsockopt_fails`).
+- `scripts/secrets.sh`, compose service `secrets`, `make secrets`, gitleaks in `lint.Dockerfile`; `hooks-proposal/pre-commit-fast-gates.sh` (new) and `pre-push-heavy-gates.sh` (secrets line).
+- `scripts/codeql-create.sh` / `codeql-analyze.sh` now only forward to `scripts/codeql.sh`.
+
 ## 2026-11-23 - valgrind measured, not a gate
 
 - valgrind memcheck over all 46 host binaries: 43 clean, 3 suites that replace the global `operator new` fail because memcheck redirects it; proven with a probe, recorded in `BLOCKED.md`.

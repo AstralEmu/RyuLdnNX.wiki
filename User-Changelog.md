@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - DNS lookup robustness
+
+A DNS lookup whose socket cannot take its 5-second reply timeout now fails cleanly instead of risking an endless wait.
+
 ## 2026-11-23 - memory-check tooling
 
 Internal analysis tooling only; no change on the console.

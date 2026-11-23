@@ -93,6 +93,10 @@ The host test binaries link as PIE with full RELRO (`-pie -Wl,-z,relro,-z,now` i
 
 `tests/Makefile` compiles every host test and every sysmodule source it links with `STRICT_WARNINGS` (pedantic, shadow, conversion, sign-conversion, old-style-cast, cast-qual, null-dereference, double-promotion, format=2, useless-cast, duplicated-cond, logical-op, overloaded-virtual, non-virtual-dtor, implicit-fallthrough) and `-Werror`, so `docker compose run test` fails on any new warning. Fix the code; never add `-Wno-*`: `style.py check` rejects `-Wno-<x>`, `-Wno-error` and `-fpermissive` in the Makefiles, the Dockerfile and the compose file. Host stubs that wrap a system header with `#include_next` live in `tests/stubs/system/` and are put on `-isystem`.
 
+## Secret scan
+
+`make secrets` (`docker compose run --rm secrets`, `scripts/secrets.sh`) runs gitleaks over the whole git history in the lint image (`gitleaks` is installed there from the release archive, checksum verified, version `GITLEAKS_VERSION` in `lint.Dockerfile`) and exits 1 on any leak. Findings are written redacted to `build-logs/gitleaks-history.json`. The staged-diff variant for the pre-commit stage is in `hooks-proposal/pre-commit-fast-gates.sh`. `scripts/codeql-create.sh` and `scripts/codeql-analyze.sh` only forward to `scripts/codeql.sh`.
+
 ## CodeQL local gate
 
 `CODEQL_HOME=<unpacked CodeQL bundle> docker compose run --rm codeql` (`scripts/codeql.sh`, about 10 minutes) builds a CodeQL database over the host tests (`COVERAGE=1`) and the cross-compiled sysmodule, analyses it with the suite of `.github/codeql-config.yml` (`security-and-quality`), drops the results under that file's `paths-ignore` (the CLI ignores it for C++) and exits 1 on any remaining alert. It is meant for the pre-push stage, next to the full test run; the bundle is not in the image, so the host provides it. `// codeql[...]` comments are not a suppression mechanism and are rejected by `style.py`.
