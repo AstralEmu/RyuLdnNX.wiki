@@ -158,3 +158,5 @@ The automated test suite now covers every line of the sysmodule's testable code.
 An automated test now confirms that the messages the sysmodule sends to the Ryujinx LDN server are byte-for-byte what the protocol requires. No behaviour change.
 
 - 2026-11-24: no user-visible change (lint configuration only).
+
+- 2026-11-24: no user-visible change (CI only).

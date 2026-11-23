@@ -237,3 +237,5 @@
 - Coverage scope, stated plainly: the host test build compiles 11 implementation files; the coverage report covers 24 source files, all at 100 % lines. 48 files under `sysmodule/source/` (20 `.cpp`, 23 418 lines: `bsd/`, `p2p/`, `ldn_icommunication.cpp`, `main.cpp`, `dns_wrap.cpp`, `config_ipc_service.cpp`, ...) are not built by the host tests and therefore neither measured nor enforced by the gate. The earlier "all files at 100 %" only held for the measured set.
 
 - 2026-11-24: lint fix: `.clang-tidy` AllowedTypes `(^|::)Out$` for the SF-macro-imposed by-value `sf::Out<SharedPointer<>>`; no behaviour change.
+
+- 2026-11-24: CI pull step scoped to the service each job uses; no code change.

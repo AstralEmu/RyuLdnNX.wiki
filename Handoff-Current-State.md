@@ -100,3 +100,5 @@
 > **Coverage ticket**: `ldn/ldn_icommunication.cpp` is now compiled and measured (`test-ldn-icommunication-real`, 83 tests): about 90 % of its lines, 113 still missed (unreachable-through-client cases, allocation-failure branches, error paths). Real defect fixed: the inactivity timeout relocked the non-recursive `g_active_service_mutex` (see Technique-Changelog). Still to do for 100 %: those lines, then `bsd/bsd_mitm_service.cpp` and `main.cpp`.
 
 - 2026-11-24: PR #104 lint red on iservice.hpp:49 reproduced and fixed locally via `.clang-tidy` AllowedTypes; Test & Build runs once lint is green. Ticket-flow (tk alias host / owners / tk.yml) fix still awaits owner go.
+
+- 2026-11-24: lint green on 3da3f24; Tests job failed at `docker compose pull` (lint image is build-only), fixed in `_build-base.yml`; awaiting the next run.

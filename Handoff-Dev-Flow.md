@@ -112,3 +112,5 @@ The host test binaries link as PIE with full RELRO (`-pie -Wl,-z,relro,-z,now` i
 ## Test seam link order (2026-11-23)
 
 `tests/Makefile` links `sysmodule/source/main.cpp` and `bsd/bsd_mitm_service.cpp` as their own objects for `main_tests` and `bsd_mitm_service_tests`; the source `.o` must come BEFORE the test `.o` (static-initialiser order). The tests include `main_internal.hpp` / `bsd_mitm_service_internal.hpp`, never the `.cpp`.
+
+- CI: `_build-base.yml` pulls only the service each job runs (`docker compose pull test` / `build`); a bare `pull` failed on `lint`, whose image `ryu_ldn_nx-lint:local` is build-only.
