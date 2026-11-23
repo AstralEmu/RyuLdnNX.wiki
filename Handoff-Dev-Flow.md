@@ -83,6 +83,8 @@ All compose services run as the calling user: `make` exports `DOCS_UID`/`DOCS_GI
 
 Sanitizers: `docker compose run -T -e SANITIZE=address,undefined test make clean test` and `-e SANITIZE=thread -e TSAN_OPTIONS=allocator_may_return_null=1:halt_on_error=0` (run `make clean` between modes, object files are not shared). Placement of every gate: [[Handoff-Gate-Placement]].
 
+`make fuzz` runs `scripts/fuzz.sh` in the lint image: it builds the libFuzzer targets of `tests/fuzz/` with clang 21 (ASan+UBSan+libFuzzer) and runs each for `FUZZ_SECONDS` (default 60) over a corpus in `build-logs/fuzz/`; any crash, sanitizer report or timeout fails. Targets: the TCP stream reassembly (`PacketBuffer`) and the INI parser (`load_config`).
+
 `make style` runs `scripts/style.py check` in the lint image: clang-format conformance (`.clang-format`), the 80-column limit and Doxygen completeness (every member, parameter and return value documented, tests included). `make style-fix` formats in place. Editing `lint.Dockerfile`, `docker-compose.yml` or `scripts/style.py` moves this page.
 
 ## Strict warnings gate

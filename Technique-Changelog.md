@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-23 - fuzzing the protocol and INI parsers
+
+- Two libFuzzer targets run under ASan+UBSan with clang 21: arbitrary bytes split into arbitrary recv() chunks through `PacketBuffer` (peek, extract, resync), and arbitrary file content through `load_config`. 60 s each: 13.7 M and 0.9 M executions, no crash.
+- The whitelist loader is not fuzzed: `LoadWhitelist` latches its result per process, so a libFuzzer loop would only exercise one load; its chunk/line parsing is covered by `tests/game_whitelist_tests.cpp`.
+
 ## 2026-11-23 - zizmor findings 52 -> 5
 
 - Checkouts no longer persist the token in `.git/config` except in the three jobs that `git push` (`issue-automation.yml`, `submodule-updater.yml`, `tag-release.yml`). Remaining: floating `latest` CI image in `codeql.yml`, `issue_comment` trigger.

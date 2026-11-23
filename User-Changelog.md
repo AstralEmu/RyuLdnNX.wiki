@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - robustness checks
+
+Internal robustness testing of the network buffer and the configuration file parser; no change on the console.
+
 ## 2026-11-23 - CI hardening
 
 Internal CI hardening only (workflow permissions and credentials); no change on the console.

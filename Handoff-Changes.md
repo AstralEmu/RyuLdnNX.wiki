@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-23 - libFuzzer targets
+
+- `tests/fuzz/fuzz_packet_buffer.cpp`, `tests/fuzz/fuzz_config_ini.cpp`, `scripts/fuzz.sh`, `make fuzz`, compose service `fuzz`; `lint.Dockerfile` adds `libclang-rt-21-dev` for the libFuzzer runtime.
+
 ## 2026-11-23 - workflow hardening (zizmor), flawfinder
 
 - `.github/workflows/*.yml`: `persist-credentials: false` on every checkout that does not push (13 steps); `game-hub-manager.yml` grants `issues: write` per job instead of per workflow.

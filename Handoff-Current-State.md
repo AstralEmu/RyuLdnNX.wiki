@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-23 (libFuzzer)** - `make fuzz` builds and runs two libFuzzer targets (protocol stream reassembly, INI parser) under ASan+UBSan with clang 21: 0 crash in 60 s each. Not yet part of the pre-push proposal. The whitelist target is excluded by the load-once latch.
+
 > **2026-11-23 (workflows, flawfinder, semgrep)** - zizmor over `.github/workflows`: 52 findings -> 5 (`artipacked` x3 in jobs that push, floating `latest` image in `codeql.yml`, `issue_comment` trigger), all left for the owner in `BLOCKED.md`. flawfinder: 5 hits at level >= 3, 3 real (time-seeded `rand()` for passphrases), 2 false positives. semgrep not measurable offline (rc=7). Workflows not exercised on GitHub (no push).
 
 > **2026-11-23 (-fanalyzer)** - measured over all of `sysmodule/source`: 3 findings (`config.hpp:332` x2 leak, `ldn_icommunication.cpp:3201` null `this`), all false positives of GCC's C++ analyzer (a named-functor deleter did not change the result, reverted). Not a gate; clang-analyzer via clang-tidy covers this. See `BLOCKED.md`.
