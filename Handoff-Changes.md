@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-23 - clang 21 in the lint image
+
+- `lint.Dockerfile`: `clang-21` added (`clang++` symlink) so `-Wthread-safety` can be measured; measurement shows no capability annotation exists, gate blocked (`BLOCKED.md`).
+
 ## 2026-11-23 - clang-tidy findings 114 -> 7
 
 - `hooks-proposal/pre-push-heavy-gates.sh`: proposed heavy pre-push gates (not active, owner applies).

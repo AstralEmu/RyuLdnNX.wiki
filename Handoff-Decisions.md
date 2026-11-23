@@ -54,7 +54,7 @@ Inventory source (re-read 2026-11-23, 74 distinct checks): `Makefile` targets `c
 | generated docs up to date (`Makefile:203-209`, `:539-545`) | `make docs` then a dirty check | Heavy | done |
 | workflow lint (absent in the reference) | actionlint + shellcheck (`make workflow-lint`), zizmor | Heavy | actionlint done; zizmor todo |
 | CI backend, frontend, auto-merge, kanban, triggers | GitHub Actions workflows run the same gates | CI | done, gated by `make workflow-lint` |
-| (borrow checker, absent in Python: the reference has no memory model) | ASan, UBSan, LSan, TSan on host tests (all zero), `-Wthread-safety`, libFuzzer on the protocol, INI and whitelist parsers, valgrind | Heavy | sanitizers done at zero; `-Wthread-safety`, fuzzing and valgrind todo |
+| (borrow checker, absent in Python: the reference has no memory model) | ASan, UBSan, LSan, TSan on host tests (all zero), `-Wthread-safety`, libFuzzer on the protocol, INI and whitelist parsers, valgrind | Heavy | sanitizers done at zero; `-Wthread-safety` blocked (no capability annotations anywhere, see BLOCKED.md), fuzzing and valgrind todo |
 | pre-push: branch shape, not behind remote, CI green | the pre-push hook (same three rules) | Push | done |
 
 ## A moved-from object is observed through a named helper, not a NOLINT (2026-11-23)

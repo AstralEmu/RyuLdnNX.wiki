@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-23 - lint image: clang 21
+
+- `lint.Dockerfile` installs `clang-21` next to clang-tidy 21 and clang-format 21 and links `/usr/local/bin/clang++`. `-Wthread-safety` has nothing to check: no `GUARDED_BY`/`REQUIRES`/`ACQUIRE`/capability anywhere in `sysmodule/source` or `tests/stubs`.
+
 ## 2026-11-23 - clang-tidy cleanup
 
 - `scripts/style.py` `_BYPASS`: analyzer suppression attributes added.

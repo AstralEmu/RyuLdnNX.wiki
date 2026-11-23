@@ -63,7 +63,7 @@ No AI-driven issue/ticket handling is used on this public repository: issues are
 
 ## Lint image
 
-`lint.Dockerfile` extends the dev image with clang-tidy 21 and clang-format 21, plus flawfinder, semgrep and zizmor in `/opt/analysers` (virtualenv, symlinked into `/usr/local/bin`) and valgrind. They are installed but not yet gates; placement is tracked in [[Handoff-Gate-Placement]].
+`lint.Dockerfile` extends the dev image with clang 21 (`clang++`, for `-Wthread-safety`), clang-tidy 21 and clang-format 21, plus flawfinder, semgrep and zizmor in `/opt/analysers` (virtualenv, symlinked into `/usr/local/bin`) and valgrind. They are installed but not yet gates; placement is tracked in [[Handoff-Gate-Placement]].
 
 ## Style gate
 
