@@ -66,18 +66,20 @@ ProxySocket & operator=(const ProxySocket &)=delete
 ### `ProxySocket`
 
 ```cpp
-ProxySocket(ProxySocket &&)=default
+ProxySocket(ProxySocket &&)=delete
 ```
 
-Move constructor.
+Non-movable: the socket owns an atomic, a mutex and events.
+
+Moving was already implicitly deleted because those members are non-movable. Sockets are owned through std::unique_ptr and never moved.
 
 ### `operator=`
 
 ```cpp
-ProxySocket & operator=(ProxySocket &&)=default
+ProxySocket & operator=(ProxySocket &&)=delete
 ```
 
-Move assignment (defaulted); same ownership transfer as the move constructor.
+Move assignment is deleted for the same reason as the constructor.
 
 **Returns:** This socket.
 

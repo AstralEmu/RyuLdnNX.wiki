@@ -1,32 +1,70 @@
 # Handoff — Decisions
 
-## Python checks and their C++ equivalents (2026-11-22)
-Inventory of what the reference project's gate runs (`make check-back`, `lint-staged`, `cover-staged`, `enforce-staged`, pre-push, CI) and the standard C++ tool chosen for each. Only maintained, standard tools; custom code only where no standard exists. "Fast" = pre-commit on staged files (about a minute at most), "Heavy" = pre-push or CI. State is measured, not planned, unless marked todo.
+## Python checks and their C++ equivalents (2026-11-22, re-inventoried 2026-11-23)
+Exhaustive inventory of the reference project's gate (`make check-back`, `lint-staged`, `cover-staged`, `enforce-staged`, pre-push, CI) and the standard C++ tool chosen for each. Only maintained, standard tools; custom code only where no standard exists. "Fast" = pre-commit on staged files (about a minute at most), "Heavy" = pre-push or CI. State is measured, not planned, unless marked todo.
 
-Inventory source (re-read 2026-11-23): `Makefile` targets `check-back`, `lint-staged`, `cover-staged`, `enforce-staged`, `scripts-test`, `hooks-test`, `integration-suite`, `browser-proof-suite`; `pyproject.toml` and `setup.cfg` tool config; `hooks/pre-commit`, `hooks/pre-push`; `.forgejo/workflows/ci.yml`.
+Inventory source (re-read 2026-11-23, 74 distinct checks): `Makefile` targets `check-back`, `lint-staged`, `cover-staged`, `enforce-staged`, `scripts-test`, `hooks-test`, `integration-suite`, `browser-proof-suite`; `pyproject.toml` (lines 7, 15-32, 36-48, 53-54, 56-62, 64-92, 94-107, 109-116, 118-130, 134-146, 152-155); `setup.cfg:28-39`; the pre-commit and pre-push hooks; `.forgejo/workflows/ci.yml`; the `tests/enforcement/*` custom rules; the agent guards. Absent from the reference itself: semgrep, gitleaks, pip-audit, radon, vulture, mutmut, pylint, actionlint, any sanitizer or memory check. Its shell hook suites are not wired into its Makefile nor its CI.
 
 | Python check | C++ equivalent | Step | State |
 |---|---|---|---|
-| yapf `--diff` (`lint-staged` fixes, `check-back` refuses) | clang-format 21 pinned in the lint image, `.clang-format` versioned, 80 columns | Fast | done, whole tree at zero |
-| docformatter (docstring prose wrapped to 80) | clang-format reflow of comments, `ColumnLimit: 80` | Fast | done |
-| ruff `D` + pydoclint (every arg and return documented) | Doxygen warnings with `EXTRACT_ALL = NO` in `scripts/style.py` | Fast | done, whole tree at zero |
-| `scripts/style.py check` (whole-tree project rules, no bypass) | `scripts/style.py` (`_BYPASS`, `_FLAG_BYPASS` make every bypass marker a finding) | Fast | done |
-| ruff `F` (pyflakes: undefined names, unused imports/vars) | compiler `-Wall -Wextra -Wunused*` + clang-tidy `bugprone-*` | Fast + Heavy | warnings done (`3fad248`); clang-tidy full set in `lint` |
-| ruff `E,W` (pycodestyle) | clang-format + `style.py` width/whitespace rules | Fast | done |
-| ruff `B,SIM,RET,PIE,PERF,C4,UP,RUF` (bugs, simplify, perf, modernize) | clang-tidy `bugprone-*`, `performance-*`, `modernize-*`, `readability-*`, `misc-*` | Heavy (whole) + Fast (staged, todo) | partially done: `scripts/lint.sh` runs a curated set; measure the full set, then version `.clang-tidy` |
-| ruff `N` (naming) | clang-tidy `readability-identifier-naming` with the project's style in `.clang-tidy` | Fast | todo |
-| ruff `ANN` + mypy + basedpyright strict + `reportAny` (explicit types everywhere) | `STRICT_WARNINGS` + `-Werror` on tests and sysmodule; clang-tidy `cppcoreguidelines-*`; clang static analyzer | Fast (warnings) + Heavy (analysis) | warnings done and measured at zero (`build-logs/warn-unique.txt` empty); analyzers todo |
-| bandit `--severity-level medium` | CodeQL `security-and-quality` (the workflow's own suite), cppcheck, `scan-build`, `-fanalyzer`, flawfinder/semgrep | Heavy | CodeQL done (zero); cppcheck measured, triage in progress; others todo |
-| pytest `-m "not integration"` + `--cov` + `check_coverage.py 100` per file | host gtest-free suites built by `tests/Makefile`, gcov, `scripts/check-coverage-surface.py` at 100 % over unit + integration | Fast (touched) + Heavy | done; surface gate wired in `coverage-full-enforce` |
-| `scripts-test` (the tool scripts at 100 % line and branch) | `scripts/*.py` are outside the C++ surface; no host test today | Heavy | todo (only real gap: the python tooling is untested here) |
-| `hooks-test` (`.claude/hooks/tests`) | same: the agent guards are untested in this repo | Fast | todo |
-| integration suite (`pytest -m integration` against postgres/redis/forgejo) | `tests/ldn_integration_*` against a real `LdnServer`, run in its own compose service | Heavy | wired, not run in this session |
-| browser-proof / e2e / frontend `prettier`, `eslint`, `tsc`, `knip`, `test:coverage` | no browser and no TS here; overlay is C++ already covered by clang-format, clang-tidy, warnings and host tests | — | not applicable |
-| CI (`.forgejo/workflows/ci.yml`: `make check-back`, `check-front`, `integration-suite`, `e2e`) | `.github/workflows/ci.yml` (+ `codeql.yml`) runs the same gates in GitHub Actions | CI | done, gated by `make workflow-lint` |
-| workflow lint (implicit in the reference: its YAML is reviewed by hand) | actionlint + shellcheck (`make workflow-lint`), zizmor | Heavy | actionlint done, zizmor todo |
-| dependencies, secret scanning (hosted: Dependabot, secret scanning) | hosted Dependabot and secret scanning already on GitHub; local `gitleaks`, `osv-scanner` before push | Heavy | hosted yes; local todo |
-| (borrow checker, absent in Python: the reference has no memory model) | ASan, UBSan, LSan, TSan on host tests; libFuzzer on the protocol/INI/whitelist parsers; `-Wthread-safety` | Heavy | todo |
-| pre-push: branch shape, not behind remote, CI green | `hooks/pre-push` (same three rules) | Push | done |
+| ruff lint `pyproject.toml:15-32` | clang-tidy `bugprone-*`, `cppcoreguidelines-*`, `misc-*`, `readability-*`, `google-*`, `modernize-*`, `performance-*` in the versioned `.clang-tidy` | Fast (staged) + Heavy (whole) | in progress: 1872 -> 487 distinct findings, zero NOLINT |
+| ruff `--fix` / `format` | per-check clang-tidy `-fix`, then clang-format, then review and build | Fast | done per category |
+| yapf, `column_limit = 80` `pyproject.toml:94-107` | clang-format 21 pinned in the lint image, `.clang-format` versioned | Fast | done, whole tree at zero |
+| docformatter `pyproject.toml:109-116` | clang-format comment reflow, `ColumnLimit: 80` | Fast | done |
+| line width 80 (`pyproject.toml:7`, `:101`, `:116`) | `scripts/style.py` width rule + clang-format | Fast | done |
+| isort (ruff `I`) | include order is deliberately not sorted (Horizon toolchain order); `readability-duplicate-include` bans duplicates instead | Fast | done (0 duplicates) |
+| pydocstyle google (ruff `D`) `pyproject.toml:20,53-54` | Doxygen warnings with `EXTRACT_ALL = NO` in `scripts/style.py` | Fast | done, whole tree at zero |
+| pydoclint `pyproject.toml:118-130` | Doxygen `\param` / `\return` completeness warnings | Fast | done, whole tree at zero |
+| ruff `E,W` (pycodestyle) | clang-format + `style.py` whitespace rules | Fast | done |
+| ruff `B,SIM,RET,PIE,PERF,C4,UP,RUF` | the same clang-tidy families as the first row | Heavy (whole) + Fast (staged) | in progress (same 487) |
+| ruff `N` (naming) | clang-tidy `readability-identifier-naming`, project style in `.clang-tidy` | Fast | todo |
+| ruff `ANN` + mypy `pyproject.toml:56-62` | compiler strict warnings and `-Werror` (`tests/Makefile`), clang static analyzer (`clang-analyzer-*`) | Fast (warnings) + Heavy (analyzer) | warnings done at zero; analyzer findings in progress |
+| basedpyright strict `pyproject.toml:64-92` (`reportAny`) | the same strict warnings plus clang-tidy `cppcoreguidelines-*`; untyped pointers constrained by the pro-bounds and pro-type checks | Fast | warnings done; cppcoreguidelines in progress |
+| custom nesting depth 2 (`tests/enforcement/nesting.py:24`) | clang-tidy `readability-function-cognitive-complexity` with a pinned threshold | Fast | todo |
+| custom signature / spacing rules (`signature.py`, `spacing.py`) | not applicable: clang-format decides both, and the project forbids fighting it | — | not applicable |
+| custom facet naming, `object` ban, interruption contract (`naming.py`, `typing.py`, `interruption.py`) | not applicable: they encode the Python module architecture; the nearest C++ analogues are naming and pro-type checks above | — | not applicable |
+| `scripts/style.py check` aggregator (`:350-368`) | `scripts/style.py` here, with `_BYPASS` / `_FLAG_BYPASS` turning every bypass marker into a finding | Fast | done; new check markers must extend `_BYPASS` |
+| masking ban (`noqa`, `type: ignore`, `nosec`, `cast`, `test_hygiene.py:26-32`) | `_BYPASS` also rejects `NOLINT`, clang-tidy suppressions and forced-success shell constructs | Fast | partial: bypass markers covered; explicit NOLINT pattern todo |
+| disabled-rule ban (`test_hygiene.py:90-93`) | every disabled check justified in `.clang-tidy`; `scripts/style.py` refuses a missing family, a warning that is no longer an error, a narrowed header filter, a non-fixture exclusion, an inherited parent config and a runner that passes `--checks`/`--config` | Fast | done: each mutation applied to a copy is reported (see the decision of 2026-11-23) |
+| bandit `--severity-level medium` (`Makefile:167`) | CodeQL `security-and-quality` locally with the workflow's suite, cppcheck, `scan-build`, `-fanalyzer`, flawfinder/semgrep | Heavy | CodeQL zero measured, local helper scripts still force success (see `BLOCKED.md`); cppcheck 0; scan-build and `-fanalyzer` todo; semgrep not in the reference either |
+| secrets scan (absent in the reference) | GitHub secret scanning hosted; local `gitleaks` before push | Heavy | hosted yes; local todo |
+| dependency audit (absent in the reference) | hosted Dependabot; local `osv-scanner` before push | Heavy | hosted yes; local todo |
+| tool pinning `setup.cfg:28-39` | pinned images and versions: devkitA64 image, clang-format-21, clang-tidy-21 | install | done |
+| complexity (radon, absent in the reference) | `readability-function-cognitive-complexity` (same row as nesting) | Fast | todo |
+| dead code (vulture, absent in the reference) | `-Wall -Wextra -Wunused*` plus clang-tidy `misc-unused-*` | Fast | done for host builds (warnings at zero); devkitA64 build rc=0. cppcheck `unusedFunction` measured (135) and rejected as a gate: 113 are test-only accessors it cannot see, and it cannot parse the overlay ABI entry points without their include paths; the 6 real dead wrappers it did expose were removed |
+| mutation testing (mutmut, absent in the reference) | `mull` (LLVM mutation testing), standard tool | Heavy | not started |
+| global coverage, 100 % line and branch (`Makefile:169-170`, `pyproject.toml:143-146`) | gcov + the coverage checker at 100 % over the union of unit and integration runs | Fast (touched) + Heavy | done |
+| scripts coverage at 100 % (`Makefile:118-123`) | the python tooling here is outside the C++ surface and untested | Heavy | todo (known gap) |
+| staged-source coverage and colocated test (`cover_staged.py:112-117,222`) | the pre-commit hook runs the touched suites and the coverage gate | Fast | done |
+| integration backing (`test_integration_backed.py:70`) | the coverage checker fails on any source no test binary measures; unit plus integration must reach 100 % | Heavy | done |
+| integration-only coverage exclusion (`pyproject.toml:152-155`) | not applicable: one coverage surface, no exclusion list | — | not applicable |
+| unit pytest (`Makefile:169`) | the host suites built by `tests/Makefile` | Fast (touched) + Heavy | done, 49 suites green |
+| agent hook tests (`Makefile:153-154`) | the agent guards are not tested here | Fast | todo |
+| Python project-architecture suites (registry isolation, facet contract, declarations call contract, task interruption, layout, hygiene, corpus) | no C++ counterpart: they encode the Python module system; layout and hygiene map to `style.py` and clang-tidy | — | not applicable |
+| integration tests (`Makefile:390-391`, CI) | `tests/*_real_*` suites against a real mock server on a socket | Heavy | wired, run green in this session |
+| e2e, browser proofs, visual regression, frontend gate (`prettier`, `eslint`, `tsc`, `knip`, `vitest`) | no browser, no TS: the overlay is C++ and covered by format, tidy, warnings and host tests | — | not applicable |
+| shell hook suites (present but not wired in the reference) | same: not wired here either | — | not applicable |
+| test-deletion guard (pre-commit + agent guard) | owned by the repository hook set; never bypassed | Fast | wired |
+| hook bypass guard, force-push ban, hooksPath guard | same hook set and the project doctrine; no override | Fast | wired |
+| pre-push: branch shape, not behind remote, wiki published, green CI | the pre-push hook and its CI status checker | Push | wired |
+| doc-sync in commit (wiki pages move with code) | doc-sync flow hook and skill | Fast | wired |
+| three handoff changelogs on merge | the handoff hook set | Fast | wired |
+| ticket kanban, dependency, consultation, edit and stop-lifecycle guards | the `tk` CLI and its hooks, plus the autonomy stop hook | Fast | wired |
+| orchestrator discipline reminder | the orchestration rules of the owner, enforced by an agent guard | Fast | wired |
+| generated docs up to date (`Makefile:203-209`, `:539-545`) | `make docs` then a dirty check | Heavy | done |
+| workflow lint (absent in the reference) | actionlint + shellcheck (`make workflow-lint`), zizmor | Heavy | actionlint done; zizmor todo |
+| CI backend, frontend, auto-merge, kanban, triggers | GitHub Actions workflows run the same gates | CI | done, gated by `make workflow-lint` |
+| (borrow checker, absent in Python: the reference has no memory model) | ASan, UBSan, LSan, TSan on host tests (all zero), `-Wthread-safety`, libFuzzer on the protocol, INI and whitelist parsers, valgrind | Heavy | sanitizers done at zero; `-Wthread-safety`, fuzzing and valgrind todo |
+| pre-push: branch shape, not behind remote, CI green | the pre-push hook (same three rules) | Push | done |
+
+## A moved-from object is observed through a named helper, not a NOLINT (2026-11-23)
+`bugprone-use-after-move` flags any member call on a moved-from variable, but `Socket` and `TcpClient` document that a move leaves the source empty (fd -1, not connected), and the tests must keep checking that. Measured in the lint image: the check flags `source.is_valid()` after the move and does not flag the same call through a function taking `const Socket&`. The tests therefore read the state through a small named helper whose doc comment states the contract (`socket_is_closed(const Socket&)`, `client_is_disconnected(const TcpClient&)`); every assertion stays, none is weakened. Rejected: NOLINT, deleting the assertions, keeping the source only as a dead variable. The check cannot be relaxed for the whole tree.
+
+## The tree has no NOLINT of its own (2026-11-23)
+`grep -rn NOLINT sysmodule overlay tests` returns one hit, in `sysmodule/Atmosphere-libs` (vendored submodule, single gitlink entry, upstream rapidjson). It sits outside `HeaderFilterRegex`, is not ours, and is never edited. Every finding in `sysmodule/source`, `overlay/source` and `tests` is fixed in the code.
+
+## The static-analysis configuration is itself a gate (2026-11-23)
+The check list used to be duplicated: the versioned `.clang-tidy` and a second copy inside `scripts/lint.sh` (75 entries, identical the day it was written, free to drift afterwards). The cross target now passes no check list at all — clang-tidy discovers the versioned file from each source path — so the cross and host runs cannot disagree. `scripts/style.py` fails when `.clang-tidy` stops starting from `-*`, loses a required family (`clang-analyzer`, `bugprone`, `cppcoreguidelines`, `hicpp`, `misc`, `modernize`, `performance`, `portability`, `readability`), stops making warnings errors, narrows the header filter below the three analysed surfaces, excludes anything but the `tests/stubs/system` fixtures, inherits a parent configuration, or when a runner passes `--checks`/`--config`. Each of those mutations was applied to a copy and is reported. Rejected: trusting review to notice a removed check; a checksum file of the configuration (custom, and it breaks on every legitimate edit).
 
 ## clang-tidy findings are fixed by ownership, never by NOLINT (2026-11-22)
 Baseline of the CI `lint` gate: 12 warnings. Each got a real fix with the same behaviour: `std::move` instead of `std::forward` on the MITM constructors; `unique_ptr` with a `free` deleter for the `getaddrinfo` nodes; `unique_ptr` members for the miniupnpc structs (constructor `noexcept`, the sysmodule builds without exceptions); sessions moved into the zombie queue instead of `release()` plus `reset()`; `unique_ptr` for the P2P client, server and accepted sessions. Two `const_cast` NOLINTs were unnecessary (`SfBuffer::ptr` is `const void*` in libnx). Where a session must be left alive on purpose (full zombie pool), the `release()` result is kept in a named variable and a test covers the branch. Rejected: new NOLINT, disabling checks.

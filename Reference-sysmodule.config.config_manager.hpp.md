@@ -265,3 +265,15 @@ bool HasUnsavedChanges() const
 Check if config has unsaved changes.
 
 **Returns:** true when a setter ran since the last Save() or Reload().
+
+### `ConfigManager`
+
+```cpp
+ConfigManager(const ConfigManager &)=delete
+```
+
+### `operator=`
+
+```cpp
+ConfigManager & operator=(const ConfigManager &)=delete
+```

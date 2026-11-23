@@ -6,7 +6,7 @@ Fixes rare data races between the game-facing IPC thread, the network receive th
 
 ## 2026-11-23 - internal code quality (static analysis)
 
-No visible change on the console. A shared flag of the P2P server is now accessed atomically between threads.
+No visible change on the console. A shared flag of the P2P server is now accessed atomically between threads. Static-analysis cleanups (include guards, lock wrappers, value-initialized buffers) change nothing that a game or a server can observe. The analysis settings of the project are now checked by the same gate that checks the code, so a check can no longer be quietly dropped.
 
 ## 2026-11-23 - internal code quality (warnings)
 

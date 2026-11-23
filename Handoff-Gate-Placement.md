@@ -6,7 +6,7 @@ Proposal only: the git hooks are changed by the repository owner. Everything run
 
 | Gate | Command | Status |
 |---|---|---|
-| format, width, Doxygen, bypass markers | `docker compose run -T style check <staged>` | wired |
+| format, width, Doxygen, bypass markers, gate configuration | `docker compose run -T style check <staged>` | wired |
 | strict warnings as errors | compile flags of `tests/Makefile` | wired through the test run |
 | tests of touched code | `docker compose run -T test` | wired |
 | cppcheck | `docker compose run -T cppcheck` | wired |

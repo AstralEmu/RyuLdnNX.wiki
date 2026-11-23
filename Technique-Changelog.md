@@ -5,8 +5,12 @@
 - `network/client.{hpp,cpp}`: `OpMutex` (non-movable wrapper around `ams::os::Mutex`) taken by `connect()`, `disconnect()` and `update()`; `send_*`, getters and move operations never take it.
 - `ldn/ldn_icommunication.{hpp,cpp}`: `m_shared_mutex` extended to every reader and writer of the proxy configuration, virtual address, disconnect reason and node snapshot; atomic `m_server_connected`. Lock order: `g_active_service_mutex` > `RyuLdnClient::m_op_mutex` > `m_shared_mutex` > leaf locks.
 - Atomics in `bsd/proxy_socket.hpp`, `p2p/*`, `network/connection_state.*`, `network/socket.*`; `ReadBe16` helper in `dns_wrap.cpp`.
+- Include guards named from the repo-relative path (`SYSMODULE_SOURCE_PROTOCOL_TYPES_HPP_`) in place of `#pragma once` (`portability-avoid-pragma-once`); `modernize-use-scoped-lock`, `modernize-use-equals-default`, `modernize-use-equals-delete`, `readability-duplicate-include`, `cppcoreguidelines-pro-type-member-init` applied tree-wide; build and 49 suites green.
+- tests: the proxy-config tear test polls until the first pair is observed (bounded) instead of stopping with the sender; wire-format and fixture records are value-initialized at the declaration.
 - clang-tidy automatic fixes across `sysmodule/source`, `tests`, `tests/stubs`; `[[nodiscard]]` results handled in `socket.cpp` and `tcp_client.cpp`.
 - Tooling: `.clang-tidy`, `scripts/tidy-host.sh`, compose service `tidy-host`, `make tidy-host`, `SANITIZE` variable on the `test` service.
+- Tooling: one check list only. `scripts/lint.sh` drops its 75-entry copy and reads the versioned `.clang-tidy`; `scripts/style.py` gains `config_violations()`, which fails the style gate if that file loses a family, stops turning warnings into errors, narrows the header filter, excludes a product path, inherits a parent configuration, or if a runner passes `--checks`/`--config`.
+- Dead code removed from the overlay IPC wrapper (`overlay/source/ryu_ldn_ipc.{c,h}`): `ryuLdnIsServiceActive`, `ryuLdnGetLastRtt`, `ryuLdnForceReconnect`, `ryuLdnGetActiveProcessId`, `ryuLdnSetServerAddress`, `ryuLdnStateToString` had no caller anywhere in the tree (`git grep` over every source, header and test). The matching `ryu:cfg` commands stay served by the sysmodule; only the unused client wrappers go.
 
 ## 2026-11-23 - cppcheck gate
 

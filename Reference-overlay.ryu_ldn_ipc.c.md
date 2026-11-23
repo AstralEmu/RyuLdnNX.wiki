@@ -132,21 +132,6 @@ Get current connection status.
 
 **Returns:** Result code
 
-### `ryuLdnIsServiceActive`
-
-```cpp
-Result ryuLdnIsServiceActive(RyuLdnConfigService *s, u32 *active)
-```
-
-Check if sysmodule is active.
-
-**Parameters**
-
-- `s` — Configuration service
-- `active` — Output: 1 if active, 0 otherwise
-
-**Returns:** Result code
-
 ### `ryuLdnIsGameActive`
 
 ```cpp
@@ -189,50 +174,6 @@ Get session information.
 
 - `s` — Configuration service
 - `info` — Output session info structure
-
-**Returns:** Result code
-
-### `ryuLdnGetLastRtt`
-
-```cpp
-Result ryuLdnGetLastRtt(RyuLdnConfigService *s, u32 *rtt_ms)
-```
-
-Get last measured round-trip time.
-
-**Parameters**
-
-- `s` — Configuration service
-- `rtt_ms` — Output RTT in milliseconds
-
-**Returns:** Result code
-
-### `ryuLdnForceReconnect`
-
-```cpp
-Result ryuLdnForceReconnect(RyuLdnConfigService *s)
-```
-
-Request the MITM service to reconnect.
-
-**Parameters**
-
-- `s` — Configuration service
-
-**Returns:** Result code
-
-### `ryuLdnGetActiveProcessId`
-
-```cpp
-Result ryuLdnGetActiveProcessId(RyuLdnConfigService *s, u64 *pid)
-```
-
-Get process ID of the active game.
-
-**Parameters**
-
-- `s` — Configuration service
-- `pid` — Output process ID (0 if no game active)
 
 **Returns:** Result code
 
@@ -339,22 +280,6 @@ Get configured server address.
 - `s` — Configuration service
 - `host` — Output host buffer (at least 64 bytes)
 - `port` — Output port
-
-**Returns:** Result code
-
-### `ryuLdnSetServerAddress`
-
-```cpp
-Result ryuLdnSetServerAddress(RyuLdnConfigService *s, const char *host, u16 port)
-```
-
-Set server address.
-
-**Parameters**
-
-- `s` — Configuration service
-- `host` — Server hostname
-- `port` — Server port
 
 **Returns:** Result code
 
@@ -481,17 +406,3 @@ Set passphrase.
 - `passphrase` — Passphrase string (max 63 chars)
 
 **Returns:** Result code
-
-### `ryuLdnStateToString`
-
-```cpp
-const char * ryuLdnStateToString(RyuLdnState state)
-```
-
-Convert LDN state to human-readable string.
-
-**Parameters**
-
-- `state` — LDN state value
-
-**Returns:** Static string describing the state

@@ -296,3 +296,15 @@ u32 GetActiveSessionCount() const
 Get the current active session count.
 
 **Returns:** Number of active IPC sessions (ldn:u + bsd:u) @gdb{tag="LDN:STATE", msg="GetActiveSessionCount"}
+
+### `SharedState`
+
+```cpp
+SharedState(const SharedState &)=delete
+```
+
+### `operator=`
+
+```cpp
+SharedState & operator=(const SharedState &)=delete
+```

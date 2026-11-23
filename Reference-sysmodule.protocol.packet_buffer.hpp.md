@@ -17,7 +17,7 @@ Usage: PacketBuffer<> buffer; // Receive data from TCP socket buffer.append(recv
 ### `PacketBuffer`
 
 ```cpp
-PacketBuffer()
+PacketBuffer()=default
 ```
 
 Default constructor - initializes empty buffer.
