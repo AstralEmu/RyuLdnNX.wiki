@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-23 - valgrind measured, not a gate
+
+- valgrind memcheck over all 46 host binaries: 43 clean, 3 suites that replace the global `operator new` fail because memcheck redirects it; proven with a probe, recorded in `BLOCKED.md`.
+
 ## 2026-11-23 - host test binaries: PIE + full RELRO
 
 - `tests/Makefile`: `-no-pie` replaced by `-pie -Wl,-z,relro,-z,now`; 49 host suites still pass, `readelf` shows `DYN`/`GNU_RELRO`/`BIND_NOW`.

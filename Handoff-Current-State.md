@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-23 (valgrind)** - memcheck over all 46 host binaries: 43 clean, 3 fail because they replace the global `operator new`, which memcheck redirects (probe: 1 call directly, 0 under valgrind). Not a gate; ASan/LSan/UBSan keep the program's allocator. See `BLOCKED.md`.
+
 > **2026-11-23 (PIE + RELRO)** - host test binaries now link with `-pie -Wl,-z,relro,-z,now` instead of `-no-pie`; 49 suites pass and `readelf` confirms `DYN`, `GNU_RELRO`, `BIND_NOW`. Interposers still work (a missed injection would fail the suite, not pass it).
 
 > **2026-11-23 (libFuzzer)** - `make fuzz` builds and runs two libFuzzer targets (protocol stream reassembly, INI parser) under ASan+UBSan with clang 21: 0 crash in 60 s each. Not yet part of the pre-push proposal. The whitelist target is excluded by the load-once latch.

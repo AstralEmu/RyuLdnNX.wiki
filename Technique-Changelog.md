@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-23 - valgrind memcheck and a replaced operator new
+
+- memcheck redirects `operator new`/`delete` in every loaded object, including the executable. A probe defining its own `operator new` reports 1 call directly and 0 under valgrind, so the three suites that own the allocator (main_tests, ldn_icommunication_real_tests, p2p_proxy_server_real_tests) cannot be judged by it: counters stay at zero and injected allocation failures never fire. ASan/LSan/UBSan keep the program's allocator and pass on all 49 suites, so they remain the memory gate.
+
 ## 2026-11-23 - PIE and RELRO for the host test binaries
 
 - The suites used to link `-no-pie`; they now link as a position-independent executable with full RELRO and eager binding. The libc interposers (socket, send/recv, sendto/recvfrom) keep taking effect: a suite that expects an injected failure would fail loudly if they did not, and all 49 suites pass.
