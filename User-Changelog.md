@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-23 - internal code quality (thread safety)
+
+Fixes rare data races between the game-facing IPC thread, the network receive thread and the P2P worker (virtual address, node list, connection flag). No change of protocol or settings.
+
 ## 2026-11-23 - internal code quality (static analysis)
 
 No visible change on the console. A shared flag of the P2P server is now accessed atomically between threads.

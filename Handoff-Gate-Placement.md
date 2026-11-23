@@ -1,0 +1,25 @@
+# Gate placement proposal
+
+Proposal only: the git hooks are changed by the repository owner. Everything runs through `docker compose` (see [[Handoff-Dev-Flow]]).
+
+## pre-commit (fast, staged files, target under about one minute)
+
+| Gate | Command | Status |
+|---|---|---|
+| format, width, Doxygen, bypass markers | `docker compose run -T style check <staged>` | wired |
+| strict warnings as errors | compile flags of `tests/Makefile` | wired through the test run |
+| tests of touched code | `docker compose run -T test` | wired |
+| cppcheck | `docker compose run -T cppcheck` | wired |
+| workflow lint | `make workflow-lint` | wired |
+| clang-tidy on staged files | `docker compose run -T tidy-host <staged files>` | proposed, enabled once the repository count is 0 |
+
+## pre-push (heavy)
+
+| Gate | Command | Status |
+|---|---|---|
+| full suite with coverage | `COVERAGE=1 docker compose run -T test` plus the coverage checker | wired in pre-commit today, move here if it exceeds a minute |
+| ASan + UBSan | `SANITIZE=address,undefined docker compose run -T test` | compose variable wired |
+| TSan | `SANITIZE=thread docker compose run -T test` | compose variable wired, remaining races being fixed |
+| full clang-tidy | `docker compose run -T tidy-host` | proposed |
+| CodeQL with the same query suite as GitHub | `scripts/codeql.sh` | helper scripts contain `|| true`, tracked in `BLOCKED.md` |
+| short fuzz run (protocol, INI, whitelist) | libFuzzer targets | not started |

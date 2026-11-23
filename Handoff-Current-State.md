@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-23 (sanitizers, clang-tidy)** - host suites pass under ASan+UBSan and ThreadSanitizer with 0 report; `style check`, cppcheck, tests and the devkitA64 build all rc=0; clang-tidy 21 (`make tidy-host`) at 640 distinct findings (from 1872), dominated by `pro-type-member-init`, `use-designated-initializers`, `avoid-pragma-once`, `use-scoped-lock`, `owning-memory`. Open: remaining clang-tidy categories, CodeQL helper scripts (`BLOCKED.md`), fuzzing, `-Wthread-safety`, gate wiring ([[Handoff-Gate-Placement]]).
+
 > **2026-11-23 (cppcheck at zero)** - `docker compose run cppcheck` rc=0 (0 finding over sysmodule and overlay sources, rc=1 on a probe); 49 host suites pass, `style check` rc=0, `docker compose run build` rc=0. Next: full clang-tidy set, scan-build/`-fanalyzer`, sanitizers, fuzzing, placement of fast and heavy gates (see Handoff-Decisions).
 
 > **2026-11-23 (strict warnings)** - host tests build with the strict warning set and `-Werror` (0 warning, 53 suites pass with coverage, surface gate 31 of 31 at 100 %); the sysmodule Makefile has no `-Wno-*` left and the devkitA64 build passes; the style gate rejects `-Wno-*`. Next: clang static analyzer, cppcheck, hardening flags, sanitizers, fuzzing of the parsers; hook placement proposal.

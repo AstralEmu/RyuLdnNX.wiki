@@ -1,5 +1,13 @@
 # Technical changelog
 
+## 2026-11-23 - concurrency fixes and clang-tidy pass
+
+- `network/client.{hpp,cpp}`: `OpMutex` (non-movable wrapper around `ams::os::Mutex`) taken by `connect()`, `disconnect()` and `update()`; `send_*`, getters and move operations never take it.
+- `ldn/ldn_icommunication.{hpp,cpp}`: `m_shared_mutex` extended to every reader and writer of the proxy configuration, virtual address, disconnect reason and node snapshot; atomic `m_server_connected`. Lock order: `g_active_service_mutex` > `RyuLdnClient::m_op_mutex` > `m_shared_mutex` > leaf locks.
+- Atomics in `bsd/proxy_socket.hpp`, `p2p/*`, `network/connection_state.*`, `network/socket.*`; `ReadBe16` helper in `dns_wrap.cpp`.
+- clang-tidy automatic fixes across `sysmodule/source`, `tests`, `tests/stubs`; `[[nodiscard]]` results handled in `socket.cpp` and `tcp_client.cpp`.
+- Tooling: `.clang-tidy`, `scripts/tidy-host.sh`, compose service `tidy-host`, `make tidy-host`, `SANITIZE` variable on the `test` service.
+
 ## 2026-11-23 - cppcheck gate
 
 - Source: STL algorithms instead of raw search loops, `const` on non-mutating members, atomics for the P2P server flags shared between threads, `Locks& operator=(Locks&&) = delete`.

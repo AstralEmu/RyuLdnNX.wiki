@@ -1,5 +1,14 @@
 # Changes log
 
+## 2026-11-23 - ThreadSanitizer at zero, clang-tidy 1872 -> 640
+
+- ThreadSanitizer on the 49 host suites: 13 reports (10 distinct races) at the start, 0 now (`SANITIZE=thread`, `halt_on_error=0`). Real fixes: `RyuLdnClient` serializes `connect()` / `disconnect()` / `update()` with an operation mutex; `ICommunicationService` reads and writes `m_proxy_config`, `m_ipv4_address`, `m_subnet_mask`, `m_disconnect_reason` and the node snapshot under `m_shared_mutex`; `m_server_connected` is atomic with an `exchange(false)` in `DisconnectFromServer`; atomics in `ProxySocket`, the P2P client/server/session, `ConnectionStateMachine` and `Socket`. Lock order is written in `ldn_icommunication.hpp`.
+- New tests: concurrency tests for the client (no overlap, no self-deadlock from a callback, bounded `disconnect()`, one connect attempt in backoff) and for the service (no torn ip/mask pair, consistent node snapshot, destructor without `Finalize` during a backoff).
+- Tests build with `-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -fstack-clash-protection -fcf-protection`; `SANITIZE=address,undefined` and `SANITIZE=thread` are passed through compose (`docker compose run -T -e SANITIZE=... test`). `_FORTIFY_SOURCE` is not enabled: GCC 12 raises a false positive (see `BLOCKED.md`).
+- clang-tidy: versioned `.clang-tidy`, new service `tidy-host` (`scripts/tidy-host.sh`, `make tidy-host`) running clang-tidy 21 on tests, stubs and headers. 5347 raw lines (1872 distinct findings) at the start, 640 after the per-check automatic fixes (literal suffixes, braces, one declaration per line, `[[nodiscard]]`, default member initializers, `auto`, ranges, ...). Results previously ignored (`set_non_blocking`, `set_nodelay`) are now logged.
+- Proof: tests rc=0, ASan+UBSan rc=0 with 0 report, TSan rc=0 with 0 report, `style check` rc=0, cppcheck rc=0, build rc=0.
+- Gate placement proposal: [[Handoff-Gate-Placement]].
+
 ## 2026-11-23 - cppcheck at zero
 
 - Measured with `cppcheck --enable=warning,style,performance,portability --inconclusive` over `sysmodule/source` and `overlay/source`: 196 findings at the start, 0 now.

@@ -71,6 +71,10 @@ All compose services run as the calling user: `make` exports `DOCS_UID`/`DOCS_GI
 
 `make cppcheck` runs `scripts/cppcheck.sh` in the lint image (`docker compose run --rm cppcheck`): `--enable=warning,style,performance,portability --inconclusive` over `sysmodule/source` and `overlay/source`, `--error-exitcode=1`, no suppression. Any finding fails; fix the code.
 
+`make tidy-host` runs `scripts/tidy-host.sh` in the lint image (`docker compose run --rm tidy-host [file ...]`): clang-tidy 21 with the versioned `.clang-tidy` over the host-built sources, tests, stubs and headers, `WarningsAsErrors: '*'`; `TIDY_ARGS` forwards extra `run-clang-tidy` arguments (for example `-fix -checks=-*,<check>`; apply fixes one check at a time, a combined `-fix` aborts on overlapping replacements, and header fixes seen from several translation units can be applied repeatedly, so review the diff and build afterwards). The gate is not wired yet: the repository count is 640.
+
+Sanitizers: `docker compose run -T -e SANITIZE=address,undefined test make clean test` and `-e SANITIZE=thread -e TSAN_OPTIONS=allocator_may_return_null=1:halt_on_error=0` (run `make clean` between modes, object files are not shared). Placement of every gate: [[Handoff-Gate-Placement]].
+
 `make style` runs `scripts/style.py check` in the lint image: clang-format conformance (`.clang-format`), the 80-column limit and Doxygen completeness (every member, parameter and return value documented, tests included). `make style-fix` formats in place. Editing `lint.Dockerfile`, `docker-compose.yml` or `scripts/style.py` moves this page.
 
 ## Strict warnings gate

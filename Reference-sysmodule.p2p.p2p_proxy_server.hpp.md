@@ -674,6 +674,16 @@ Closes the socket and optionally notifies the parent server. If from_master is t
 
 - `from_master` — true if disconnect was initiated by master server @gdb{tag="P2P:SESSION", msg="Session disconnecting"}
 
+### `CloseSocket`
+
+```cpp
+void CloseSocket()
+```
+
+Release the socket descriptor (idempotent).
+
+Disconnect() only shuts the socket down, which wakes the receive thread; closing it there would race with the thread's recv() and could hand the descriptor number to another socket. Only the receive thread (on exit) and the destructor (after the thread is done) call this.
+
 ### `IsConnected`
 
 ```cpp

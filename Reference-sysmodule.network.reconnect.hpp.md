@@ -99,7 +99,7 @@ Used for the first `fast_retries` attempts before switching to exponential backo
 ### `ReconnectConfig`
 
 ```cpp
-ReconnectConfig()
+ReconnectConfig()=default
 ```
 
 Default constructor with sensible defaults.

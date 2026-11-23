@@ -15,6 +15,7 @@ Compact real-time state, the changes log, and the per-module impact map. Read th
 - [Handoff — Delegation](Handoff-Delegation)
 - [Handoff — Dev flow](Handoff-Dev-Flow)
 - [Handoff — Development](Handoff-Development)
+- [Gate placement proposal](Handoff-Gate-Placement)
 - [Handoff — Known issues](Handoff-Known-Issues)
 - [Handoff — Project overview](Handoff-Project-Overview)
 - [Handoff — Research progress](Handoff-Research-Progress)
