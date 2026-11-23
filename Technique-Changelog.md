@@ -1,5 +1,11 @@
 # Technical changelog
 
+## 2026-11-23 - clang-tidy cleanup
+
+- `config/config.cpp`: INI file handles owned by `std::unique_ptr<FILE, deleter>`.
+- `ldn/ldn_icommunication.hpp`: scalar members grouped by size (padding); `ldn_state_machine.hpp`: defaulted destructor; `p2p/p2p_proxy_server.*`: constant socket descriptor.
+- `lint.Dockerfile`: analyser virtualenv (`/opt/analysers`) with flawfinder, semgrep, zizmor; valgrind from apt.
+
 ## 2026-11-23 - concurrency fixes and clang-tidy pass
 
 - `network/client.{hpp,cpp}`: `OpMutex` (non-movable wrapper around `ams::os::Mutex`) taken by `connect()`, `disconnect()` and `update()`; `send_*`, getters and move operations never take it.

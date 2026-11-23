@@ -44,7 +44,7 @@ Constructor.
 ### `~LdnStateMachine`
 
 ```cpp
-~LdnStateMachine()
+~LdnStateMachine()=default
 ```
 
 Destructor.

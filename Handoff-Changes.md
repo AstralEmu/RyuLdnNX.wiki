@@ -1,5 +1,11 @@
 # Changes log
 
+## 2026-11-23 - clang-tidy findings 114 -> 17
+
+- Scoped file handles in `config.cpp` (`unique_ptr<FILE>`), static member functions called through their class in the tests, enum values built with `std::bit_cast`, explicit comparisons instead of implicit bool conversions.
+- `tests/integration/integration_tests.cpp`: the 87 tests now run from a section table; an always-true assertion on a refused connection became a real assertion (`r != Success`).
+- `lint.Dockerfile`: flawfinder, semgrep, zizmor (virtualenv) and valgrind added.
+
 ## 2026-11-23 - ThreadSanitizer at zero, clang-tidy fixes by cause
 
 - ThreadSanitizer on the 49 host suites: 13 reports (10 distinct races) at the start, 0 now (`SANITIZE=thread`, `halt_on_error=0`). Real fixes: `RyuLdnClient` serializes `connect()` / `disconnect()` / `update()` with an operation mutex; `ICommunicationService` reads and writes `m_proxy_config`, `m_ipv4_address`, `m_subnet_mask`, `m_disconnect_reason` and the node snapshot under `m_shared_mutex`; `m_server_connected` is atomic with an `exchange(false)` in `DisconnectFromServer`; atomics in `ProxySocket`, the P2P client/server/session, `ConnectionStateMachine` and `Socket`. Lock order is written in `ldn_icommunication.hpp`.

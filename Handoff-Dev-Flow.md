@@ -61,6 +61,10 @@ Merging a PR into `main` with a `release:vX.Y.Z` label makes `tag-release.yml` t
 
 No AI-driven issue/ticket handling is used on this public repository: issues are triaged by people and by the deterministic workflows above only.
 
+## Lint image
+
+`lint.Dockerfile` extends the dev image with clang-tidy 21 and clang-format 21, plus flawfinder, semgrep and zizmor in `/opt/analysers` (virtualenv, symlinked into `/usr/local/bin`) and valgrind. They are installed but not yet gates; placement is tracked in [[Handoff-Gate-Placement]].
+
 ## Style gate
 
 The pre-commit hook runs `docker compose run --rm style check <staged C/C++ files>`: every file a commit touches must be formatted, within 80 columns and fully documented, so the backlog shrinks with each commit instead of being cleared in one pass. `style.py check` without arguments covers the whole tree (target state for CI once the backlog is zero).
