@@ -3,22 +3,30 @@
 ## Python checks and their C++ equivalents (2026-11-22)
 Inventory of what the reference project's gate runs (`make check-back`, `lint-staged`, `cover-staged`, `enforce-staged`, pre-push, CI) and the standard C++ tool chosen for each. Only maintained, standard tools; custom code only where no standard exists. "Fast" = pre-commit on staged files (about a minute at most), "Heavy" = pre-push or CI. State is measured, not planned, unless marked todo.
 
+Inventory source (re-read 2026-11-23): `Makefile` targets `check-back`, `lint-staged`, `cover-staged`, `enforce-staged`, `scripts-test`, `hooks-test`, `integration-suite`, `browser-proof-suite`; `pyproject.toml` and `setup.cfg` tool config; `hooks/pre-commit`, `hooks/pre-push`; `.forgejo/workflows/ci.yml`.
+
 | Python check | C++ equivalent | Step | State |
 |---|---|---|---|
-| yapf `--diff`, docformatter | clang-format (`.clang-format`, 80 columns, comments reflowed) | Fast | done, whole tree at zero |
-| ruff D, pydoclint (docstrings, every arg/return) | Doxygen warnings with `EXTRACT_ALL = NO` (`scripts/style.py`) | Fast | done, whole tree at zero |
-| `scripts/style.py` whole-tree rules, no bypass | `style.py` bypass markers (`\cond`, `clang-format off`, `@return n/a`, ...) | Fast | done |
-| ruff F, E, W, B, SIM, RET, PIE, PERF, C4, UP, RUF (bug/simplify/perf lint) | clang-tidy `bugprone-*`, `misc-*`, `performance-*`, `modernize-*`, `readability-*`; compiler `-Wall -Wextra -Wpedantic -Werror` | Fast (staged) + Heavy (all) | todo: measure alerts, add `.clang-tidy` |
-| ruff N (naming) | clang-tidy `readability-identifier-naming` | Fast | todo |
-| ruff ANN, mypy, basedpyright strict, `reportAny` (explicit types) | `-Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wdouble-promotion -Wformat=2`, clang-tidy `cppcoreguidelines-*` | Heavy | todo |
-| bandit (security) | CodeQL `security-extended` (same suite as GitHub), cppcheck, clang static analyzer, gcc `-fanalyzer`, hardening flags (`_FORTIFY_SOURCE`, `-fstack-protector-strong`, `-D_GLIBCXX_ASSERTIONS`) | Heavy | todo |
-| (borrow checker, absent in Python) | ASan, UBSan, LSan, TSan on host tests; libFuzzer on parsers; `-Wthread-safety` | Heavy | todo |
-| pytest, coverage 100 % per file | host suites with gcov; per-file 80 % (owner's gate) and `check-coverage-surface.py` (100 %, unit + integration) | Fast (touched) + Heavy | done; surface gate not yet in hooks (owner) |
-| integration-only code backed by integration tests | `tests/integration` against LdnServer, merged into the surface gate | Heavy | wired in `coverage-full-enforce`, not run here |
-| guard tests | the agent guards have no test suite here | Fast | todo |
-| workflow lint | actionlint (`make workflow-lint`), zizmor | Heavy | actionlint done, zizmor todo |
-| dependencies, secrets | Dependabot, secret scanning; local `gitleaks`, `osv-scanner` | Heavy | todo |
-| pre-push: branch name, not behind remote | `hooks/pre-push` | Push | done |
+| yapf `--diff` (`lint-staged` fixes, `check-back` refuses) | clang-format 21 pinned in the lint image, `.clang-format` versioned, 80 columns | Fast | done, whole tree at zero |
+| docformatter (docstring prose wrapped to 80) | clang-format reflow of comments, `ColumnLimit: 80` | Fast | done |
+| ruff `D` + pydoclint (every arg and return documented) | Doxygen warnings with `EXTRACT_ALL = NO` in `scripts/style.py` | Fast | done, whole tree at zero |
+| `scripts/style.py check` (whole-tree project rules, no bypass) | `scripts/style.py` (`_BYPASS`, `_FLAG_BYPASS` make every bypass marker a finding) | Fast | done |
+| ruff `F` (pyflakes: undefined names, unused imports/vars) | compiler `-Wall -Wextra -Wunused*` + clang-tidy `bugprone-*` | Fast + Heavy | warnings done (`3fad248`); clang-tidy full set in `lint` |
+| ruff `E,W` (pycodestyle) | clang-format + `style.py` width/whitespace rules | Fast | done |
+| ruff `B,SIM,RET,PIE,PERF,C4,UP,RUF` (bugs, simplify, perf, modernize) | clang-tidy `bugprone-*`, `performance-*`, `modernize-*`, `readability-*`, `misc-*` | Heavy (whole) + Fast (staged, todo) | partially done: `scripts/lint.sh` runs a curated set; measure the full set, then version `.clang-tidy` |
+| ruff `N` (naming) | clang-tidy `readability-identifier-naming` with the project's style in `.clang-tidy` | Fast | todo |
+| ruff `ANN` + mypy + basedpyright strict + `reportAny` (explicit types everywhere) | `STRICT_WARNINGS` + `-Werror` on tests and sysmodule; clang-tidy `cppcoreguidelines-*`; clang static analyzer | Fast (warnings) + Heavy (analysis) | warnings done and measured at zero (`build-logs/warn-unique.txt` empty); analyzers todo |
+| bandit `--severity-level medium` | CodeQL `security-and-quality` (the workflow's own suite), cppcheck, `scan-build`, `-fanalyzer`, flawfinder/semgrep | Heavy | CodeQL done (zero); cppcheck measured, triage in progress; others todo |
+| pytest `-m "not integration"` + `--cov` + `check_coverage.py 100` per file | host gtest-free suites built by `tests/Makefile`, gcov, `scripts/check-coverage-surface.py` at 100 % over unit + integration | Fast (touched) + Heavy | done; surface gate wired in `coverage-full-enforce` |
+| `scripts-test` (the tool scripts at 100 % line and branch) | `scripts/*.py` are outside the C++ surface; no host test today | Heavy | todo (only real gap: the python tooling is untested here) |
+| `hooks-test` (`.claude/hooks/tests`) | same: the agent guards are untested in this repo | Fast | todo |
+| integration suite (`pytest -m integration` against postgres/redis/forgejo) | `tests/ldn_integration_*` against a real `LdnServer`, run in its own compose service | Heavy | wired, not run in this session |
+| browser-proof / e2e / frontend `prettier`, `eslint`, `tsc`, `knip`, `test:coverage` | no browser and no TS here; overlay is C++ already covered by clang-format, clang-tidy, warnings and host tests | — | not applicable |
+| CI (`.forgejo/workflows/ci.yml`: `make check-back`, `check-front`, `integration-suite`, `e2e`) | `.github/workflows/ci.yml` (+ `codeql.yml`) runs the same gates in GitHub Actions | CI | done, gated by `make workflow-lint` |
+| workflow lint (implicit in the reference: its YAML is reviewed by hand) | actionlint + shellcheck (`make workflow-lint`), zizmor | Heavy | actionlint done, zizmor todo |
+| dependencies, secret scanning (hosted: Dependabot, secret scanning) | hosted Dependabot and secret scanning already on GitHub; local `gitleaks`, `osv-scanner` before push | Heavy | hosted yes; local todo |
+| (borrow checker, absent in Python: the reference has no memory model) | ASan, UBSan, LSan, TSan on host tests; libFuzzer on the protocol/INI/whitelist parsers; `-Wthread-safety` | Heavy | todo |
+| pre-push: branch shape, not behind remote, CI green | `hooks/pre-push` (same three rules) | Push | done |
 
 ## clang-tidy findings are fixed by ownership, never by NOLINT (2026-11-22)
 Baseline of the CI `lint` gate: 12 warnings. Each got a real fix with the same behaviour: `std::move` instead of `std::forward` on the MITM constructors; `unique_ptr` with a `free` deleter for the `getaddrinfo` nodes; `unique_ptr` members for the miniupnpc structs (constructor `noexcept`, the sysmodule builds without exceptions); sessions moved into the zombie queue instead of `release()` plus `reset()`; `unique_ptr` for the P2P client, server and accepted sessions. Two `const_cast` NOLINTs were unnecessary (`SfBuffer::ptr` is `const void*` in libnx). Where a session must be left alive on purpose (full zombie pool), the `release()` result is kept in a named variable and a test covers the branch. Rejected: new NOLINT, disabling checks.
