@@ -1,5 +1,13 @@
 # User changelog
 
+## 2026-11-23 - CI hardening
+
+Internal CI hardening only (workflow permissions and credentials); no change on the console.
+
+## 2026-11-23 - internal analysis
+
+Internal analysis notes only; no change on the console.
+
 ## 2026-11-23 - internal tooling
 
 Internal tooling only (analysis image gains a compiler); no change on the console.

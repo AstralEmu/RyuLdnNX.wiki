@@ -1,5 +1,14 @@
 # Changes log
 
+## 2026-11-23 - workflow hardening (zizmor), flawfinder
+
+- `.github/workflows/*.yml`: `persist-credentials: false` on every checkout that does not push (13 steps); `game-hub-manager.yml` grants `issues: write` per job instead of per workflow.
+- Measured only: flawfinder (weak PRNG for generated passphrases), semgrep (not runnable offline); see `BLOCKED.md`.
+
+## 2026-11-23 - -fanalyzer measured
+
+- `-fanalyzer` over every `sysmodule/source/*.cpp`: 3 findings, none real; recorded in `BLOCKED.md`, no code change.
+
 ## 2026-11-23 - clang 21 in the lint image
 
 - `lint.Dockerfile`: `clang-21` added (`clang++` symlink) so `-Wthread-safety` can be measured; measurement shows no capability annotation exists, gate blocked (`BLOCKED.md`).

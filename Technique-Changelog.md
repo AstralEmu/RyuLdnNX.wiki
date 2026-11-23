@@ -1,5 +1,14 @@
 # Technical changelog
 
+## 2026-11-23 - zizmor findings 52 -> 5
+
+- Checkouts no longer persist the token in `.git/config` except in the three jobs that `git push` (`issue-automation.yml`, `submodule-updater.yml`, `tag-release.yml`). Remaining: floating `latest` CI image in `codeql.yml`, `issue_comment` trigger.
+- flawfinder level >= 3: `srand(time)`/`rand()` build the `Ryujinx-xxxxxxxx` passphrase in three places; fix proposed in `BLOCKED.md` (`randomGet` / `getrandom`), not applied.
+
+## 2026-11-23 - -fanalyzer measurement
+
+- GCC `-fanalyzer` (C++) reports `config.hpp:332` leaks of `open_stream()` although a `unique_ptr<FILE>` owns the result (still reported with a named `fclose` functor deleter, so not a deleter-visibility issue) and a NULL `this` on a captureless lambda call stub at `ldn_icommunication.cpp:3201`. Not wired as a gate.
+
 ## 2026-11-23 - lint image: clang 21
 
 - `lint.Dockerfile` installs `clang-21` next to clang-tidy 21 and clang-format 21 and links `/usr/local/bin/clang++`. `-Wthread-safety` has nothing to check: no `GUARDED_BY`/`REQUIRES`/`ACQUIRE`/capability anywhere in `sysmodule/source` or `tests/stubs`.
