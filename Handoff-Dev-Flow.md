@@ -114,3 +114,7 @@ The host test binaries link as PIE with full RELRO (`-pie -Wl,-z,relro,-z,now` i
 `tests/Makefile` links `sysmodule/source/main.cpp` and `bsd/bsd_mitm_service.cpp` as their own objects for `main_tests` and `bsd_mitm_service_tests`; the source `.o` must come BEFORE the test `.o` (static-initialiser order). The tests include `main_internal.hpp` / `bsd_mitm_service_internal.hpp`, never the `.cpp`.
 
 - CI: `_build-base.yml` pulls only the service each job runs (`docker compose pull test` / `build`); a bare `pull` failed on `lint`, whose image `ryu_ldn_nx-lint:local` is build-only.
+
+## Ticket CI (2026-11-24)
+
+`.github/workflows/tk.yml` (from the tk template, installed by `tk align --fix ci`) runs on every push: `rules` (RULES.md present), `gate` (first of `make gate|check|test`), then `board`/`auto-merge`. The branch carries the ticket id (`<type>/<ticket-id>…`); CI alone moves a ticket to review or done, the agent never does. The ticket backend of this clone is the private GitHub project (`tk detect` resolves the SSH alias through `ssh -G`).

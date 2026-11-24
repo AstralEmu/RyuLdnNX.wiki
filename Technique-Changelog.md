@@ -243,3 +243,5 @@
 - 2026-11-24: integration test build finds the host Stratosphere stubs again (include paths and C++20 aligned with the unit Makefile).
 
 - 2026-11-24: integration test server readiness requires an idle connection for 1 s (Docker port proxy accepts before the application listens); no sysmodule change.
+
+- 2026-11-24: CI workflow `tk.yml` added; its gate job runs `make test` (no `gate`/`check` target).

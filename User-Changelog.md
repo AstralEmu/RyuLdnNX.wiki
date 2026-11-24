@@ -164,3 +164,5 @@ An automated test now confirms that the messages the sysmodule sends to the Ryuj
 - 2026-11-24: no user-visible change (test build fix).
 
 - 2026-11-24: no user-visible change (test harness fix).
+
+- 2026-11-24: no user-visible change.

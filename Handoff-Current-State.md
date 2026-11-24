@@ -106,3 +106,5 @@
 - 2026-11-24: CI integration-test build fixed (stub include paths); next: follow Tests & Coverage on the PR.
 
 - 2026-11-24: integration flake (86/87 after a server restart) fixed in `tcp_check` / `wait-for-server.sh`, proven 3x 87/87 locally; next: follow Tests & Coverage on the PR (coverage step unverified: gcovr absent locally).
+
+- 2026-11-24: ticket CI `tk.yml` installed; tickets are worked on `<type>/<ticket-id>` branches and CI decides review/done.
