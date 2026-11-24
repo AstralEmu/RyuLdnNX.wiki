@@ -108,3 +108,5 @@
 - 2026-11-24: integration flake (86/87 after a server restart) fixed in `tcp_check` / `wait-for-server.sh`, proven 3x 87/87 locally; next: follow Tests & Coverage on the PR (coverage step unverified: gcovr absent locally).
 
 - 2026-11-24: ticket CI `tk.yml` installed; tickets are worked on `<type>/<ticket-id>` branches and CI decides review/done.
+
+- 2026-11-24: ticket tk-9e6033 (branch fix/tk-9e6033-thread-safety): stub Mutex annotated; next: GUARDED_BY on shared members, then enable -Wthread-safety in the gate.

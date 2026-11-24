@@ -245,3 +245,5 @@
 - 2026-11-24: integration test server readiness requires an idle connection for 1 s (Docker port proxy accepts before the application listens); no sysmodule change.
 
 - 2026-11-24: CI workflow `tk.yml` added; its gate job runs `make test` (no `gate`/`check` target).
+
+- 2026-11-24: `tests/stubs/stratosphere.hpp` `Mutex` annotated for clang `-Wthread-safety`; host tests 12/12 pass.

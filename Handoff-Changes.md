@@ -238,3 +238,5 @@ Byte-level test of every fixed-size outgoing message against the reference encod
 - 2026-11-24: integration readiness check hardened (`tests/integration/integration_tests.cpp` `tcp_check`, `wait-for-server.sh`): a Docker-proxied restarting server accepts then closes the connection for about 0.5 s (probe: `0.3s closed_by_peer`, `0.6s open_idle`), so a connect alone passed too early and one CI run gave 86/87. The connection must now stay open 1 s. Local: 3 consecutive runs 87/87.
 
 - 2026-11-24: added `.github/workflows/tk.yml` (ticket CI: rules, gate, board, auto-merge). No source change.
+
+- 2026-11-24 (tk-9e6033): host stub `os::Mutex` carries clang thread-safety capability attributes (`RYU_TSA`, no-op on other compilers). No `GUARDED_BY` annotation exists in the sources yet, so `-Wthread-safety` reports 0 alerts today; annotating members is the next step.
