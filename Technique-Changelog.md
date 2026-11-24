@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - tk gate checkout with submodules
+
+- The gate builds the test image, which needs `sysmodule/Atmosphere-libs`. No device behaviour change.
+
 ## 2026-11-24 - tk CLI vendored in scripts/
 
 - The ticket CI no longer depends on a tk installed on the runner. No device behaviour change.

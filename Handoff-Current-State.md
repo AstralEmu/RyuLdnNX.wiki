@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-24 (tk-3c54fa, state)** - tk.yml: vendored tk works (start/board/rules green on run 45449563126); gate checkout fixed to fetch submodules, awaiting the new run.
+
 > **2026-11-24 (tk-3c54fa, state)** - tk vendored in scripts/tk and wired in tk.yml on branch chore/vendor-tk; the gist history rewrite is pushed, badge removal from the tree still to do.
 
 > **2026-11-24 (tk-9e6033, state)** - proxy_socket, tcp_client converted; remaining: network/client, p2p_proxy_server/client, upnp_port_mapper, bsd_mitm_service_internal, debug/log.

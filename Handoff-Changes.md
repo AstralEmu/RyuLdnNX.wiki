@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - tk gate job checks out submodules (tk-3c54fa)
+
+- `tk.yml` `gate`: checkout now uses `submodules: recursive` (pinned SHA), like `_build-base.yml`. Proof: run 45449563126, `cd: can't cd to /workspace/sysmodule/Atmosphere-libs/libstratosphere`.
+
 ## 2026-11-24 - tk vendored for CI (tk-3c54fa)
 
 - `scripts/tk`: copy of the tk CLI (stdlib only). `tk.yml`: `start`, `board` and `auto-merge` check the repository out (checkout pinned by SHA, no persisted credentials) and set `TK_BIN` to it; the CI run failed with `tk not on PATH (set TK_BIN)`. Proof: `make workflow-lint` clean.
