@@ -4,6 +4,10 @@
 
 No user-visible change.
 
+## 2026-11-24 - internal change
+
+No user-visible change.
+
 ## 2026-11-24 - internal CI change
 
 No user-visible change.

@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - thread-safety batch 6 (p2p/p2p_proxy_client)
+
+- `p2p_proxy_client.{hpp,cpp}`: `m_socket_fd`, `m_ready`, `m_proxy_config` are `RYU_GUARDED_BY(m_mutex)`; all `std::scoped_lock` became `ryu::ScopedLock`. `Disconnect()` now locks, shuts the socket down, unlocks, joins the receive thread, then locks again to close (no manual Unlock/Lock). `GetProxyConfig()` returns a copy under the lock (it returned a reference to a guarded member). `ReceiveLoop()` reads the descriptor once under the lock. Proof: `-Wthread-safety -Werror=thread-safety` on `p2p_proxy_client.cpp` was 2 errors before the member annotations, empty after; `docker compose run --rm test` passes.
+
 ## 2026-11-24 - thread-safety batch 5 (network/client)
 
 - `client.hpp`: `OpMutex` declared as a clang capability with `acquire_capability`/`release_capability` on `lock()`/`unlock()`. Proof: `-Wthread-safety -Werror=thread-safety` on `client.cpp` was 2 errors, now empty; `docker compose run --rm test` 12/12.

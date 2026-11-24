@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - P2pProxyClient annotated for -Wthread-safety
+
+- `GetProxyConfig()` returns by value (callers use `.field` or `const auto&`, both unchanged). The descriptor is closed only after the receive thread is joined.
+
 ## 2026-11-24 - OpMutex annotated for -Wthread-safety
 
 - Annotations only (no-op on GCC); no behaviour change.
