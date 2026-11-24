@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - thread-safety annotations, batch 3 (tk-9e6033)
+
+- `proxy_socket`: `ryu::ScopedLock`; rx ring, accept ring and socket-option table are `RYU_GUARDED_BY(m_queue_mutex)`, their helpers and the `consume_front` lambda `RYU_REQUIRES(m_queue_mutex)`. Proof: clang `-Wthread-safety -Werror=thread-safety` clean; host tests 12/12.
+
 ## 2026-11-24 - thread-safety annotations, batch 2 (tk-9e6033)
 
 - `proxy_socket_manager`: `ryu::ScopedLock`; socket table and pending ring are `RYU_GUARDED_BY(m_mutex)`, `FindSocketEntry`/`FindAllSocketsByDestination` `RYU_REQUIRES(m_mutex)`. Proof: `clang++ -Wthread-safety -Werror=thread-safety` rc=0.

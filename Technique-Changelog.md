@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - -Wthread-safety on ProxySocket
+
+- clang now checks every access to the receive/accept queues and option table against `m_queue_mutex`. No device behaviour change.
+
 ## 2026-11-24 - -Wthread-safety on ProxySocketManager
 
 - The recursive manager mutex is now checked by clang: unlocked access to the socket table or pending ring fails the clang build. No device behaviour change.
