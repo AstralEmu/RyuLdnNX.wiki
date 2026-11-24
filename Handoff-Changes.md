@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - thread-safety batch 5 (network/client)
+
+- `client.hpp`: `OpMutex` declared as a clang capability with `acquire_capability`/`release_capability` on `lock()`/`unlock()`. Proof: `-Wthread-safety -Werror=thread-safety` on `client.cpp` was 2 errors, now empty; `docker compose run --rm test` 12/12.
+
 ## 2026-11-24 - tk gate job checks out submodules (tk-3c54fa)
 
 - `tk.yml` `gate`: checkout now uses `submodules: recursive` (pinned SHA), like `_build-base.yml`. Proof: run 45449563126, `cd: can't cd to /workspace/sysmodule/Atmosphere-libs/libstratosphere`.

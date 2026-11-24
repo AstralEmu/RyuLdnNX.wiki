@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - OpMutex annotated for -Wthread-safety
+
+- Annotations only (no-op on GCC); no behaviour change.
+
 ## 2026-11-24 - tk gate checkout with submodules
 
 - The gate builds the test image, which needs `sysmodule/Atmosphere-libs`. No device behaviour change.
