@@ -12,10 +12,16 @@ The macros expand to nothing outside clang, so the device build (GCC) is unaffec
 #define RYU_TSA(x)
 ```
 
+### `RYU_CLASS_TSA`
+
+```cpp
+#define RYU_CLASS_TSA(x)
+```
+
 ### `RYU_GUARDED_BY`
 
 ```cpp
-#define RYU_GUARDED_BY(m) RYU_TSA(guarded_by(m))
+#define RYU_GUARDED_BY(m)
 ```
 
 ### `RYU_REQUIRES`
