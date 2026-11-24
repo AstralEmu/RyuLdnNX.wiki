@@ -118,3 +118,5 @@ The host test binaries link as PIE with full RELRO (`-pie -Wl,-z,relro,-z,now` i
 ## Ticket CI (2026-11-24)
 
 `.github/workflows/tk.yml` (from the tk template, installed by `tk align --fix ci`) runs on every push: `rules` (RULES.md present), `gate` (first of `make gate|check|test`), then `board`/`auto-merge`. The branch carries the ticket id (`<type>/<ticket-id>…`); CI alone moves a ticket to review or done, the agent never does. The ticket backend of this clone is the private GitHub project (`tk detect` resolves the SSH alias through `ssh -G`).
+
+The runner has no tk of its own: `scripts/tk` (stdlib-only copy of the tk CLI, no identity or secret inside) is vendored in the repository and the `start`, `board` and `auto-merge` jobs check the repository out and run it through `TK_BIN`. The copy is frozen at the version CI needs: re-sync it by hand only when CI needs a newer tk. Ticket moves through the GitHub App still need its credentials on the runner; without them the bookkeeping jobs warn and exit 0, while `auto-merge` (job token) fails loud.

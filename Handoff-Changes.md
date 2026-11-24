@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - tk vendored for CI (tk-3c54fa)
+
+- `scripts/tk`: copy of the tk CLI (stdlib only). `tk.yml`: `start`, `board` and `auto-merge` check the repository out (checkout pinned by SHA, no persisted credentials) and set `TK_BIN` to it; the CI run failed with `tk not on PATH (set TK_BIN)`. Proof: `make workflow-lint` clean.
+
 ## 2026-11-24 - thread-safety annotations, batch 4 (tk-9e6033)
 
 - `tcp_client`: `ryu::ScopedLock`; `m_recv_buffer` is `RYU_GUARDED_BY(m_locks.recv)`, `m_send_buffer` `RYU_GUARDED_BY(m_locks.send)`, `encode_fixed` `RYU_REQUIRES(m_locks.send)`, `receive_into_buffer` `RYU_REQUIRES(m_locks.recv)`. Move ctor/assign, `connect` and `has_packet_available` now take the locks they were reading under. `disconnect()` no longer resets the reassembly buffer (it raced with a receiver, and locking it would delay the socket close that wakes the receiver); `connect()` resets it under the receive lock. Proof: clang `-Wthread-safety -Werror=thread-safety` clean; host tests 12/12.
