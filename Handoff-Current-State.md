@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-24 (tk-49853d, state)** - clang-tidy host stubs clean at the cause (0 findings outside the owner's `tests/_probe_move.cpp`), host tests pass. Owner decisions recorded: auto-merge always targets `develop`; the tk CI runner gets its credentials as a token on GitHub. Open: runner side (`tk.yml` is a gate file, creating the secret returns 403), see `BLOCKED.md`.
+
 > **2026-11-23 (ticket L12, state)** - conflicts of PR #104 with develop resolved by merge commit `2f8c11d` (tree identical to the branch). `dco-check` job removed from `build.yml` (owner decision). Open: tickets never move by CI because `tk detect` reports `kind: local, enabled: false` (remote host is the SSH alias `github-ethiquema`, owner `AstralEmu` not in tk config owners, no `.github/workflows/tk.yml`).
 
 > **2026-11-23 (ticket L10, state)** - hook fallbacks now tolerate only exit status 1 (`hooks/lib.sh`, `hooks/docs-pre-commit`, `.claude/hooks/block-hook-skip.sh`). Push still waits on: the same idiom in the owner's `hooks/pre-commit`, `Regress-Accept:` trailers for the docs/_bmad deletion and dead symbols, the wiki 403 (`BLOCKED.md`).

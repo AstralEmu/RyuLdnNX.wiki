@@ -1,5 +1,10 @@
 # Changes log
 
+## 2026-11-24 - clang-tidy host stubs: findings fixed at the cause (tk-49853d)
+
+- `tests/stubs/stratosphere.hpp`: `Mutex` wraps one `std::recursive_mutex` with no branch around the lock call (a non-recursive Mutex aborts on relock via a depth counter); `ThreadType` stays a trivially default-constructible struct, its host `std::thread` lives in a side table (`HostThreads()`) joined by `ReclaimHostThread`; the virtual accept hook moved to the non-template `ServerManagerBase`; `operator""_KB/_MB` use `decltype(0ULL)`. `tests/stubs/miniupnpc/miniupnpc.h`: `freeUPNPDevlist` releases through a `unique_ptr`.
+- Proof: `docker compose run --rm tidy-host` reports 0 findings on the stubs and the tests that include them (the only remaining ones are in the owner's untracked `tests/_probe_move.cpp`); `docker compose run --rm test` passes.
+
 ## 2026-11-23 - DCO CI gate removed
 
 - `.github/workflows/build.yml`: job `dco-check` deleted and the `needs`/`if` of `lint` and `base` no longer reference it. Owner decision: a `Signed-off-by` string proves nothing, and the job failing on 196 historical commits skipped clang-tidy and Test & Build on PR #104.

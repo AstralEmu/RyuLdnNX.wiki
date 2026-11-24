@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-11-24 - host test stubs
+
+Internal test-stub change only; no change on the console.
+
 ## 2026-11-23 - CI sign-off check removed
 
 Internal CI change only; no change on the console.

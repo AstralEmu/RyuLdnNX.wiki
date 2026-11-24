@@ -1,5 +1,10 @@
 # Technical changelog
 
+## 2026-11-24 - clang-analyzer BlockInCriticalSection on the stub Mutex
+
+- Cause proved with minimal probes (LLVM 21.1.8 of the lint image): a lock class whose `lock()`/`unlock()` call the mutex under an `if` (the recursive branch) makes the analyzer believe the lock stays held, so any `recv()` after it in a loop is reported; with the call outside any branch there is 0 alert. `std::scoped_lock` vs `ryu::ScopedLock` made no difference. Fix: one `std::recursive_mutex`, non-recursive relock detected by a depth counter.
+- `ThreadType` must keep `{}`-free members to stay trivial like the kernel struct, so the host thread is kept in a side table rather than a `new`ed `std::thread` (`cppcoreguidelines-owning-memory`). A template class cannot declare a virtual (`portability-template-virtual-member-function`): the hook sits in a non-template base.
+
 ## 2026-11-23 - no DCO gate
 
 - The sign-off check re-verified a text line anyone can write, and as a `needs` of `lint` and `base` its failure silenced the real checks (clang-tidy, tests). The real gates are the lint and the tests; `git commit -s` stays a habit, not a CI gate.
