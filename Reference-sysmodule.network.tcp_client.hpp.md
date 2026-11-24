@@ -10,7 +10,7 @@ Architecture+----------------+ +---------------+ +----------------+ | TcpClient 
 
 Thread SafetyTcpClient is NOT thread-safe. If multiple threads need to use the client, external synchronization is required.
 
-Usage Example#include "network/tcp_client.hpp" using namespace ryu_ldn::network; TcpClient client; // Connect to server if (client.connect("ryuldnnx.ddns.net", 30456, 5000) == ClientResult::Success) { // Send initialize message InitializeMessage init{}; client.send_initialize(init); // Receive response PacketId type; uint8_t payload[1024]; size_t payload_size; if (client.receive_packet(type, payload, sizeof(payload), payload_size, 5000) == ClientResult::Success) { // Handle response... } client.disconnect(); }
+Usage Example#include "network/tcp_client.hpp" using namespace ryu_ldn::network; TcpClient client; // Connect to server if (client.connect("ldn.astralemu.com", 30456, 5000) == ClientResult::Success) { // Send initialize message InitializeMessage init{}; client.send_initialize(init); // Receive response PacketId type; uint8_t payload[1024]; size_t payload_size; if (client.receive_packet(type, payload, sizeof(payload), payload_size, 5000) == ClientResult::Success) { // Handle response... } client.disconnect(); }
 
 **See:** socket.hpp for low-level socket operations **See:** protocol/ryu_protocol.hpp for message encoding/decoding **See:** protocol/packet_buffer.hpp for TCP stream reassembly **See:** Epic 2, Story 2.3 for requirements
 

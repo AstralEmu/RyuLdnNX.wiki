@@ -14,6 +14,7 @@ _Generated from the C++ docstrings by `make docs` (Doxygen XML). Grouped by sour
 | network | [`client.hpp`](Reference-sysmodule.network.client.hpp), [`connection_state.hpp`](Reference-sysmodule.network.connection_state.hpp), [`dns_wrap.cpp`](Reference-sysmodule.network.dns_wrap.cpp), [`itcp_client.hpp`](Reference-sysmodule.network.itcp_client.hpp), [`reconnect.hpp`](Reference-sysmodule.network.reconnect.hpp), [`socket.hpp`](Reference-sysmodule.network.socket.hpp), [`tcp_client.hpp`](Reference-sysmodule.network.tcp_client.hpp) |
 | p2p | [`p2p_proxy_client.hpp`](Reference-sysmodule.p2p.p2p_proxy_client.hpp), [`p2p_proxy_server.hpp`](Reference-sysmodule.p2p.p2p_proxy_server.hpp), [`upnp_port_mapper.hpp`](Reference-sysmodule.p2p.upnp_port_mapper.hpp) |
 | protocol | [`packet_buffer.hpp`](Reference-sysmodule.protocol.packet_buffer.hpp), [`types.hpp`](Reference-sysmodule.protocol.types.hpp) |
+| util | [`thread_safety.hpp`](Reference-sysmodule.util.thread_safety.hpp) |
 
 ## overlay
 
