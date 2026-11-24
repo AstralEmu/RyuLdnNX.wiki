@@ -239,3 +239,5 @@
 - 2026-11-24: lint fix: `.clang-tidy` AllowedTypes `(^|::)Out$` for the SF-macro-imposed by-value `sf::Out<SharedPointer<>>`; no behaviour change.
 
 - 2026-11-24: CI pull step scoped to the service each job uses; no code change.
+
+- 2026-11-24: integration test build finds the host Stratosphere stubs again (include paths and C++20 aligned with the unit Makefile).

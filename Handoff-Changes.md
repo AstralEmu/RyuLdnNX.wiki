@@ -232,3 +232,5 @@ Byte-level test of every fixed-size outgoing message against the reference encod
 - 2026-11-24: `.clang-tidy` gets `performance-unnecessary-value-param.AllowedTypes: (^|::)Out$` (libstratosphere `Out<SharedPointer>` is by-value by API, `SetValue` is non-const; the SF macro in `ldn/interfaces/iservice.hpp:49` tripped the check). NOLINT is refused by the pre-commit hook, so a config option is used. Reproduced in CI and locally with `docker compose run --rm lint`; passes after.
 
 - 2026-11-24: `_build-base.yml` pulls `test` / `build` only (bare `docker compose pull` failed: `pull access denied for ryu_ldn_nx-lint`, run on 3da3f24).
+
+- 2026-11-24: `tests/integration/Makefile` builds with `-std=c++20 -I../stubs -isystem ../stubs/system` like `tests/Makefile` (CI step `make COV=1 all` failed on ff22a48: `tcp_client.hpp:77: fatal error: stratosphere.hpp: No such file or directory`). Reproduced and fixed locally: all objects and `run_integration_tests` link.

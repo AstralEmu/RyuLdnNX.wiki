@@ -160,3 +160,5 @@ An automated test now confirms that the messages the sysmodule sends to the Ryuj
 - 2026-11-24: no user-visible change (lint configuration only).
 
 - 2026-11-24: no user-visible change (CI only).
+
+- 2026-11-24: no user-visible change (test build fix).

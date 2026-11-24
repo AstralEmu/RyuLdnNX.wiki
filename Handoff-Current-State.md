@@ -102,3 +102,5 @@
 - 2026-11-24: PR #104 lint red on iservice.hpp:49 reproduced and fixed locally via `.clang-tidy` AllowedTypes; Test & Build runs once lint is green. Ticket-flow (tk alias host / owners / tk.yml) fix still awaits owner go.
 
 - 2026-11-24: lint green on 3da3f24; Tests job failed at `docker compose pull` (lint image is build-only), fixed in `_build-base.yml`; awaiting the next run.
+
+- 2026-11-24: CI integration-test build fixed (stub include paths); next: follow Tests & Coverage on the PR.
