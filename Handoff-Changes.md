@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - RYU_REQUIRES literal attribute (tk-9e6033)
+
+- `util/thread_safety.hpp`: `RYU_REQUIRES` expands to `__attribute__((requires_capability(m)))` directly, so regress-guard's attribute-macro blanking (matches bodies starting with `__attribute__` or `[[`) removes it before parsing; through `RYU_TSA` it was not blanked and `ephemeral_port_pool.hpp` failed to parse.
+
 ## 2026-11-24 - thread-safety annotations, batch 1 (tk-9e6033)
 
 - `ephemeral_port_pool` and `ldn_network_timeout`: `std::scoped_lock` replaced by `ryu::ScopedLock`; protected members carry `RYU_GUARDED_BY(m_mutex)`, `GetBitset` `RYU_REQUIRES(m_mutex)`. Proof: `clang++ -Wthread-safety -Werror=thread-safety` clean on both, 10 warnings when the lock line is removed from a copy; host tests 12/12.

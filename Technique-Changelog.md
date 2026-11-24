@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - attribute macros must expand to a literal attribute
+
+- A repo attribute macro must be defined as `__attribute__`/`[[...]]` itself, not through another macro, or the regress-guard parser sees a syntax error.
+
 ## 2026-11-24 - -Wthread-safety on two more classes
 
 - `ryu::ScopedLock` (util/thread_safety.hpp) now guards `EphemeralPortPool` and `NetworkTimeout`; members are `RYU_GUARDED_BY`, so an unlocked access fails the clang build. No behaviour change on device (macros expand to nothing under GCC).

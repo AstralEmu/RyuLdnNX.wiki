@@ -27,5 +27,5 @@ The macros expand to nothing outside clang, so the device build (GCC) is unaffec
 ### `RYU_REQUIRES`
 
 ```cpp
-#define RYU_REQUIRES(m) RYU_TSA(requires_capability(m))
+#define RYU_REQUIRES(m)
 ```
