@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - thread-safety annotations, batch 1 (tk-9e6033)
+
+- `ephemeral_port_pool` and `ldn_network_timeout`: `std::scoped_lock` replaced by `ryu::ScopedLock`; protected members carry `RYU_GUARDED_BY(m_mutex)`, `GetBitset` `RYU_REQUIRES(m_mutex)`. Proof: `clang++ -Wthread-safety -Werror=thread-safety` clean on both, 10 warnings when the lock line is removed from a copy; host tests 12/12.
+
 ## 2026-11-24 - clang-tidy host stubs: findings fixed at the cause (tk-49853d)
 
 - `tests/stubs/stratosphere.hpp`: `Mutex` wraps one `std::recursive_mutex` with no branch around the lock call (a non-recursive Mutex aborts on relock via a depth counter); `ThreadType` stays a trivially default-constructible struct, its host `std::thread` lives in a side table (`HostThreads()`) joined by `ReclaimHostThread`; the virtual accept hook moved to the non-template `ServerManagerBase`; `operator""_KB/_MB` use `decltype(0ULL)`. `tests/stubs/miniupnpc/miniupnpc.h`: `freeUPNPDevlist` releases through a `unique_ptr`.

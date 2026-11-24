@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - -Wthread-safety on two more classes
+
+- `ryu::ScopedLock` (util/thread_safety.hpp) now guards `EphemeralPortPool` and `NetworkTimeout`; members are `RYU_GUARDED_BY`, so an unlocked access fails the clang build. No behaviour change on device (macros expand to nothing under GCC).
+
 ## 2026-11-24 - clang-analyzer BlockInCriticalSection on the stub Mutex
 
 - Cause proved with minimal probes (LLVM 21.1.8 of the lint image): a lock class whose `lock()`/`unlock()` call the mutex under an `if` (the recursive branch) makes the analyzer believe the lock stays held, so any `recv()` after it in a loop is reported; with the call outside any branch there is 0 alert. `std::scoped_lock` vs `ryu::ScopedLock` made no difference. Fix: one `std::recursive_mutex`, non-recursive relock detected by a depth counter.
