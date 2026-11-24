@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - -Wthread-safety on ProxySocketManager
+
+- The recursive manager mutex is now checked by clang: unlocked access to the socket table or pending ring fails the clang build. No device behaviour change.
+
 ## 2026-11-24 - attribute macros must expand to a literal attribute
 
 - A repo attribute macro must be defined as `__attribute__`/`[[...]]` itself, not through another macro, or the regress-guard parser sees a syntax error.

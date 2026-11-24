@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-24 (tk-9e6033, state)** - proxy_socket_manager converted; remaining: p2p_proxy_server/client, upnp_port_mapper, bsd_mitm_service_internal, proxy_socket, debug/log, tcp_client, network/client.
+
 > **2026-11-24 (tk-9e6033, state)** - regress-guard push refusal on ephemeral_port_pool.hpp traced to RYU_REQUIRES defined through RYU_TSA; now literal.
 
 > **2026-11-24 (tk-9e6033, state)** - thread-safety conversion: node mapper, ephemeral port pool, network timeout done; remaining mutex headers: p2p_proxy_server/client, upnp_port_mapper, bsd_mitm_service_internal, proxy_socket, proxy_socket_manager, debug/log, tcp_client, network/client.
