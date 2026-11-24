@@ -249,3 +249,5 @@
 - 2026-11-24: `tests/stubs/stratosphere.hpp` `Mutex` annotated for clang `-Wthread-safety`; host tests 12/12 pass.
 
 - 2026-11-24: thread-safety annotations pilot (`util/thread_safety.hpp`, `ryu::ScopedLock`); std::scoped_lock is unannotated so guarded members must use ScopedLock. Next classes follow the ldn_node_mapper pattern.
+
+- 2026-11-24 tk-9e6033: thread_safety.hpp uses  (tidy concise-preprocessor-directives); no behaviour change.

@@ -170,3 +170,5 @@ An automated test now confirms that the messages the sysmodule sends to the Ryuj
 - 2026-11-24: no user-visible change.
 
 - 2026-11-24: no user-visible change.
+
+- 2026-11-24: no user-visible change.
