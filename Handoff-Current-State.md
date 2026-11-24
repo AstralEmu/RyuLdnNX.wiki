@@ -104,3 +104,5 @@
 - 2026-11-24: lint green on 3da3f24; Tests job failed at `docker compose pull` (lint image is build-only), fixed in `_build-base.yml`; awaiting the next run.
 
 - 2026-11-24: CI integration-test build fixed (stub include paths); next: follow Tests & Coverage on the PR.
+
+- 2026-11-24: integration flake (86/87 after a server restart) fixed in `tcp_check` / `wait-for-server.sh`, proven 3x 87/87 locally; next: follow Tests & Coverage on the PR (coverage step unverified: gcovr absent locally).

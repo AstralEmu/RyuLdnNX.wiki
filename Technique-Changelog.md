@@ -241,3 +241,5 @@
 - 2026-11-24: CI pull step scoped to the service each job uses; no code change.
 
 - 2026-11-24: integration test build finds the host Stratosphere stubs again (include paths and C++20 aligned with the unit Makefile).
+
+- 2026-11-24: integration test server readiness requires an idle connection for 1 s (Docker port proxy accepts before the application listens); no sysmodule change.
