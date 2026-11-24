@@ -110,3 +110,5 @@
 - 2026-11-24: ticket CI `tk.yml` installed; tickets are worked on `<type>/<ticket-id>` branches and CI decides review/done.
 
 - 2026-11-24: ticket tk-9e6033 (branch fix/tk-9e6033-thread-safety): stub Mutex annotated; next: GUARDED_BY on shared members, then enable -Wthread-safety in the gate.
+
+- tk-9e6033 in progress: -Wthread-safety pilot done on ldn_node_mapper; remaining 16 mutex-holding headers to convert with ryu::ScopedLock + RYU_GUARDED_BY.

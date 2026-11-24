@@ -240,3 +240,5 @@ Byte-level test of every fixed-size outgoing message against the reference encod
 - 2026-11-24: added `.github/workflows/tk.yml` (ticket CI: rules, gate, board, auto-merge). No source change.
 
 - 2026-11-24 (tk-9e6033): host stub `os::Mutex` carries clang thread-safety capability attributes (`RYU_TSA`, no-op on other compilers). No `GUARDED_BY` annotation exists in the sources yet, so `-Wthread-safety` reports 0 alerts today; annotating members is the next step.
+
+- 2026-11-24 tk-9e6033: `sysmodule/source/util/thread_safety.hpp` (RYU_GUARDED_BY/RYU_REQUIRES, annotated `ryu::ScopedLock`, no-ops outside clang); stub SdkMutex annotated; pilot `ldn_node_mapper` (`m_nodes` guarded). Proof: clang++ -Wthread-safety clean on ldn_node_mapper.cpp, 2 warnings when a lock is removed, host tests exit 0.
