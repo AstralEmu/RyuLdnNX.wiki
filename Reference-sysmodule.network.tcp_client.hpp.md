@@ -570,7 +570,11 @@ Maps low-level socket errors to appropriate client-level results. WouldBlock is 
 
 ## struct `ryu_ldn::network::TcpClient::Locks`
 
-The per-object locks, which are identity and never move.
+(zero-initialized, LINT-22)
+
+Buffer for encoding outgoing packets
+
+The per-object locks, which are identity and never move
 
 A lock protects the state of the object that owns it; it carries no value of its own, so it is neither copied nor moved. TcpClient's move assignment leaves the target's locks alone and assigns the rest.
 

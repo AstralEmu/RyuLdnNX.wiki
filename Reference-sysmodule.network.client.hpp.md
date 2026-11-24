@@ -521,44 +521,6 @@ Sends a packet that has already been encoded. Used by P2P components to forward 
 
 **Returns:** ClientOpResult indicating success or failure
 
-## class `ryu_ldn::network::RyuLdnClient::OpMutex`
-
-Serializes connect(), disconnect() and update(). Non-recursive: the send_*() methods and getters never take it (HandleServerPacket calls send_ping_response() from inside update()). Callbacks run under this lock and must not call connect(), disconnect() or update(). Lock order: g_active_service_mutex > m_op_mutex > m_shared_mutex > leaf. Not touched by move construction/assignment.
-
-### `OpMutex`
-
-```cpp
-OpMutex()=default
-```
-
-### `OpMutex`
-
-```cpp
-OpMutex(OpMutex &&)=delete
-```
-
-### `operator=`
-
-```cpp
-OpMutex & operator=(OpMutex &&)=delete
-```
-
-### `lock`
-
-```cpp
-void lock()
-```
-
-Acquire the lock.
-
-### `unlock`
-
-```cpp
-void unlock()
-```
-
-Release the lock.
-
 ## struct `ryu_ldn::network::RyuLdnClientConfig`
 
 Configuration for RyuLdnClient.

@@ -206,7 +206,7 @@ Check if proxy is ready.
 ### `GetProxyConfig`
 
 ```cpp
-const ryu_ldn::protocol::ProxyConfig & GetProxyConfig() const
+ryu_ldn::protocol::ProxyConfig GetProxyConfig() const
 ```
 
 Get the received ProxyConfig.
