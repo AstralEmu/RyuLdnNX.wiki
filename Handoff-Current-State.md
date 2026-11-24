@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-24 (tk-9e6033, state)** - proxy_socket, tcp_client converted; remaining: network/client, p2p_proxy_server/client, upnp_port_mapper, bsd_mitm_service_internal, debug/log.
+
 > **2026-11-24 (tk-9e6033, state)** - proxy_socket converted; remaining: p2p_proxy_server/client, upnp_port_mapper, bsd_mitm_service_internal, debug/log, tcp_client, network/client.
 
 > **2026-11-24 (tk-9e6033, state)** - proxy_socket_manager converted; remaining: p2p_proxy_server/client, upnp_port_mapper, bsd_mitm_service_internal, proxy_socket, debug/log, tcp_client, network/client.

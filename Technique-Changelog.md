@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-24 - -Wthread-safety on TcpClient
+
+- clang checks both buffers against their lock. The unlocked reset in `disconnect()` was a real race with `receive_packet`; the reset now lives in `connect()`.
+
 ## 2026-11-24 - -Wthread-safety on ProxySocket
 
 - clang now checks every access to the receive/accept queues and option table against `m_queue_mutex`. No device behaviour change.

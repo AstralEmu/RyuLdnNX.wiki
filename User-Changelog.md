@@ -8,6 +8,10 @@ No user-visible change.
 
 No user-visible change.
 
+## 2026-11-24 - internal annotations
+
+No user-visible change.
+
 ## 2026-11-24 - internal macro
 
 No user-visible change.

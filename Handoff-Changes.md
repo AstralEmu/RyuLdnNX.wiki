@@ -1,5 +1,9 @@
 # Changes log
 
+## 2026-11-24 - thread-safety annotations, batch 4 (tk-9e6033)
+
+- `tcp_client`: `ryu::ScopedLock`; `m_recv_buffer` is `RYU_GUARDED_BY(m_locks.recv)`, `m_send_buffer` `RYU_GUARDED_BY(m_locks.send)`, `encode_fixed` `RYU_REQUIRES(m_locks.send)`, `receive_into_buffer` `RYU_REQUIRES(m_locks.recv)`. Move ctor/assign, `connect` and `has_packet_available` now take the locks they were reading under. `disconnect()` no longer resets the reassembly buffer (it raced with a receiver, and locking it would delay the socket close that wakes the receiver); `connect()` resets it under the receive lock. Proof: clang `-Wthread-safety -Werror=thread-safety` clean; host tests 12/12.
+
 ## 2026-11-24 - thread-safety annotations, batch 3 (tk-9e6033)
 
 - `proxy_socket`: `ryu::ScopedLock`; rx ring, accept ring and socket-option table are `RYU_GUARDED_BY(m_queue_mutex)`, their helpers and the `consume_front` lambda `RYU_REQUIRES(m_queue_mutex)`. Proof: clang `-Wthread-safety -Werror=thread-safety` clean; host tests 12/12.
