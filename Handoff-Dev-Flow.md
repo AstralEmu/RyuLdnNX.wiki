@@ -47,6 +47,8 @@ A commit touching the flow files (`Makefile`, `hooks/`, `.github/workflows/`, `s
 | `issue-automation.yml`, `game-hub-manager.yml` | issues, pushes | deterministic scripted triage (no AI) |
 | `workflow-lint.yml` | PR touching workflows | `actionlint` |
 
+The ticket workflow (`tk.yml`) runs on the hosted runner without a tk CLI on PATH. It reads tk from the repository itself: `tk align --fix tk` vendors `.tk/bin/tk` and `.tk/tk/gate.py` (tool-owned, never judged by the gate), and the `start`, `board` and `auto-merge` jobs check the repo out first and resolve `TK="${TK_BIN:-${GITHUB_WORKSPACE:-.}/.tk/bin/tk}"`. Vendoring tk is what removes the former `tk not on PATH (set TK_BIN)` failure; the remaining requirement is the repository setting "Allow GitHub Actions to create and approve pull requests", which the auto-merge step needs to open the PR.
+
 All third-party actions are pinned by commit SHA (Dependabot keeps them current). Workflow tokens default to read-only; each job elevates only what it needs. Untrusted values (labels, issue text, inputs) reach shell steps through `env:` only, never through `${{ }}` interpolation inside `run:`.
 
 ## Agent guards (`.claude/`)
