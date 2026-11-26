@@ -1,5 +1,12 @@
 # Changes log
 
+## 2026-11-26 - stub Mutex: one pthread mutex instead of two std::mutex behind a branch
+
+- `tests/stubs/stratosphere.hpp`: `ams::os::Mutex` now owns a single `pthread_mutex_t` whose recursion attribute is fixed at construction (`PTHREAD_MUTEX_RECURSIVE` or default), like the device's single mutex. `lock`/`try_lock`/`unlock` call one pthread function each; the `g_host_before_*` test hooks are unchanged. `SdkMutex` untouched.
+- Why: with two `std::mutex` objects selected by a runtime branch, `clang --analyze` lost the lock/unlock pairing and reported `unix.BlockInCriticalSection` on `recv` in `P2pProxyClient::ReceiveLoop` (`p2p_proxy_client.cpp:631`), far outside the block that held the lock. Reproduced in isolation: the branching wrapper warns, the single-mutex wrapper does not.
+- Proof: analyzer output on `p2p_proxy_client.cpp` was 1 warning before, empty after; `-Wthread-safety -Werror=thread-safety` on the p2p client, p2p server and bsd service: empty; `docker compose run --rm test` exit 0 (bsd 95/95, main 12/12).
+- Sweep: all 31 `.cpp` under `sysmodule/source` compile host-side and emit no `-Wthread-safety` diagnostic.
+
 ## 2026-11-24 - thread-safety batch 6 (p2p/p2p_proxy_client)
 
 - `p2p_proxy_client.{hpp,cpp}`: `m_socket_fd`, `m_ready`, `m_proxy_config` are `RYU_GUARDED_BY(m_mutex)`; all `std::scoped_lock` became `ryu::ScopedLock`. `Disconnect()` now locks, shuts the socket down, unlocks, joins the receive thread, then locks again to close (no manual Unlock/Lock). `GetProxyConfig()` returns a copy under the lock (it returned a reference to a guarded member). `ReceiveLoop()` reads the descriptor once under the lock. Proof: `-Wthread-safety -Werror=thread-safety` on `p2p_proxy_client.cpp` was 2 errors before the member annotations, empty after; `docker compose run --rm test` passes.

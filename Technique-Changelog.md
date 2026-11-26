@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-11-26 - host Mutex stub modelled like the device
+
+- One backing mutex with a recursion attribute, so the analyzer sees one pthread lock/unlock pair. The stub is closer to `os::Mutex` (one object, a recursion flag) than the previous two-object dispatch.
+
 ## 2026-11-24 - P2pProxyClient annotated for -Wthread-safety
 
 - `GetProxyConfig()` returns by value (callers use `.field` or `const auto&`, both unchanged). The descriptor is closed only after the receive thread is joined.
