@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-11-26 (tk-9e6033, state)** - ldn:u shared state fully annotated: 11 members `RYU_GUARDED_BY(m_shared_mutex)`, 7 methods `RYU_REQUIRES(m_shared_mutex)`, 17 locks converted to `ryu::ScopedLock`, 13 previously unguarded accesses now locked (`Scan`, `Connect`, `Disconnect`, `Reject`, `SetAdvertiseData`, `SetStationAcceptPolicy`, `CreateNetwork`, `DestroyNetwork`, `CloseAccessPoint`, `OnInactivityTimeout`). Sweep 31/31 .cpp clean under `-Wthread-safety -Werror=thread-safety`, analyzer clean, build/test/lint/style exit 0. Open: tk CI alignment and the auto-merge 403 (owner); see BLOCKED.md.
+
 > **2026-11-26 (tk-9e6033, state)** - -Wthread-safety sweep complete: all 31 `sysmodule/source` .cpp compile host-side with no diagnostic; clang analyzer clean on the p2p client, p2p server, network/client and proxy_socket_manager. The stub Mutex now backs onto one pthread mutex (fixed the last BlockInCriticalSection false positive). Open: tk CI alignment (`.github/workflows/tk.yml` lacks the lint/test/audit/e2e jobs; `tk align` asks for a hand merge) and the auto-merge 403; see BLOCKED.md.
 
 > **2026-11-24 (tk-9e6033, state)** - network/client and p2p_proxy_client converted; p2p_proxy_server, upnp_port_mapper and debug/log already clean under clang; remaining: bsd_mitm_service_internal (header only, check via an including .cpp).

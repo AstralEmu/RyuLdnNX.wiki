@@ -2,6 +2,10 @@
 
 ## 2026-11-26 - internal change
 
+## 2026-11-26 - internal change
+
+No user-visible change.
+
 No user-visible change.
 
 ## 2026-11-24 - internal change

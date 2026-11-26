@@ -2,6 +2,13 @@
 
 ## 2026-11-26 - stub Mutex: one pthread mutex instead of two std::mutex behind a branch
 
+## 2026-11-26 - ldn:u shared state: compiler-checked, and 13 accesses that bypassed the lock
+
+- `sysmodule/source/ldn/ldn_icommunication.hpp`: 11 shared members (`m_network_info`, `m_network_connected`, `m_scan_results`, `m_scan_result_count`, `m_ipv4_address`, `m_subnet_mask`, `m_prev_node_connected`, `m_proxy_config`) carry `RYU_GUARDED_BY(m_shared_mutex)`; the seven `Handle*Packet` handlers and `FindLocalNodeId()` carry `RYU_REQUIRES(m_shared_mutex)`, because they run under the lock that `HandleServerPacket` takes.
+- `ldn_icommunication.cpp`: the 17 existing `std::scoped_lock` sites became `ryu::ScopedLock`, and the 13 places that read or wrote shared state with no lock at all now take it: `OnInactivityTimeout`, the `Scan` reset and result copy, `CloseAccessPoint`, `DestroyNetwork`, `CreateNetwork`, `Connect`, `SetAdvertiseData`, `SetStationAcceptPolicy`, `Disconnect`, `Reject`.
+- Why: once the members were annotated, `-Wthread-safety` reported 97 sites. 84 were the lock being invisible to the compiler (`std::scoped_lock` and an unannotated call graph); 13 were genuine unguarded accesses to state the receive thread writes. Each new lock is a short scope around the shared state only — sends, event waits and `m_inactivity_timeout` stay outside, so the documented order `g_active_service_mutex > RyuLdnClient::m_op_mutex > m_shared_mutex > leaf` holds and the non-recursive `os::SdkMutex` is never re-taken.
+- Proof: `clang++ -Wthread-safety -Werror=thread-safety` over all 31 `sysmodule/source/**/*.cpp`: 0 diagnostics; `clang --analyze` on `ldn_icommunication.cpp`: 0 warnings; `docker compose run --rm build` OK (device devkitA64), `test` 0, `lint` 0, `style` 0.
+
 - `tests/stubs/stratosphere.hpp`: `ams::os::Mutex` now owns a single `pthread_mutex_t` whose recursion attribute is fixed at construction (`PTHREAD_MUTEX_RECURSIVE` or default), like the device's single mutex. `lock`/`try_lock`/`unlock` call one pthread function each; the `g_host_before_*` test hooks are unchanged. `SdkMutex` untouched.
 - Why: with two `std::mutex` objects selected by a runtime branch, `clang --analyze` lost the lock/unlock pairing and reported `unix.BlockInCriticalSection` on `recv` in `P2pProxyClient::ReceiveLoop` (`p2p_proxy_client.cpp:631`), far outside the block that held the lock. Reproduced in isolation: the branching wrapper warns, the single-mutex wrapper does not.
 - Proof: analyzer output on `p2p_proxy_client.cpp` was 1 warning before, empty after; `-Wthread-safety -Werror=thread-safety` on the p2p client, p2p server and bsd service: empty; `docker compose run --rm test` exit 0 (bsd 95/95, main 12/12).

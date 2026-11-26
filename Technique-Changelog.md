@@ -2,6 +2,10 @@
 
 ## 2026-11-26 - host Mutex stub modelled like the device
 
+## 2026-11-26 - ldn:u shared state guarded by the compiler
+
+- `-Wthread-safety` now covers the whole LDN service: `m_shared_mutex` guards 11 members, the packet handlers declare the requirement instead of relying on a lock the compiler could not see. A future access without the lock fails the host check.
+
 - One backing mutex with a recursion attribute, so the analyzer sees one pthread lock/unlock pair. The stub is closer to `os::Mutex` (one object, a recursion flag) than the previous two-object dispatch.
 
 ## 2026-11-24 - P2pProxyClient annotated for -Wthread-safety
