@@ -1,5 +1,9 @@
 # Technical changelog
 
+## 2026-12-03 - gate lint targets
+
+- New `make gate-lint-c` / `gate-lint-c++`; shellcheck clean.
+
 ## 2026-12-03 - vendored tk refreshed
 
 - The CI copy of tk matches the current CLI.

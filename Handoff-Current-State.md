@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-12-03 (tk-1fccc6, state)** - `tk gate --only lint`: lint/shell, lint/c, lint/c++ ok; format/python, lint/python (owner-only files) and types/python (submodule) fail. Branch `chore/tk-1fccc6-ci-align`.
+
 > **2026-12-03 (tk-1fccc6, state)** - `.tk/bin/tk` refreshed. Open: `ci` alignment (BLOCKED.md T9), auto-merge (T11), owner mandate for read-only `gh` calls.
 
 > **2026-11-26 (tk-9e6033, state)** - The ticket workflow now carries its own tk: `.tk/bin/tk` + `.tk/tk/gate.py` are versioned, `start`/`board`/`auto-merge` check the repo out and resolve `TK="${TK_BIN:-${GITHUB_WORKSPACE:-.}/.tk/bin/tk}"`, so the former `tk not on PATH` failure is gone (actions checkout + path proven by actionlint exit 0). Still open on the owner side: the repository setting "Allow GitHub Actions to create and approve pull requests" for the auto-merge step, and the full `ci` alignment (the template wants `gate-tests-c`/`gate-tests-c++` Makefile targets, 26 mypy errors cleared, a coverage threshold decision). see BLOCKED.md.

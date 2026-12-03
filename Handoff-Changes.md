@@ -1,5 +1,11 @@
 # Changes log
 
+## 2026-12-03 - tk gate lint: shell, C and C++ stages green
+
+- `Makefile`: `gate-lint-c` (cppcheck) and `gate-lint-c++` (cppcheck + clang-tidy). `tidy-host` is not wired: it already reports findings in the test stubs.
+- Shell scripts cleared of shellcheck findings; four Python scripts formatted and ruff-clean.
+- Still red: format/lint on the owner-only Python files, mypy in the `tests/ldn-server` submodule.
+
 ## 2026-12-03 - vendored tk refreshed, member count corrected
 
 - `.tk/bin/tk` rewritten by `tk align --fix tk` (owner order); `tk align` now reports only `ci` as missing.
