@@ -1,10 +1,15 @@
 # Changes log
 
+## 2026-12-03 - vendored tk refreshed, member count corrected
+
+- `.tk/bin/tk` rewritten by `tk align --fix tk` (owner order); `tk align` now reports only `ci` as missing.
+- Correction: the ldn:u entry of 2026-11-26 annotates 8 members, not 11. `Finalize()` and the destructor still `memset` `m_network_info` without the lock, which clang does not flag.
+
 ## 2026-11-26 - stub Mutex: one pthread mutex instead of two std::mutex behind a branch
 
 ## 2026-11-26 - ldn:u shared state: compiler-checked, and 13 accesses that bypassed the lock
 
-- `sysmodule/source/ldn/ldn_icommunication.hpp`: 11 shared members (`m_network_info`, `m_network_connected`, `m_scan_results`, `m_scan_result_count`, `m_ipv4_address`, `m_subnet_mask`, `m_prev_node_connected`, `m_proxy_config`) carry `RYU_GUARDED_BY(m_shared_mutex)`; the seven `Handle*Packet` handlers and `FindLocalNodeId()` carry `RYU_REQUIRES(m_shared_mutex)`, because they run under the lock that `HandleServerPacket` takes.
+- `sysmodule/source/ldn/ldn_icommunication.hpp`: 8 shared members (`m_network_info`, `m_network_connected`, `m_scan_results`, `m_scan_result_count`, `m_ipv4_address`, `m_subnet_mask`, `m_prev_node_connected`, `m_proxy_config`) carry `RYU_GUARDED_BY(m_shared_mutex)`; the seven `Handle*Packet` handlers and `FindLocalNodeId()` carry `RYU_REQUIRES(m_shared_mutex)`, because they run under the lock that `HandleServerPacket` takes.
 - `ldn_icommunication.cpp`: the 17 existing `std::scoped_lock` sites became `ryu::ScopedLock`, and the 13 places that read or wrote shared state with no lock at all now take it: `OnInactivityTimeout`, the `Scan` reset and result copy, `CloseAccessPoint`, `DestroyNetwork`, `CreateNetwork`, `Connect`, `SetAdvertiseData`, `SetStationAcceptPolicy`, `Disconnect`, `Reject`.
 - Why: once the members were annotated, `-Wthread-safety` reported 97 sites. 84 were the lock being invisible to the compiler (`std::scoped_lock` and an unannotated call graph); 13 were genuine unguarded accesses to state the receive thread writes. Each new lock is a short scope around the shared state only — sends, event waits and `m_inactivity_timeout` stay outside, so the documented order `g_active_service_mutex > RyuLdnClient::m_op_mutex > m_shared_mutex > leaf` holds and the non-recursive `os::SdkMutex` is never re-taken.
 - Proof: `clang++ -Wthread-safety -Werror=thread-safety` over all 31 `sysmodule/source/**/*.cpp`: 0 diagnostics; `clang --analyze` on `ldn_icommunication.cpp`: 0 warnings; `docker compose run --rm build` OK (device devkitA64), `test` 0, `lint` 0, `style` 0.

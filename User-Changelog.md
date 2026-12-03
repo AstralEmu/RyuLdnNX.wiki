@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-12-03 - internal CI change
+
+No user-visible change.
+
 ## 2026-11-26 - internal change
 
 ## 2026-11-26 - internal change
