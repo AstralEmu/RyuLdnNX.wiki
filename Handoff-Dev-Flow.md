@@ -147,3 +147,7 @@ The runner has no tk of its own: `scripts/tk` (stdlib-only copy of the tk CLI, n
 ## Ticket CI on the current template (2026-12-19)
 
 `.github/workflows/tk.yml` is the current template (merged by hand; `tk align --fix ci` never overwrites a differing file): jobs `rules`, `lint`, `test`, `audit`, `e2e` (`tk gate --only <category>`), `start`, `board` (needs `[rules, lint, test, audit, e2e]`, `TK_JOBS` names the five results) and `auto-merge` (needs the five, off unless `vars.TK_AUTO_MERGE == 'true'`). The gate jobs run with `contents: read` and the repository's own tk resolved as `TK="${TK_BIN:-${GITHUB_WORKSPACE:-.}/.tk/bin/tk}"`; `actions/checkout@v7` fetches `fetch-depth: 0`. The writing `auto-merge` job runs the `.tk` of the base branch `flow` (fetched and archived, `TK_BIN` ignored), never the branch's copy.
+
+## tk test job checks out submodules (2026-12-19)
+
+The `test` job of `.github/workflows/tk.yml` uses `actions/checkout@v7` with `submodules: recursive`. `gate-tests` builds `tests/integration/docker-compose.yml` through `tests/integration/prepare-compose.sh`, which reads `tests/ldn-server/docker-compose.yml`: without submodules the gate fails at that step ("submodule docker-compose not found ... Did you clone with --recurse-submodules?", CI run 50535838578). The `lint`/`audit`/`e2e` jobs do not need it.
