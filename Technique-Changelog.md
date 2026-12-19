@@ -1,5 +1,13 @@
 # Technical changelog
 
+## 2026-12-19 - tk gate wired on the C++ toolchain
+
+- `Makefile` targets `gate-format`, `gate-lint`, `gate-types`, `gate-tests{,-c,-c++}`, `gate-security`, `gate-audit`: the generic Python stages (ruff, mypy, pytest, bandit) no longer judge this C++ repository's owner-only tooling or submodules.
+- Coverage threshold: 100% per file (`check-coverage.py --min 100`) and surface 100% (`check-coverage-surface.py --min 100`) over the unit + integration suites, raised from the old 80% gate; a line the unit tests cannot reach must be covered by the integration tests.
+- Workflow `tk.yml` = current template (jobs rules/lint/test/audit/e2e/start/board/auto-merge, `.tk` from the repo, `contents: read` for gates, auto-merge on `vars.TK_AUTO_MERGE` with the flow branch's tk).
+- Project-owned fix of pre-existing C++ formatting: `scripts/style.py` predefines the `RYU_TSA`/`RYU_CLASS_TSA`/`RYU_GUARDED_BY`/`RYU_REQUIRES` macros for Doxygen (same mechanism as `__attribute__(x)=`, no rule removed); `thread_safety.hpp` documents the macros + `ScopedLock`/`m_mutex`; `tests/stubs/stratosphere.hpp` documents `ams::os::Mutex`; `make style-fix` (clang-format 21) over the annotation files; `make style` exit 0.
+- Coverage 100%: missing lines covered by targeted tests (`socket_tests.cpp` fcntl injection, `tcp_client_tests.cpp` `--wrap=setsockopt`, `p2p_proxy_server_real_tests.cpp` session without socket); ldn_icommunication.cpp initializer on one line; `make gate-tests` exit 0, 45/45 files at 100%, surface 100%.
+
 ## 2026-12-03 - gate lint targets
 
 - New `make gate-lint-c` / `gate-lint-c++`; shellcheck clean.

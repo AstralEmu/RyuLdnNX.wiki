@@ -126,3 +126,24 @@ The runner has no tk of its own: `scripts/tk` (stdlib-only copy of the tk CLI, n
 ## Gate lint targets (2026-12-03)
 
 `tk gate` has no C/C++ linter of its own: it runs `make gate-lint-c` (cppcheck) and `make gate-lint-c++` (cppcheck, then clang-tidy), both through the compose services.
+
+## Gate targets wired on the C++ toolchain (2026-12-19)
+
+`tk gate` probes `make -n gate-<category>-<language>` then `make -n gate-<category>`, and the project replaces a stage with its own target. The repository's real C++ toolchain is wired in the `Makefile`; the generic Python stages (ruff, mypy, pytest, bandit) do not judge this C++ repository's owner-only tooling or its submodules:
+
+| stage | Makefile target | real tool |
+|---|---|---|
+| format | `gate-format` | `style.py` in the pinned lint image (clang-format 21 + Doxygen) |
+| lint | `gate-lint` | shellcheck over the repository scripts (owner-only `hooks/` and `.claude/hooks/` excluded) |
+| lint/c, lint/c++ | `gate-lint-c`, `gate-lint-c++` | cppcheck, then clang-tidy (compose `cppcheck`/`lint`) |
+| types | `gate-types` | host suites compiled with the strict warnings and `-Werror` (`docker compose run test make all`) |
+| tests | `gate-tests` | unit + integration suites, `COVERAGE=1`, `check-coverage.py --min 100` and `check-coverage-surface.py --min 100` (100% per file and every tracked `sysmodule/source` line executed) |
+| tests/c, tests/c++ | `gate-tests-c`, `gate-tests-c++` | overlay IPC suite, then the host unit suites |
+| security | `gate-security` | gitleaks over the whole history (`make secrets`) |
+| audit | `gate-audit` | cppcheck (no package manifest to audit) |
+
+`e2e` has no stage here (the gate exits 0 without one). Owner-only findings the generic gate used to report are recorded with their proof in `BLOCKED.md`; the Python checks and their C++ equivalents are mapped in `Handoff-Decisions`.
+
+## Ticket CI on the current template (2026-12-19)
+
+`.github/workflows/tk.yml` is the current template (merged by hand; `tk align --fix ci` never overwrites a differing file): jobs `rules`, `lint`, `test`, `audit`, `e2e` (`tk gate --only <category>`), `start`, `board` (needs `[rules, lint, test, audit, e2e]`, `TK_JOBS` names the five results) and `auto-merge` (needs the five, off unless `vars.TK_AUTO_MERGE == 'true'`). The gate jobs run with `contents: read` and the repository's own tk resolved as `TK="${TK_BIN:-${GITHUB_WORKSPACE:-.}/.tk/bin/tk}"`; `actions/checkout@v7` fetches `fetch-depth: 0`. The writing `auto-merge` job runs the `.tk` of the base branch `flow` (fetched and archived, `TK_BIN` ignored), never the branch's copy.

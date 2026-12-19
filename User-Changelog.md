@@ -1,5 +1,9 @@
 # User changelog
 
+## 2026-12-19 - internal CI change
+
+No user-visible change. The code-category CI (tk) now runs the repository's real C++ gate at 100% coverage.
+
 ## 2026-12-03 - internal build tooling change
 
 No user-visible change.

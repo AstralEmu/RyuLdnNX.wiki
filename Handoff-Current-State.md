@@ -1,5 +1,7 @@
 # Handoff — Current state
 
+> **2026-12-19 (K-0095, state)** - tk alignment complete: `tk align` -> `{"aligned": true, "missing": []}` (workflow tk.yml = current template: rules/lint/test/audit/e2e/start/board/auto-merge; .tk vendored and refreshed); Makefile gate targets wired on the real C++ toolchain: `gate-format` (style.py), `gate-lint` (shellcheck), `gate-lint-c`/`gate-lint-c++` (cppcheck/clang-tidy), `gate-types` (-Werror build), `gate-tests` (unit + integration, COVERAGE=1, 100% per-file + surface; 45/45 files covered; socket/tcp_client/p2p tests added; C++ format fixed with Doxygen PREDEFINED RYU_*), `gate-tests-c` (overlay suite), `gate-tests-c++` (host suites), `gate-security` (gitleaks), `gate-audit` (cppcheck); e2e no stage. Owner-only/submodule findings the generic Python stages reported are in BLOCKED.md; mapping in Handoff-Decisions.
+
 > **2026-12-03 (tk-1fccc6, state)** - `tk gate --only lint`: lint/shell, lint/c, lint/c++ ok; format/python, lint/python (owner-only files) and types/python (submodule) fail. Branch `chore/tk-1fccc6-ci-align`.
 
 > **2026-12-03 (tk-1fccc6, state)** - `.tk/bin/tk` refreshed. Open: `ci` alignment (BLOCKED.md T9), auto-merge (T11), owner mandate for read-only `gh` calls.

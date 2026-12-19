@@ -129,3 +129,7 @@ Recorded late: the previous session did not note them; recovered from the sessio
 - `std::move` of `sf::CopyHandle` in `bsd_mitm_service.cpp:749`: fix the stub (`tests/stubs/stratosphere.hpp`), making its CopyHandle non-copyable like the real one. The owner authorises that edit of the stub.
 - 3 CodeQL alerts on `sysmodule/source`: fix them if and only if the RyuLDN protocol stays compatible (the server is not under our control, so wire compatibility is mandatory); verify carefully; where no behaviour-preserving fix exists, skipping is accepted.
 - Push: the PR (#104) is already open. Push once the work is finished, then wire onto the GitHub gates and follow them.
+
+## tk gate wiring (2026-12-19)
+
+The tk gate targets the repository's real C++ toolchain, not the generic Python stages: `gate-format` (style.py: clang-format 21 + Doxygen), `gate-lint` (shellcheck over the repository scripts) + `gate-lint-c`/`gate-lint-c++` (cppcheck, clang-tidy), `gate-types` (host suites built with the strict warnings and `-Werror`), `gate-tests` (unit + integration suites, `COVERAGE=1`, 100% per file and surface 100%), `gate-tests-c` (overlay IPC suite), `gate-tests-c++` (host unit suites), `gate-security` (gitleaks, RULES f1), `gate-audit` (cppcheck, no manifest); `e2e` no stage. Owner-only Python findings and submodule findings are in `BLOCKED.md` with proof; nothing was excluded silently.

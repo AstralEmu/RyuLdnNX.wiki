@@ -1,5 +1,14 @@
 # Changes log
 
+## 2026-12-19 - tk alignment: current workflow, real gate targets, 100% coverage
+
+- `.github/workflows/tk.yml` on the current template: jobs `rules`, `lint`, `test`, `audit`, `e2e`, `start`, `board`, `auto-merge`; `actions/checkout@v7` with `fetch-depth: 0`; `contents: read` on the gate jobs; `board` needs `[rules, lint, test, audit, e2e]` with `TK_JOBS` on the five jobs; `auto-merge` off unless `vars.TK_AUTO_MERGE == 'true'` and running the base branch `flow`'s `.tk`.
+- `.tk/bin/tk` and `.tk/tk/gate.py` refreshed from the installed CLI (`tk align --fix tk`); `tk align` returns `{"aligned": true, "missing": []}`.
+- `Makefile`: the gate's generic Python stages are replaced by the repository's real C++ toolchain — `gate-format` (style.py), `gate-lint` (shellcheck), `gate-lint-c`/`gate-lint-c++` (cppcheck, clang-tidy), `gate-types` (host suites built with the strict warnings and `-Werror`), `gate-tests` (unit + integration suites, `COVERAGE=1`, per-file and surface coverage at 100%), `gate-tests-c` (overlay IPC suite), `gate-tests-c++` (host unit suites), `gate-security` (gitleaks), `gate-audit` (cppcheck); `e2e` has no stage.
+- Owner-only and submodule findings the generic Python stages reported are recorded with proof in `BLOCKED.md`; no owner-only file, hook, setting or submodule was touched.
+- Project-owned fix of pre-existing C++ formatting: `scripts/style.py` predefines the `RYU_TSA`/`RYU_CLASS_TSA`/`RYU_GUARDED_BY`/`RYU_REQUIRES` macros for Doxygen (same mechanism as `__attribute__(x)=`, no rule removed); `thread_safety.hpp` documents the macros + `ScopedLock`/`m_mutex`; `tests/stubs/stratosphere.hpp` documents `ams::os::Mutex`; `make style-fix` (clang-format 21) over the annotation files; `make style` exit 0.
+- Coverage 100%: unexecuted lines covered by targeted tests (`socket_tests.cpp` fcntl injection, `tcp_client_tests.cpp` `--wrap=setsockopt`, `p2p_proxy_server_real_tests.cpp` session without socket); ldn_icommunication.cpp initializer on one line; `make gate-tests` exit 0, 45/45 files at 100%, surface 100%.
+
 ## 2026-12-03 - tk gate lint: shell, C and C++ stages green
 
 - `Makefile`: `gate-lint-c` (cppcheck) and `gate-lint-c++` (cppcheck + clang-tidy). `tidy-host` is not wired: it already reports findings in the test stubs.
